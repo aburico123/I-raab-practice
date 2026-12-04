@@ -444,6 +444,40 @@ window.MIFTAH_WARQAT = {
     }
   };
 
+  // Both Read topics use the same comparison and the existing guided evidence.
+  window.MIFTAH_WARQAT.ruleComparison = {
+    title: pair('التَّخْصِيصُ وَالنَّسْخُ', 'Specification and abrogation'),
+    entries: {
+      particular: pair('قَارِنْ بِالنَّسْخِ', 'Compare with abrogation'),
+      abrogation: pair('قَارِنْ بِالتَّخْصِيصِ', 'Compare with specification')
+    },
+    cases: [
+      {
+        example: 'particular',
+        title: pair('التَّخْصِيصُ', 'Specification'),
+        question: pair('مَنْ يَشْمَلُهُ الْحُكْمُ؟', 'Who does the rule cover?'),
+        explanation: pair('يُبَيِّنُ التَّخْصِيصُ مَا لَا يَشْمَلُهُ الْحُكْمُ الْعَامُّ، وَيَبْقَى الْحُكْمُ لِلْبَاقِينَ.', 'Specification shows who or what falls outside a general rule. The rule still applies to the rest.'),
+        steps: [
+          {label: pair('الْكَلَامُ الْعَامُّ', 'General statement'), note: pair('تَتَحَدَّثُ الْآيَةُ عَنِ النَّاسِ عُمُومًا.', 'The verse speaks about people in general.')},
+          {label: pair('الِاسْتِثْنَاءُ', 'Exception'), note: pair('يُسْتَثْنَى مَنِ اتَّصَفُوا بِالصِّفَاتِ الْمَذْكُورَةِ هُنَا. وَيَبْقَى حُكْمُ الْخُسْرَانِ لِغَيْرِهِمْ.', 'The people described in verse 3 are the exception. The statement about loss still applies to everyone else.')}
+        ],
+        fullLabel: pair('اِقْرَأْ مِثَالَ سُورَةِ الْعَصْرِ الْكَامِلَ', 'Read the full al-ʿAṣr example')
+      },
+      {
+        example: 'abrogation',
+        title: pair('النَّسْخُ', 'Abrogation'),
+        question: pair('مَا الَّذِي تَغَيَّرَ؟', 'What changed?'),
+        explanation: pair('يَرْفَعُ دَلِيلٌ شَرْعِيٌّ مُتَأَخِّرٌ حُكْمًا سَابِقًا كَانَ سَيَبْقَى لَوْلَاهُ.', 'Later revealed evidence lifts an earlier ruling that would otherwise continue.'),
+        steps: [
+          {label: pair('أَوَّلًا: التَّخْيِيرُ', 'First: a choice'), note: pair('كَانَ مَنْ يَسْتَطِيعُ الصِّيَامَ يُخَيَّرُ بَيْنَ الصِّيَامِ وَإِطْعَامِ مِسْكِينٍ.', 'Those able to fast could choose to fast or feed someone in need.')},
+          {label: pair('ثُمَّ: وُجُوبُ الصِّيَامِ', 'Later: fasting became required'), note: pair('صَارَ الصِّيَامُ وَاجِبًا عَلَى مَنْ حَضَرَ شَهْرَ رَمَضَانَ وَكَانَ قَادِرًا عَلَيْهِ. وَيَرْوِي سَلَمَةُ بْنُ الْأَكْوَعِ أَنَّ الْآيَةَ اللَّاحِقَةَ رَفَعَتْ ذَلِكَ التَّخْيِيرَ.', 'Fasting became required for those present for Ramadan and able to fast. Salama ibn al-Akwaʿ reports that the later verse ended the earlier choice.')}
+        ],
+        context: pair('مَا زَالَتِ الْآيَةُ الْأُولَى تُتْلَى. وَفِي الْمِثَالِ الْكَامِلِ تَجِدُ بَيَانَ ابْنِ عَبَّاسٍ لِلْفِدْيَةِ لِكِبَارِ السِّنِّ الَّذِينَ لَا يَسْتَطِيعُونَ الصِّيَامَ.', 'The earlier verse is still recited. The full example includes Ibn ʿAbbās’s explanation of fidyah for elderly people unable to fast.'),
+        fullLabel: pair('اِقْرَأْ مِثَالَ الصِّيَامِ الْكَامِلَ', 'Read the full fasting example')
+      }
+    ]
+  };
+
   const lizard = {...report('prophetic-approval','muslim','1946a','https://sunnah.com/muslim:1946a',pair('خالد بن الوليد','Khālid ibn al-Walīd')),
     ar:'فَاجْتَرَرْتُهُ فَأَكَلْتُهُ وَرَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَنْظُرُ فَلَمْ يَنْهَنِي'};
   const lizardStep = {quote:lizard,note:pair('أَكَلَ خَالِدٌ بِحَضْرَةِ النَّبِيِّ ﷺ، فَلَمْ يَنْهَهُ.','Khālid ate it in the Prophet’s presence and was not told to stop.')};

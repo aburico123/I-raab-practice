@@ -294,3 +294,211 @@ html:lang(ar) #warqatScreen :is(.warqat-mode button, .warqat-topic-jumps button,
   font-family: var(--arabic);
   line-height: 1.7;
 }
+
+.warqat-rule-comparison {
+  margin-block-start: clamp(28px, 4vw, 44px);
+  padding: clamp(12px, 2.5vw, 20px);
+  border: 1px solid var(--sage-line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.warqat-rule-comparison > summary {
+  cursor: pointer;
+  min-block-size: 44px;
+  padding: 6px;
+  font-weight: 700;
+  color: var(--heading);
+}
+.warqat-rule-comparison > summary .arabic {font-size: 23px; line-height: 1.78;}
+.warqat-comparison-lead, .warqat-comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  align-items: start;
+  gap: 16px;
+  margin-block-start: 12px;
+}
+.warqat-comparison-lead {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--sage-fill);
+}
+.warqat-comparison-rule {min-inline-size: 0;}
+.warqat-comparison-rule h3 {margin: 0;}
+.warqat-comparison-rule h3 > .arabic {font-size: 21px;}
+.warqat-comparison-rule .warqat-prose {margin-block-start: 4px;}
+.warqat-comparison-rule .warqat-prose > .arabic {font-size: 20px;}
+.warqat-comparison-card {
+  min-inline-size: 0;
+  border: 1px solid var(--line);
+  border-block-start: 2px solid var(--sage-line);
+  border-radius: 9px;
+  padding: clamp(12px, 2vw, 16px);
+  background: color-mix(in srgb, var(--sage-fill) 35%, var(--card));
+}
+.warqat-comparison-question {margin: 0; font-weight: 600; color: var(--heading);}
+.warqat-comparison-card > .warqat-guided-step {margin-block-start: 19px;}
+.warqat-comparison-card .warqat-evidence-text {overflow-wrap: anywhere;}
+.warqat-comparison-more {margin-block-start: 16px; border-block-start: 1px solid var(--line);}
+.warqat-comparison-more .warqat-back-to-sections {margin-block-start: 10px;}
+
+/* Al-Waraqāt study modes. Keep the quiz in a single, readable column. */
+.usul-study-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  max-inline-size: 46rem;
+  gap: 14px;
+  margin-block-start: 22px;
+}
+.usul-study-card {
+  min-inline-size: 0;
+  min-block-size: 0;
+  text-align: start;
+  padding: clamp(18px, 3vw, 28px);
+}
+.usul-study-card-title {color: var(--heading); font-weight: 720; font-size: 1.38rem; line-height: 1.65;}
+.usul-study-card .subject-icon {margin-block-end: 12px;}
+.usul-study-card .subject-icon svg {width: 24px; height: 24px;}
+.usul-study-card .card-desc {display: block; margin: 3px 0 0; line-height: 1.65;}
+#usulScreen:lang(ar) .usul-study-card-title, #warqatQuizScreen:lang(ar) .screen-heading {
+  font-family: var(--arabic);
+  line-height: 1.75;
+}
+#usulScreen:lang(ar) .usul-study-card .card-desc {font-family: var(--arabic); line-height: 1.9;}
+#warqatQuizScreen {
+  max-inline-size: 47rem;
+  margin-inline: auto;
+}
+#warqatQuizPane {margin-block-start: 16px;}
+.warqat-quiz-card {
+  min-inline-size: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-block-start: 3px solid var(--sage-line);
+  border-radius: 14px;
+  padding: clamp(14px, 3vw, 27px);
+}
+.warqat-quiz-card h2, .warqat-quiz-card h3, .warqat-quiz-card h4 {
+  color: var(--heading);
+  margin: 0;
+  line-height: 1.65;
+}
+.warqat-quiz-card h2 .arabic {font-size: clamp(23px, 3vw, 30px);}
+.warqat-quiz-card h2 .warqat-en {font-size: 17px; }
+.warqat-quiz-card .warqat-prose .arabic {line-height: 2.16; font-size: clamp(20px, 3vw, 24px);}
+.warqat-quiz-card .warqat-prose .warqat-en {line-height: 1.78;}
+.warqat-quiz-card .warqat-prose {margin-block: 12px;}
+.warqat-quiz-resume {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-block: 18px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--sage-fill);
+}
+.warqat-quiz-resume p {margin: 0; line-height: 1.6;}
+.warqat-quiz-pool {margin-block: 20px 6px;}
+.warqat-quiz-pool select, .warqat-comparison-picker select {min-block-size: 44px;}
+.warqat-quiz-pool select {max-inline-size: 32rem;}
+.warqat-quiz-note {margin-block: 8px; color: var(--muted); line-height: 1.7;}
+.warqat-quiz-note > .arabic {line-height: 1.95; font-size: 18px;}
+.warqat-quiz-pool-summary {margin-block-end: 16px;}
+.warqat-quiz-status, .warqat-quiz-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.warqat-quiz-status {justify-content: space-between; margin-block-end: 14px;}
+.warqat-quiz-evidence {
+  padding: clamp(10px, 2.4vw, 18px);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb,var(--sage-fill) 48%,var(--paper));
+}
+.warqat-quiz-evidence .warqat-evidence-group + .warqat-evidence-group {margin-block-start: 17px;}
+.warqat-quiz-evidence .warqat-evidence + .warqat-evidence {margin-block-start: 13px;}
+.warqat-quiz-evidence .warqat-evidence-text {overflow-wrap: anywhere;}
+.warqat-quiz-evidence > .warqat-prose:last-child {margin-block-end: 2px;}
+.warqat-quiz-choices {margin-block-start: 16px;}
+.warqat-quiz-choices fieldset {min-inline-size: 0; border: 0; margin: 0; padding: 0;}
+.warqat-quiz-choices legend {margin-block-end: 10px; padding: 0; font-weight: 650; line-height: 1.6;}
+.warqat-quiz-choices legend > .arabic {font-size: clamp(20px,3vw,25px); line-height: 1.85;}
+.warqat-quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-block-size: 48px;
+  padding: 9px 12px;
+  margin-block: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  cursor: pointer;
+}
+.warqat-quiz-option input {flex: 0 0 18px; inline-size: 18px; block-size: 18px; margin: 0; accent-color: var(--sage-line);}
+.warqat-quiz-option-copy {min-inline-size: 0;}
+.warqat-quiz-option-copy > .arabic {font-size: 19px; line-height: 1.8;}
+.warqat-quiz-option-copy > .warqat-en {font-size: 0.94em; line-height: 1.5;}
+.warqat-quiz-option:has(input:checked), .warqat-quiz-option.answer-match {background: var(--sage-fill); border-color: var(--sage-line);}
+.warqat-quiz-option:has(input:disabled) {cursor: default;}
+.warqat-quiz-option.answer-selected {background: var(--tan); border-color: var(--line);}
+.warqat-quiz-option:focus-within, .usul-study-card:focus-visible {outline: 2px solid var(--sage-line); outline-offset: 2px;}
+.warqat-quiz-choices > button {margin-block-start: 7px;}
+.warqat-quiz-card button {max-inline-size: 100%; min-block-size: 44px;}
+.warqat-quiz-card button:lang(ar) {font-family: var(--arabic); font-size: 18px; line-height: 1.65;}
+.warqat-quiz-card button:disabled {opacity: 0.6; cursor: default;}
+.warqat-quiz-feedback {margin-block-start: 18px; padding: clamp(11px,2vw,17px); border: 1px solid var(--sage-line); background: var(--sage-fill); border-radius: 9px;}
+.warqat-quiz-feedback h3 > .arabic {font-size: 24px;}
+.warqat-quiz-feedback h4 {font-size: 1rem;}
+.warqat-quiz-answer {margin: 8px 0 16px; color: var(--heading); font-weight: 640; line-height: 1.8;}
+.warqat-quiz-actions {margin-block-start: 14px;}
+.warqat-quiz-context-return {margin-block-end: 8px; min-block-size: 44px;}
+#warqatReaderQuizBack[hidden] {display: none;}
+#warqatScreen .screen-backbar {gap: 8px 20px; flex-wrap: wrap;}
+html[data-theme="dark"] :is(#usulScreen,#warqatScreen,#warqatQuizScreen) .back-link {color: #a8d2be;}
+.warqat-comparison-picker {display: grid; gap: 4px; margin-block-start: 10px;}
+.warqat-comparison-picker > span {font-size: 0.88rem; color: var(--muted); line-height: 1.5;}
+.warqat-comparison-card > .warqat-prose, .warqat-comparison-card > .warqat-evidence-group {margin-block-start: 10px;}
+.warqat-comparison-card .warqat-evidence + .warqat-evidence {margin-block-start: 12px;}
+.warqat-study-notes {
+  margin-block-start: clamp(24px, 4vw, 38px);
+  padding: clamp(12px, 2.5vw, 20px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--card) 60%, var(--paper));
+}
+.warqat-study-notes-intro {
+  margin-block: 0 14px;
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 0.92rem;
+}
+.warqat-study-notes-intro > .arabic {font-size: 19px; line-height: 2.03;}
+.warqat-study-notes .warqat-sharh-card {padding-block-start: 12px;}
+.warqat-comparison-note-link {min-block-size: 44px; margin-block-start: 4px;}
+.warqat-quotation-note {
+  margin-block-start: 8px;
+  padding-block-start: 6px;
+  border-block-start: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+.warqat-quotation-note > .arabic {display: block; font-size: 1.06rem; line-height: 1.9;}
+@media (max-width: 479px) {
+  .usul-study-card {
+    display: grid;
+    grid-template-columns: auto minmax(0,1fr);
+    grid-template-rows: auto auto;
+    align-items: start;
+    gap: 2px 13px;
+  }
+  .usul-study-card-title {grid-column: 2; grid-row: 1;}
+  .usul-study-card .card-desc {grid-column: 2; grid-row: 2;}
+  .usul-study-card .subject-icon {margin-block-end: 0; margin-block-start: 3px;}
+  .warqat-quiz-status {align-items: flex-start;}
+  .warqat-quiz-actions > button {flex: 1 1 auto;}
+}

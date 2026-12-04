@@ -9,6 +9,10 @@
   const sharhById = new Map();
   const currentSharhExample = new Map();
   const currentExampleSource = new Map();
+  const currentBrief = new Map();
+  const currentStudyNote = new Map();
+  const studyTopics = new Map();
+  const studyCards = new Map();
   for (const item of window.MIFTAH_SHARH_EXAMPLES ?? []) {
     sharhById.set(item.id, item);
     if (!sharhByTopic.has(item.topic)) sharhByTopic.set(item.topic, []);
@@ -20,6 +24,9 @@
   try { selected = topicsById.get(localStorage.getItem(topicKey)) || selected; } catch (_) {}
   let memorizing = false;
   let currentLanguage;
+  let quizVisit;
+  const fromQuiz = document.getElementById('warqatReaderQuizBack');
+  const comparisonSelections = new Map();
 
   function make(tag, className, text) {
     const node = document.createElement(tag);
@@ -70,6 +77,12 @@
   const examples = {ar: 'الْأَمْثِلَةُ', en: 'Examples'};
   const variants = {ar: 'فُرُوقُ الْأَلْفَاظِ وَالتَّرْتِيبِ', en: 'Textual and ordering differences'};
   const whyLabel = {ar: 'وَجْهُ الْمِثَالِ', en: 'Why this illustrates the rule'};
+  const studyNotes = {ar:'مُلَاحَظَاتٌ دِرَاسِيَّةٌ',en:'Study Notes'};
+  // Safe defaults also let an older entry page open the reader during cache
+  // turnover; the current entry page always loads the complete versioned set.
+  const witnesses = window.MIFTAH_WARQAT_WITNESSES ?? {sharh:{},brief:{}};
+  const verified = window.MIFTAH_WARQAT_VERIFIED_EXAMPLES ?? {sharh:{},brief:{},contextOnlySharh:[],quizMinimum:{}};
+  const contextOnly = new Set(verified.contextOnlySharh);
 
   // Only the study display receives these reading marks. The source strings and
   // the Matn/Memorize and Qurʾān/ḥadīth renderers stay verbatim.
@@ -183,7 +196,9 @@
     'الطور':'الطُّورِ', 'الأعراف':'الْأَعْرَافِ', 'العصر':'الْعَصْرِ',
     'التوبة':'التَّوْبَةِ', 'النساء':'النِّسَاءِ', 'الذاريات':'الذَّارِيَاتِ',
     'الأحزاب':'الْأَحْزَابِ', 'الجمعة':'الْجُمُعَةِ', 'المجادلة':'الْمُجَادَلَةِ',
-    'الأنفال':'الْأَنْفَالِ', 'المؤمنون':'الْمُؤْمِنُونَ', 'يونس':'يُونُسَ', 'النجم':'النَّجْمِ'
+    'الأنفال':'الْأَنْفَالِ', 'المؤمنون':'الْمُؤْمِنُونَ', 'يونس':'يُونُسَ', 'النجم':'النَّجْمِ',
+    'العلق':'الْعَلَقِ', 'إبراهيم':'إِبْرَاهِيمَ', 'الإخلاص':'الْإِخْلَاصِ', 'القصص':'الْقَصَصِ',
+    'طه':'طَهَ', 'النبأ':'النَّبَإِ', 'الحجر':'الْحِجْرِ', 'الزمر':'الزُّمَرِ', 'آل عمران':'آلِ عِمْرَانَ'
   };
   const narratorNames = {
     'سلمة بن الأكوع':'سَلَمَةَ بْنِ الْأَكْوَعِ',
@@ -193,7 +208,7 @@
     'خالد بن الوليد':'خَالِدُ بْنُ الْوَلِيدِ'
   };
 
-  function evidenceReference(source, english) {
+  function evidenceReference(source, english, neutral = false) {
     const isQuran = source.kind === 'quran';
     const number = String(source.ayah ?? source.number);
     const digits = isQuran ? number.replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : number;
@@ -211,9 +226,14 @@
       const attribution = {
         companion: {en:'Companion report', ar:'أَثَرُ'},
         'prophetic-act': {en:'Prophetic act', ar:'فِعْلٌ نَبَوِيٌّ'},
-        'prophetic-approval': {en:'Prophetic tacit approval', ar:'إِقْرَارٌ نَبَوِيٌّ'}
+        'prophetic-approval': {en:'Prophetic tacit approval', ar:'إِقْرَارٌ نَبَوِيٌّ'},
+        'prophetic-confirmation': {en:'Prophetic confirmation by word', ar:'إِقْرَارٌ نَبَوِيٌّ بِالْقَوْلِ'},
+        prophetic: {en:'Prophetic report', ar:'حَدِيثٌ نَبَوِيٌّ'},
+        'historical-report': {en:'Account of the incident', ar:'خَبَرٌ عَنِ الْوَاقِعَةِ'}
       }[source.kind];
-      label = english ? `${attribution.en}: ${source.narrator.en} · ${collection} `
+      if (neutral) label = english ? `${collection} · ${source.narrator.en} `
+        : `${collection} · ${narratorNames[source.narrator.ar] ?? source.narrator.ar} · `;
+      else label = english ? `${attribution.en}: ${source.narrator.en} · ${collection} `
         : `${attribution.ar}${source.kind === 'companion' ? '' : ':'} ${narratorNames[source.narrator.ar] ?? source.narrator.ar} · ${collection} `;
     }
     else label = english ? `Prophetic hadith · ${collection} ` : `حَدِيثٌ نَبَوِيٌّ · ${collection} `;
@@ -227,13 +247,38 @@
     return link;
   }
 
-  function evidenceQuote(source, english) {
+  const testimonyRoute='https://sunnah.com/bukhari:2651';
+  const harmRoute='https://sunnah.com/ibnmajah:2340';
+  const linkedPrimary=source=>source.provenance==='linked-route' || source.url===testimonyRoute;
+  const quotationNotes = {
+    [testimonyRoute]:{
+      ar:'لَفْظُ الشَّرْحِ: «يَشْهَدُونَ قَبْلَ أَنْ يُسْتَشْهَدُوا». وَاللَّفْظُ الْمَعْرُوضُ أَعْلَاهُ مِنْ طَرِيقِ الْبُخَارِيِّ الْمَرْبُوطِ.',
+      en:'The Sharḥ says “they testify before being called as witnesses.” The wording shown above is from the linked Bukhārī route.'
+    },
+    [harmRoute]:{
+      ar:'تُضَعِّفُ دَارُ السَّلَامِ هَذَا الطَّرِيقَ (ابْنُ مَاجَهْ ٢٣٤٠). وَحَسَّنَ النَّوَوِيُّ الْحَدِيثَ بِمَجْمُوعِ طُرُقِهِ؛ فَبَعْضُهَا يُقَوِّي بَعْضًا.',
+      en:'Darussalam grades this particular route (Ibn Mājah 2340) weak. Al-Nawawī calls the report ḥasan because its routes strengthen one another.'
+    }
+  };
+
+  function evidenceQuote(source, english, neutral = false) {
     const verse = source.kind === 'quran';
     const quote = make('blockquote', 'warqat-evidence');
     quote.dir = 'rtl';
     quote.append(arabic('p', verse ? `﴿${source.ar}﴾` : `«${source.ar}»`,
       verse ? 'warqat-evidence-text quran-quote' : 'warqat-evidence-text'),
-      evidenceReference(source, english));
+      evidenceReference(source, english, neutral));
+    if (Object.hasOwn(quotationNotes,source.url)) {
+      const footer=localized('footer',quotationNotes[source.url],english,'warqat-quotation-note');
+      if(source.url===harmRoute) {
+        const link=make('a','warqat-evidence-ref',english?'Al-Nawawī’s Forty Hadith, no. 32':'الْأَرْبَعُونَ النَّوَوِيَّةُ، ٣٢');
+        link.href='https://sunnah.com/nawawi40:32';
+        link.lang=english?'en':'ar';
+        link.dir=english?'ltr':'rtl';
+        footer.append(link);
+      }
+      quote.append(footer);
+    }
     return quote;
   }
 
@@ -268,16 +313,151 @@
     return steps.length ? evidenceGroup(steps, title, english, config.editorial ? 'editorial-and-app' : 'app') : null;
   }
 
-  function guidedExample(example, english) {
+  // Use the same evidence objects in the new surfaces; omit explanatory notes
+  // here because they can disclose the classification. Provenance stays visible.
+  function cardEvidence(id) {
+    const item = sharhById.get(id);
+    if (!item) return [];
+    const record = book.readingEvidence?.sharh[id];
+    const supplemental = witnesses.sharh[id];
+    const groups = [];
+    const put = (key, ar, en, sources) => {
+      if (sources.length) groups.push({key,label:{ar,en},sources});
+    };
+    const support = () => {
+      if (record?.from) put('cross-reference','النُّصُوصُ الَّتِي أَحَالَ إِلَيْهَا الْحَطَّابُ','Texts from the case al-Ḥaṭṭāb refers back to',
+        record.from.flatMap(from => sharhById.get(from)?.quotes ?? []));
+      if (record?.editorial) {
+        put('editorial','آيَاتٌ تُذْكَرُ فِي حَاشِيَةِ الطَّبْعَةِ','Verses cited in the edition’s note',record.steps.flatMap(({quote})=>quote ? [quote] : []));
+        put('app','أَثَرٌ أَضَافَهُ التَّطْبِيقُ لِلتَّوْضِيحِ','Companion report added by the app for context',record.steps.flatMap(({report})=>report ? [report] : []));
+      } else if (record?.steps) put('app','شَوَاهِدُ أَضَافَهَا التَّطْبِيقُ لِلتَّوْضِيحِ','Supporting evidence added by the app',
+        record.steps.flatMap(({quote,report})=>[quote,report].filter(Boolean)));
+    };
+    groups.push(...witnessGroups(verified.sharh[id]),...witnessGroups(supplemental?.before));
+    if (record?.before) support();
+    for (const quote of item.quotes ?? []) {
+      const linked = linkedPrimary(quote) ||
+        (id==='s080-tayammum' && quote.kind!=='quran') ||
+        id==='s097-graves' || (id==='s134-judge' && quote.collection==='bukhari');
+      const key = linked ? 'linked-route' : 'commentary';
+      if (groups.at(-1)?.key === key) groups.at(-1).sources.push(quote);
+      else if (linked) put(key,'لَفْظُ الرِّوَايَةِ الْمَرْبُوطَةِ','Wording in the linked route',[quote]);
+      else put(key,'النُّصُوصُ فِي الشَّرْحِ','Texts used in the commentary',[quote]);
+    }
+    if (!record?.before) support();
+    groups.push(...witnessGroups(supplemental?.after));
+    return contextOnly.has(id) ? groups.map(group=>({...group,contextOnly:true})) : groups;
+  }
+
+  function witnessGroups(records = []) {
+    const labels = {
+      'cross-reference':{ar:'شَاهِدٌ مِنْ مَوْضِعٍ آخَرَ فِي الشَّرْحِ',en:'Text from a related example in the commentary'},
+      'app-cross-reference':{ar:'شَاهِدٌ مُرَاجَعٌ أَضَافَهُ التَّطْبِيقُ مِنْ مَوْضِعٍ آخَرَ',en:'Verified text reused by the app'},
+      parallel:{ar:'شَاهِدٌ نَظِيرٌ أَضَافَهُ التَّطْبِيقُ',en:'Parallel text added by the app'},
+      'linked-route':{ar:'لَفْظُ الرِّوَايَةِ الْمَرْبُوطَةِ',en:'Wording in the linked route'},
+      'verse-context':{ar:'تَتِمَّةٌ مِنَ الْآيَةِ أَضَافَهَا التَّطْبِيقُ',en:'Continuation of the same verse, added by the app'},
+      app:{ar:'شَاهِدٌ أَضَافَهُ التَّطْبِيقُ لِلتَّوْضِيحِ',en:'Supporting evidence added by the app'}
+    };
+    return records.flatMap(({ref,source,key='app',note})=>{
+      const exact = source ?? (ref.guided ? book.guidedExamples[ref.guided]?.blocks[ref.index]?.quote :
+        ref.supplied ? witnesses.sharh[ref.supplied]?.before?.[ref.index]?.source :
+        sharhById.get(ref.id)?.quotes?.[ref.index]);
+      return exact ? [{key,label:labels[key],sources:[exact],note}] : [];
+    });
+  }
+
+  function renderStudyEvidence(groups, english, {neutral=false,notes=false} = {}) {
+    return groups.map(({key,label,sources,note})=>{
+      const group = make('div','warqat-evidence-group');
+      group.dataset.evidenceProvenance = key;
+      group.append(localized('p',label,english,'warqat-evidence-label'));
+      for (const source of sources) group.append(source.ar
+        ? evidenceQuote(source,english,neutral) : evidenceReference(source,english,neutral));
+      if (notes && note) group.append(studyProse(note,english));
+      return group;
+    });
+  }
+
+  const reportKinds = new Set(['prophetic','prophetic-act','prophetic-approval','prophetic-confirmation','companion','historical-report']);
+  function validQuotation(source) {
+    if (typeof source?.ar!=='string' || !source.ar.trim() || typeof source.url!=='string') return false;
+    return source.kind==='quran'
+      ? /^https:\/\/quran\.com\//u.test(source.url) && Boolean(source.surah && source.ayah)
+      : reportKinds.has(source.kind) && /^https:\/\/sunnah\.com\//u.test(source.url) && Boolean(source.collection && source.number);
+  }
+
+  // A citation-only link, or an attested passage that only supplies
+  // background and does not demonstrate this case, cannot admit an example.
+  function workedEvidence(groups) {
+    return groups.flatMap(group=>{
+      const sources=group.contextOnly ? [] : group.sources.filter(validQuotation);
+      return sources.length ? [{...group,sources}] : [];
+    });
+  }
+
+  function quizEvidence(item) {
+    const matches = source => Boolean(item.defer?.includes(source.url));
+    const qualifying = workedEvidence(cardEvidence(item.id));
+    const phase = deferred => qualifying.flatMap(group=>{
+      const sources=group.sources.filter(source=>matches(source)===deferred);
+      return sources.length ? [{...group,sources}] : [];
+    });
+    const before=phase(false);
+    const after=phase(true);
+    const count=before.reduce((n,group)=>n+group.sources.length,0);
+    const minimum=Math.max(item.minTexts ?? 1,verified.quizMinimum[item.id] ?? 1);
+    return count>=minimum && (!item.defer || item.defer.every(url=>after.some(group=>group.sources.some(source=>source.url===url))))
+      ? {before,after} : null;
+  }
+
+  function guidedEvidence(example) {
+    return [{sources:[...(example.evidence ?? []),...example.blocks]
+      .flatMap(step=>[step.quote,step.report].filter(Boolean)).concat(example.report ?? [])}];
+  }
+
+  function briefEvidence(id,index) {
+    const config=book.readingEvidence?.brief[id];
+    const steps=config?.steps ?? (config?.from ?? []).flatMap(from=>
+      (sharhById.get(from)?.quotes ?? []).map(quote=>({quote})));
+    return [{sources:steps.flatMap(step=>[step.quote,step.report].filter(Boolean))},
+      ...witnessGroups(witnesses.brief[id]),
+      ...witnessGroups(verified.brief[`${id}:${index}`])];
+  }
+
+  // Partition the original catalogue once. Every ID has exactly one visible
+  // destination; opening a saved note can never promote it into Examples.
+  function studyItems(id) {
+    if(studyTopics.has(id)) return studyTopics.get(id);
+    const section=topicsById.get(id);
+    const records=[];
+    const add=(entry,groups)=>records.push({...entry,topic:id,worked:workedEvidence(groups).length>0});
+    const guided=book.guidedExamples[id];
+    if(guided) add({id:`app-${id}`,lane:'app',title:guided.question,content:guided},guidedEvidence(guided));
+    for(const item of sharhByTopic.get(id) ?? []) add({id:item.id,lane:'sharh',title:item.title,content:item},cardEvidence(item.id));
+    for (const [index,content] of (section?.examples ?? []).entries()) {
+      const title=id==='opening' ? [
+        {ar:'أَسَاسُ الْجِدَارِ',en:'Foundation of a wall'}, {ar:'حُكْمُ الْوِتْرِ',en:'The ruling on witr'}
+      ][index] : {ar:'مُلَخَّصُ الدَّرْسِ',en:'Lesson illustration'};
+      add({id:`brief-${id}-${index}`,lane:'brief',title,content,index},briefEvidence(id,index));
+    }
+    for (const entry of records) studyCards.set(entry.id,entry);
+    const result={worked:records.filter(entry=>entry.worked),notes:records.filter(entry=>!entry.worked)};
+    studyTopics.set(id,result);
+    return result;
+  }
+  for(const section of book.sections) studyItems(section.id);
+
+  function guidedExample(example, english, isNote=false) {
     const group = make('section', 'warqat-guided');
-    const appLabel = {ar: 'مِثَالٌ تَعْلِيمِيٌّ مِنْ إِعْدَادِ التَّطْبِيقِ', en: 'Worked example by the app'};
+    const appLabel = isNote ? {ar:'مُلَاحَظَةٌ تَعْلِيمِيَّةٌ مِنَ التَّطْبِيقِ',en:'Study note by the app'}
+      : {ar: 'مِثَالٌ تَعْلِيمِيٌّ مِنْ إِعْدَادِ التَّطْبِيقِ', en: 'Worked example by the app'};
     group.setAttribute('aria-label', english ? appLabel.en : appLabel.ar);
     if (example.showAppLabel && example.question) group.append(localized('p', appLabel, english, 'warqat-evidence-label'));
     group.append(localized('h3', example.question ?? appLabel, english));
     if (example.evidence) group.append(evidenceGroup(example.evidence,
       {ar:'الدَّلِيلُ مِنَ الْقُرْآنِ وَالسُّنَّةِ',en:'Evidence from Qurʾān and Sunnah'}, english, 'guided'));
     const takeaway = make('div', 'warqat-guided-takeaway');
-    takeaway.append(localized('h4', whyLabel, english));
+    takeaway.append(localized('h4', isNote ? {ar:'وَجْهُ التَّوْضِيحِ',en:'What this clarifies'} : whyLabel, english));
     if (example.report) takeaway.append(renderSource(example.report, english));
     takeaway.append(studyProse(example.takeaway, english));
     for (const item of example.blocks) {
@@ -297,8 +477,54 @@
     return group;
   }
 
-  function sharhExamples(topicId, english) {
-    const items = sharhByTopic.get(topicId);
+  function renderSharhCard(item, english, isNote=false) {
+    const card = make('div', 'warqat-sharh-card');
+    card.dataset.studyCard = item.id;
+    if (!isNote) card.dataset.example = item.id;
+    card.append(localized('h4', item.title, english));
+    const printed = String(item.printed) + (item.through ? '–' + item.through : '');
+    const page = make('p', 'warqat-ref', english ? `Sharḥ ${item.through ? 'pp.' : 'p.'} ` : 'الشَّرْحُ ص ');
+    page.dir = english ? 'ltr' : 'rtl';
+    page.lang = english ? 'en' : 'ar';
+    const digits = make('bdi', '', english ? printed : printed.replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]));
+    digits.dir = 'ltr';
+    page.append(digits);
+    const instance = make('div', 'warqat-example-instance');
+    instance.append(localized('h5', isNote ? {ar:'مِنْ شَرْحِ الْحَطَّابِ',en:'From al-Ḥaṭṭāb’s commentary'} : {ar: 'الْمِثَالُ', en: 'The example'}, english), studyProse(item.example, english, cardReading.get(item.id)));
+    card.append(page);
+    const config = book.readingEvidence?.sharh[item.id];
+    const additions = witnesses.sharh[item.id];
+    card.append(...renderStudyEvidence(witnessGroups(verified.sharh[item.id]),english,{notes:true}));
+    card.append(...renderStudyEvidence(witnessGroups(additions?.before),english,{notes:true}));
+    const supporting = supportingEvidence(config, english);
+    if (supporting && config.before) card.append(supporting);
+    const commentary = (item.quotes ?? []).filter(quote => !linkedPrimary(quote));
+    if (commentary.length) card.append(evidenceGroup(commentary.map(quote => ({quote})),
+      {ar:'النُّصُوصُ فِي الشَّرْحِ',en:'Texts used in the commentary'}, english, 'commentary'));
+    const linkedRoute = (item.quotes ?? []).filter(linkedPrimary);
+    if (linkedRoute.length) card.append(evidenceGroup(linkedRoute.map(quote => ({quote})),
+      linkedRoute.every(quote=>quote.collection==='tirmidhi')
+        ? {ar:'لَفْظُ التِّرْمِذِيِّ فِي الرِّوَايَةِ الْمَرْبُوطَةِ',en:'Wording in the linked al-Tirmidhī route'}
+        : {ar:'لَفْظُ الرِّوَايَةِ الْمَرْبُوطَةِ',en:'Wording in the linked route'}, english, 'linked-route'));
+    if (supporting && !config.before) card.append(supporting);
+    card.append(...renderStudyEvidence(witnessGroups(additions?.after),english,{notes:true}));
+    card.append(instance);
+    if (item.roles) {
+      const roles = make('dl', 'warqat-guided-roles');
+      for (const [label, value] of item.roles) {
+        const row = make('div', 'warqat-guided-role');
+        row.append(localized('dt', label, english), localized('dd', value, english));
+        roles.append(row);
+      }
+      card.append(roles);
+    }
+    const why = make('div', 'warqat-guided-takeaway');
+    why.append(localized('h5', isNote ? {ar:'وَجْهُ التَّوْضِيحِ',en:'What this clarifies'} : whyLabel, english), studyProse(item.takeaway, english));
+    card.append(why);
+    return card;
+  }
+
+  function sharhExamples(topicId, english, items) {
     if (!items?.length) return null;
     const group = make('section', 'warqat-sharh warqat-guided');
     group.setAttribute('aria-labelledby', 'warqatSharhHeading');
@@ -312,42 +538,7 @@
     const digitsFor = n => english ? String(n) : String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 
     function show(item) {
-      const card = make('div', 'warqat-sharh-card');
-      card.dataset.example = item.id;
-      card.append(localized('h4', item.title, english));
-      const printed = String(item.printed) + (item.through ? '–' + item.through : '');
-      const page = make('p', 'warqat-ref', english ? `Sharḥ ${item.through ? 'pp.' : 'p.'} ` : 'الشَّرْحُ ص ');
-      page.dir = english ? 'ltr' : 'rtl';
-      page.lang = english ? 'en' : 'ar';
-      const digits = make('bdi', '', english ? printed : printed.replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]));
-      digits.dir = 'ltr';
-      page.append(digits);
-      const instance = make('div', 'warqat-example-instance');
-      instance.append(localized('h5', {ar: 'الْمِثَالُ', en: 'The example'}, english), studyProse(item.example, english, cardReading.get(item.id)));
-      card.append(page);
-      const config = book.readingEvidence?.sharh[item.id];
-      const supporting = supportingEvidence(config, english);
-      if (supporting && config.before) card.append(supporting);
-      const commentary = (item.quotes ?? []).filter(quote => quote.provenance !== 'linked-route');
-      if (commentary.length) card.append(evidenceGroup(commentary.map(quote => ({quote})),
-        {ar:'النُّصُوصُ فِي الشَّرْحِ',en:'Texts used in the commentary'}, english, 'commentary'));
-      const linkedRoute = (item.quotes ?? []).filter(quote => quote.provenance === 'linked-route');
-      if (linkedRoute.length) card.append(evidenceGroup(linkedRoute.map(quote => ({quote})),
-        {ar:'لَفْظُ التِّرْمِذِيِّ فِي الرِّوَايَةِ الْمَرْبُوطَةِ',en:'Wording in the linked al-Tirmidhī route'}, english, 'linked-route'));
-      if (supporting && !config.before) card.append(supporting);
-      card.append(instance);
-      if (item.roles) {
-        const roles = make('dl', 'warqat-guided-roles');
-        for (const [label, value] of item.roles) {
-          const row = make('div', 'warqat-guided-role');
-          row.append(localized('dt', label, english), localized('dd', value, english));
-          roles.append(row);
-        }
-        card.append(roles);
-      }
-      const why = make('div', 'warqat-guided-takeaway');
-      why.append(localized('h5', whyLabel, english), studyProse(item.takeaway, english));
-      card.append(why);
+      const card=renderSharhCard(item,english);
       display.replaceChildren(card);
       count.textContent = digitsFor(items.indexOf(item) + 1) + ' / ' + digitsFor(items.length);
     }
@@ -407,55 +598,97 @@
     return node;
   }
 
-  function briefExamples(section, english) {
+  function renderBrief(entry, english) {
+    const content = make('div');
+    content.dataset.studyCard=entry.id;
+    const evidence = supportingEvidence(book.readingEvidence?.brief[entry.topic], english);
+    const supplied = renderStudyEvidence(witnessGroups([
+      ...(witnesses.brief[entry.topic] ?? []),
+      ...(verified.brief[`${entry.topic}:${entry.index}`] ?? [])
+    ]),english,{notes:true});
+    content.append(...(evidence ? [evidence] : []),...supplied,studyProse(entry.content,english));
+    return content;
+  }
+
+  function recordPicker(group, entries, english, display, key, copy, render, positions, topicId) {
+    const show = entry => {
+      positions.set(topicId,entry.id);
+      display.replaceChildren(render(entry,english));
+    };
+    const initial=entries.find(entry=>entry.id===positions.get(topicId)) ?? entries[0];
+    if(entries.length>1) {
+      const field = make('label','warqat-sharh-picker');
+      field.append(localized('span',copy,english));
+      const picker = make('select','chapter-select');
+      picker.dataset[key]='';
+      picker.lang = english ? 'en' : 'ar';
+      picker.dir = english ? 'ltr' : 'rtl';
+      for(const entry of entries) {
+        const option=make('option','',english ? entry.title.en : entry.title.ar);
+        option.value=entry.id;
+        picker.append(option);
+      }
+      picker.value=initial.id;
+      picker.addEventListener('change',()=>{
+        const entry=entries.find(entry=>entry.id===picker.value);
+        if(entry) show(entry);
+      });
+      field.append(picker);
+      group.append(field);
+    }
+    group.append(display);
+    show(initial);
+  }
+
+  function briefExamples(section, english, items) {
     const group = make('section', 'warqat-examples warqat-guided');
     group.append(localized('h3', example, english));
-    const content = make('div');
-    const show = index => {
-      const evidence = supportingEvidence(book.readingEvidence?.brief[section.id], english);
-      content.replaceChildren(...(evidence ? [evidence] : []), studyProse(section.examples[index], english));
-    };
-    if (section.examples.length > 1) {
-      const label = make('label', 'warqat-sharh-picker');
-      label.append(localized('span', {ar:'اِخْتَرْ مِثَالًا',en:'Choose a quick example'}, english));
-      const menu = make('select', 'chapter-select');
-      menu.dataset.warqatBriefPicker = '';
-      menu.lang = english ? 'en' : 'ar';
-      menu.dir = english ? 'ltr' : 'rtl';
-      for (const [i] of section.examples.entries()) {
-        const title = section.id === 'opening' ? [
-          {ar:'أَسَاسُ الْجِدَارِ',en:'Foundation of a wall'}, {ar:'حُكْمُ الْوِتْرِ',en:'The ruling on witr'}
-        ][i] : null;
-        const option = make('option', '', title ? (english ? title.en : title.ar) : String(i + 1));
-        option.value = String(i);
-        menu.append(option);
-      }
-      menu.addEventListener('change', () => show(menu.selectedIndex));
-      label.append(menu);
-      group.append(label);
-    }
-    group.append(content);
-    show(0);
+    recordPicker(group,items,english,make('div'),'warqatBriefPicker',
+      {ar:'اِخْتَرْ مِثَالًا مُخْتَصَرًا',en:'Choose a quick example'},renderBrief,currentBrief,section.id);
     return group;
   }
 
-  function exampleSection(section, english) {
-    const guided = book.guidedExamples[section.id];
-    const hasSharh = sharhByTopic.has(section.id);
-    const hasBrief = Boolean(section.examples?.length);
-    if (!guided && !hasSharh && !hasBrief) return null;
+  function studyNoteSection(section, english, items, hasWorked) {
+    const group = make('section','warqat-study-notes');
+    group.append(localized('h3',studyNotes,english));
+    const intro = hasWorked
+      ? {ar:'هُنَا مَوَادُّ الدَّرْسِ الَّتِي لَمْ يُثْبَتْ لَهَا شَاهِدٌ مُبَاشِرٌ فِي هَذَا الْقِسْمِ. تَبْقَى بِنَصِّهَا وَنِسْبَتِهَا.',
+        en:'Original study material without a verified quotation directly illustrating its point.'}
+      : {ar:'لَا أَمْثِلَةَ مَشْرُوحَةً مَعَ شَاهِدٍ مُبَاشِرٍ فِي هَذَا الْمَوْضُوعِ. يُمْكِنُكَ قِرَاءَةُ الْمَوَادِّ الْأَصْلِيَّةِ هُنَا.',
+        en:'This topic has no worked examples with a direct verified quotation. Read its original study material here.'};
+    group.append(localized('p',intro,english,'warqat-study-notes-intro'));
+    recordPicker(group,items,english,make('div'),'warqatNotePicker',
+      {ar:'اِخْتَرْ مُلَاحَظَةً',en:'Choose a study note'},(entry,english)=>{
+        if(entry.lane==='sharh') return renderSharhCard(entry.content,english,true);
+        const node=entry.lane==='app' ? guidedExample(entry.content,english,true) : renderBrief(entry,english);
+        node.dataset.studyCard=entry.id;
+        return node;
+      },currentStudyNote,section.id);
+    return group;
+  }
+
+  function exampleSection(section, english, items) {
+    if(!items.length) return null;
+    const guided=items.find(entry=>entry.lane==='app');
+    const sharh=items.filter(entry=>entry.lane==='sharh');
+    const brief=items.filter(entry=>entry.lane==='brief');
     const group = make('section', 'warqat-topic-examples');
     group.append(localized('h3', examples, english));
 
     const sources = [];
-    if (guided) sources.push({key:'app', ar:'مِثَالُ التَّطْبِيقِ', en:'App example', render:() => guidedExample(guided, english)});
-    if (hasSharh) sources.push({key:'sharh', ar:'أَمْثِلَةُ الْحَطَّابِ', en:'Al-Ḥaṭṭāb’s examples', render:() => sharhExamples(section.id, english)});
-    if (hasBrief) sources.push({key:'brief', ar:'مِثَالٌ مُخْتَصَرٌ', en:'Quick example', render:() => briefExamples(section, english)});
+    if (guided) sources.push({key:'app', ar:'مِثَالُ التَّطْبِيقِ', en:'App example', render:() => {
+      const view=guidedExample(guided.content,english);
+      view.dataset.studyCard=guided.id;
+      return view;
+    }});
+    if (sharh.length) sources.push({key:'sharh', ar:'أَمْثِلَةُ الْحَطَّابِ', en:'Al-Ḥaṭṭāb’s examples', render:() => sharhExamples(section.id, english,sharh.map(entry=>entry.content))});
+    if (brief.length) sources.push({key:'brief', ar:'مِثَالٌ مُخْتَصَرٌ', en:'Quick example', render:() => briefExamples(section, english,brief)});
     const display = make('div', 'warqat-example-source');
     display.id = 'warqatExampleSource';
     const switches = new Map();
     const show = source => {
       currentExampleSource.set(section.id, source.key);
+      display.dataset.studyLane=source.key;
       for (const [key, button] of switches) button.setAttribute('aria-pressed', String(key === source.key));
       display.replaceChildren(source.render());
     };
@@ -517,6 +750,125 @@
     return passage;
   }
 
+  function focusHeading(heading) {
+    if (!heading) return;
+    heading.tabIndex = -1;
+    heading.classList.add('warqat-jump-target');
+    jumpTo(heading);
+  }
+
+  function openStudyCard(id) {
+    const entry=studyCards.get(id);
+    if(!entry) return null;
+    if(entry.worked) {
+      currentExampleSource.set(entry.topic,entry.lane);
+      if(entry.lane==='sharh') currentSharhExample.set(entry.topic,id);
+      if(entry.lane==='brief') currentBrief.set(entry.topic,id);
+    } else currentStudyNote.set(entry.topic,id);
+    selectMode(false);
+    selectTopic(topicsById.get(entry.topic));
+    return panel.querySelector(entry.worked ? '#warqatExamplesHeading' : '#warqatStudyNotesHeading');
+  }
+
+  function comparisonEvidence(item) {
+    if(item.steps) {
+      const guided = book.guidedExamples[item.example];
+      if (!guided || !studyCards.get(`app-${item.example}`)?.worked) return [];
+      return workedEvidence([{sources:item.steps.map((step,index)=>guided.blocks[index]?.quote)}]);
+    }
+    return workedEvidence(cardEvidence(item.sharh));
+  }
+
+  function comparisonDisclosure(sectionId, groups, english) {
+    const disclosure = make('details', 'warqat-rule-comparison');
+    disclosure.id = 'warqatRuleComparison';
+    const summary = localized('summary', groups.length === 1 ? groups[0].title
+      : {ar:'مُقَارَنَةُ الْمَفَاهِيمِ',en:'Compare concepts'}, english, 'warqat-jump-target');
+    disclosure.append(summary);
+    const shell = make('div','warqat-comparison-body');
+    if (groups.length > 1) {
+      const label = make('label','warqat-comparison-picker');
+      label.append(localized('span',{ar:'اِخْتَرْ مُقَارَنَةً',en:'Choose a comparison'},english));
+      const picker = make('select','chapter-select');
+      picker.lang = english ? 'en' : 'ar';
+      for (const group of groups) {
+        const option = make('option','',english ? group.title.en : group.title.ar);
+        option.value = group.id;
+        picker.append(option);
+      }
+      picker.value = groups.some(group=>group.id === comparisonSelections.get(sectionId)) ? comparisonSelections.get(sectionId) : groups[0].id;
+      picker.addEventListener('change',()=>{
+        comparisonSelections.set(sectionId,picker.value);
+        renderGroup(groups.find(group=>group.id === picker.value));
+      });
+      label.append(picker);
+      disclosure.append(label);
+    }
+    disclosure.append(shell);
+    renderGroup(groups.find(group=>group.id === comparisonSelections.get(sectionId)) ?? groups[0]);
+    return disclosure;
+
+    function renderGroup({id,cases}) {
+    shell.dataset.comparison = id;
+    const lead = make('div', 'warqat-comparison-lead');
+    const grid = make('div', 'warqat-comparison-grid');
+    for (const item of cases) {
+      const rule = make('div', 'warqat-comparison-rule');
+      rule.append(localized('h3', item.title, english), studyProse(item.explanation, english));
+      lead.append(rule);
+      const evidence=comparisonEvidence(item);
+      // A rule can still be compared. Its original illustration remains in
+      // Study Notes and remains addressable without an example button.
+      if(!evidence.length) {
+        const entry=studyCards.get(item.sharh);
+        if(entry && !entry.worked) {
+          const button=make('button','warqat-back-to-sections warqat-comparison-note-link',
+            english ? 'Open study note' : 'اِفْتَحِ الْمُلَاحَظَةَ الدِّرَاسِيَّةَ');
+          button.type='button';
+          button.dataset.warqatOpenNote=entry.id;
+          button.setAttribute('aria-label',english ? `Open study note: ${entry.title.en}` :
+            `اِفْتَحِ الْمُلَاحَظَةَ الدِّرَاسِيَّةَ: ${entry.title.ar}`);
+          button.addEventListener('click',()=>focusHeading(openStudyCard(entry.id)));
+          rule.append(button);
+        }
+        continue;
+      }
+      const card = make('section', 'warqat-comparison-card');
+      card.dataset.comparisonCase=item.sharh ?? `app-${item.example}`;
+      card.append(localized('h3', item.title, english));
+      if (item.question) card.append(localized('p', item.question, english, 'warqat-comparison-question'));
+      if (item.steps) {
+        const example = book.guidedExamples[item.example];
+        item.steps.forEach((step, index) => {
+          const source = example.blocks[index];
+          const block = evidenceStep({title:step.label, note:step.note, quote:source.quote}, english);
+          // The full report remains in the existing worked example.
+          if (source.report) block.append(evidenceReference(source.report, english));
+          card.append(block);
+        });
+      } else {
+        card.append(...renderStudyEvidence(evidence,english,{notes:true}));
+        card.append(studyProse(item.exampleText,english));
+      }
+      if (item.fullLabel || item.sharh) {
+        const more = make('div', 'warqat-comparison-more');
+        const fullLabel = item.fullLabel ?? {ar:'اِقْرَأِ الْمِثَالَ فِي الشَّرْحِ',en:'Read the sharḥ example'};
+        const button = make('button', 'warqat-back-to-sections', english ? fullLabel.en : fullLabel.ar);
+        button.type = 'button';
+        button.dataset.warqatFullExample = item.example ?? item.sharh;
+        button.addEventListener('click', () => {
+          focusHeading(openStudyCard(item.sharh ?? `app-${item.example}`));
+        });
+        if (item.context) more.append(studyProse(item.context, english));
+        more.append(button);
+        card.append(more);
+      }
+      grid.append(card);
+    }
+    shell.replaceChildren(lead,...(grid.childElementCount ? [grid] : []));
+    }
+  }
+
   function renderReader(section, english) {
     const article = make('article', 'warqat-lesson');
     article.id = 'warqat-lesson-' + section.id;
@@ -527,7 +879,9 @@
     passage.append(renderPassage(section, false));
     markSection(passage, 'warqatMatn', 'h3');
     const summary = markSection(notes(explanation, [section.explanation], english, 'warqat-explanation'), 'warqatExplanation', 'h3');
-    const worked = exampleSection(section, english);
+    const partition=studyItems(section.id);
+    const worked = exampleSection(section, english, partition.worked);
+    const originalNotes=partition.notes.length ? studyNoteSection(section,english,partition.notes,Boolean(worked)) : null;
     const nav = make('nav', 'warqat-topic-jumps warqat-jump-target');
     nav.id = 'warqatTopicJumps';
     nav.tabIndex = -1;
@@ -536,6 +890,26 @@
     if (worked) {
       markSection(worked, 'warqatExamples', 'h3');
       nav.append(jumpButton(examples, english, worked));
+    }
+    if (originalNotes) {
+      markSection(originalNotes,'warqatStudyNotes','h3');
+      nav.append(jumpButton(studyNotes,english,originalNotes));
+    }
+    const pilotEntry = book.ruleComparison?.entries[section.id];
+    const comparisons = (window.MIFTAH_WARQAT_COMPARISONS ?? []).filter(group=>group.topics.includes(section.id));
+    if (pilotEntry) comparisons.unshift({id:'specification-abrogation',...book.ruleComparison});
+    const comparison = comparisons.length ? comparisonDisclosure(section.id,comparisons,english) : null;
+    if (comparison) {
+      const entry = comparisons.length === 1 && pilotEntry ? pilotEntry
+        : {ar:'قَارِنِ الْمَفَاهِيمَ',en:'Compare concepts'};
+      const button = make('button', '', english ? entry.en : entry.ar);
+      button.type = 'button';
+      button.setAttribute('aria-controls', comparison.id);
+      button.addEventListener('click', () => {
+        comparison.open = true;
+        jumpTo(comparison.firstElementChild);
+      });
+      nav.append(button);
     }
     article.append(nav);
     if (section.id === 'rulings') {
@@ -546,7 +920,9 @@
       article.append(cue);
     }
     article.append(passage, summary);
+    if (comparison) article.append(comparison);
     if (worked) article.append(worked);
+    if (originalNotes) article.append(originalNotes);
     if (section.variants?.length) article.append(notes(variants, section.variants, english, 'warqat-variants'));
     article.append(jumpButton({ar:'الْعَوْدَةُ إِلَى أَقْسَامِ الْمَوْضُوعِ',en:'Back to topic sections'}, english, nav, 'warqat-back-to-sections'));
     return article;
@@ -571,27 +947,44 @@
     }
     content.firstElementChild.id = 'warqatTopicHeading';
     panel.replaceChildren(content);
+    addQuizContextReturn();
+  }
+
+  function addQuizContextReturn() {
+    const heading = panel.querySelector('#warqatExamplesHeading');
+    if (!quizVisit || !heading || panel.querySelector('.warqat-quiz-context-return')) return;
+    const button = make('button','back-link warqat-quiz-context-return',
+      currentLanguage==='en' ? 'Back to quiz' : 'الْعَوْدَةُ إِلَى الِاخْتِبَارِ');
+    button.type='button';
+    button.addEventListener('click',()=>fromQuiz.click());
+    heading.after(button);
+  }
+
+  function selectTopic(next) {
+    selected = next;
+    topic.value = selected.id;
+    if (!quizVisit) try { localStorage.setItem(topicKey, selected.id); } catch (_) {}
+    renderSelected();
   }
 
   topic.addEventListener('change', () => {
     const next = topicsById.get(topic.value);
     if (!next || next === selected) return;
-    selected = next;
-    try { localStorage.setItem(topicKey, selected.id); } catch (_) {}
-    renderSelected();
+    selectTopic(next);
     // Keep the native picker focused for repeated keyboard selection.
     controls.scrollIntoView({block: 'start', inline: 'nearest', behavior: 'instant'});
   });
 
-  for (const button of modes) {
-    button.addEventListener('click', () => {
-      const next = button.dataset.warqatMode === 'memory';
-      if (next === memorizing) return;
-      memorizing = next;
-      modes.forEach(mode => mode.setAttribute('aria-pressed', String(mode === button)));
-      renderSelected();
-    });
+  function selectMode(memory) {
+    memorizing = memory;
+    modes.forEach(mode=>mode.setAttribute('aria-pressed',String((mode.dataset.warqatMode === 'memory') === memory)));
   }
+  for (const button of modes) button.addEventListener('click', () => {
+    const next = button.dataset.warqatMode === 'memory';
+    if (next === memorizing) return;
+    selectMode(next);
+    renderSelected();
+  });
 
   window.renderMiftahWarqat = lang => {
     if (lang === currentLanguage) return;
@@ -606,5 +999,71 @@
     }));
     topic.value = selected.id;
     renderSelected();
+  };
+
+  function captureQuizOrigin() {
+    return {topic:selected.id,memory:memorizing,examples:[...currentSharhExample],sources:[...currentExampleSource],
+      briefs:[...currentBrief],notes:[...currentStudyNote],comparisons:[...comparisonSelections]};
+  }
+
+  // These are selection hints, not content. Resolve the saved IDs against the
+  // current catalogue before restoring the origin of the temporary visit.
+  function quizOrigin(saved) {
+    const selected=topicsById.get(saved?.topic);
+    if(!selected) return quizOrigin(captureQuizOrigin());
+    const pairs=(name,valid)=>Array.isArray(saved[name]) ? saved[name].slice(0,topicsById.size)
+      .filter(pair=>Array.isArray(pair) && pair.length===2 && topicsById.has(pair[0]) && valid(...pair)) : [];
+    const matches=(topic,id,lane,worked)=> {
+      const entry=studyCards.get(id);
+      return entry?.topic===topic && entry.worked===worked && (!lane || entry.lane===lane);
+    };
+    return {selected,memory:saved.memory===true,
+      examples:pairs('examples',(topic,id)=>matches(topic,id,'sharh',true)),
+      sources:pairs('sources',(topic,lane)=>studyItems(topic).worked.some(entry=>entry.lane===lane)),
+      briefs:pairs('briefs',(topic,id)=>matches(topic,id,'brief',true)),
+      notes:pairs('notes',(topic,id)=>matches(topic,id,null,false)),
+      comparisons:pairs('comparisons',(topic,id)=>id==='specification-abrogation' ? Boolean(book.ruleComparison?.entries[topic]) :
+        (window.MIFTAH_WARQAT_COMPARISONS ?? []).some(group=>group.id===id && group.topics.includes(topic)))};
+  }
+
+  window.MIFTAH_WARQAT_READER = {
+    make, localized, studyProse, renderStudyEvidence, cardEvidence, quizEvidence, focusHeading,
+    studyItems, comparisonEvidence, briefEvidence, guidedEvidence, workedEvidence,
+    hasCard:id=>studyCards.has(id),
+    openStudyCard(id) {
+      const target=openStudyCard(id);
+      if (target) {
+        target.tabIndex=-1;
+        target.classList.add('warqat-jump-target');
+      }
+      return target;
+    },
+    caseProse:(item,english)=>studyProse(item.example,english,cardReading.get(item.id)),
+    captureQuizOrigin,
+    visitFromQuiz(id,origin) {
+      if (!sharhById.has(id) || !studyCards.get(id)?.worked) return null;
+      quizVisit = quizOrigin(origin);
+      fromQuiz.hidden = false;
+      const target = openStudyCard(id);
+      addQuizContextReturn();
+      target.tabIndex = -1;
+      target.classList.add('warqat-jump-target');
+      return target;
+    },
+    endQuizVisit() {
+      if (!quizVisit) return;
+      const snapshot = quizVisit;
+      quizVisit = null;
+      fromQuiz.hidden = true;
+      selected = snapshot.selected;
+      topic.value = selected.id;
+      selectMode(snapshot.memory);
+      for (const [current,stored] of [[currentSharhExample,snapshot.examples],[currentExampleSource,snapshot.sources],
+        [currentBrief,snapshot.briefs],[currentStudyNote,snapshot.notes],[comparisonSelections,snapshot.comparisons]]) {
+        current.clear();
+        for (const [key,value] of stored) current.set(key,value);
+      }
+      renderSelected();
+    }
   };
 })();

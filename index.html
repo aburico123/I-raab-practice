@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Miftāḥ al-ʿIlm — مفتاح العلم</title>
-<link rel="stylesheet" href="warqat.css">
+<link rel="stylesheet" href="warqat.css?v=warqat-evidence-1">
 <style>
 /* Lotus is resolved only from a user's licensed local installation. Amiri is the bundled OFL fallback. */
 @font-face{font-family:"Miftah Lotus";src:local("Lotus Linotype Light"),local("Lotus-Light");font-style:normal;font-weight:400;font-display:swap}
@@ -618,12 +618,24 @@ html[data-theme=dark] .grammar-dialog{background:#202a25;color:#f6f0e3}
       <section class="screen" id="usulScreen">
         <div class="screen-backbar"><button class="back-link" type="button" data-go="home" data-i18n="warqatStudyAreas">Back to study areas</button></div>
         <h1 class="screen-heading arabic" lang="ar">أُصُولُ الْفِقْهِ</h1>
-        <div class="subject-grid">
-          <button class="subject-card" type="button" data-go="warqat"><span class="subject-icon tone-sage" aria-hidden="true"><svg class="ico"><use href="#ic-book"/></svg></span><span class="card-ar arabic" lang="ar">الْوَرَقَاتُ</span><span class="card-desc" data-i18n="warqatAuthor">Imām al-Ḥaramayn al-Juwaynī</span></button>
+        <p class="screen-sub" data-i18n="warqatChooseStudy">Choose how to study Al-Waraqāt.</p>
+        <div class="usul-study-grid">
+          <button class="subject-card usul-study-card" type="button" data-go="warqat">
+            <span class="subject-icon tone-sage" aria-hidden="true"><svg class="ico"><use href="#ic-book"/></svg></span>
+            <span class="usul-study-card-title" data-i18n="warqatMatnMode">Matn</span>
+            <span class="card-desc" data-i18n="usulDesc">Read and memorize al-Waraqāt.</span>
+          </button>
+          <button class="subject-card usul-study-card" type="button" data-go="warqatQuiz">
+            <span class="subject-icon tone-tan" aria-hidden="true"><svg class="ico"><use href="#ic-help"/></svg></span>
+            <span class="usul-study-card-title" data-i18n="warqatQuizMode">Quiz</span>
+            <span class="card-desc" data-i18n="warqatQuizDesc">Classify examples from al-Ḥaṭṭāb’s commentary.</span>
+          </button>
         </div>
       </section>
       <section class="screen" id="warqatScreen">
-        <div class="screen-backbar"><button class="back-link" type="button" data-go="usul" data-i18n="backUsul">Back to Uṣūl al-Fiqh</button></div>
+        <div class="screen-backbar"><button class="back-link" type="button" data-go="usul" data-i18n="backUsul">Back to Uṣūl al-Fiqh</button>
+          <button class="back-link warqat-quiz-back" type="button" id="warqatReaderQuizBack" data-i18n="warqatBackToQuiz" hidden>Back to quiz</button>
+        </div>
         <h1 class="screen-heading arabic" lang="ar">الْوَرَقَاتُ</h1>
         <p class="screen-sub" data-i18n="warqatCoverage">Complete matn</p>
         <div class="warqat-topic-controls" id="warqatTopicControls">
@@ -637,6 +649,11 @@ html[data-theme=dark] .grammar-dialog{background:#202a25;color:#f6f0e3}
           </div>
         </div>
         <div id="warqatTopicPanel" role="region" aria-labelledby="warqatTopicHeading" tabindex="0"></div>
+      </section>
+      <section class="screen" id="warqatQuizScreen">
+        <div class="screen-backbar"><button class="back-link" type="button" data-go="usul" data-i18n="backUsul">Back to Uṣūl al-Fiqh</button></div>
+        <h1 class="screen-heading" data-i18n="warqatQuizMode">Quiz</h1>
+        <div id="warqatQuizPane"></div>
       </section>
       <section class="screen" id="nahwScreen"><div class="screen-backbar"><button class="back-link" data-go="home" data-i18n="studyAreas">Back to study areas</button></div><h1 class="screen-heading" data-i18n="nahw">Nahw</h1><p class="screen-sub arabic ui-ar" lang="ar">النحو</p><div class="choice-grid"><button class="choice-card" data-start="book" aria-pressed="false"><span class="card-top"><span class="card-icon tone-sage"><svg class="ico" aria-hidden="true"><use href="#ic-book"/></svg></span><span class="card-radio" aria-hidden="true"></span></span><span class="card-ar arabic ui-ar" lang="ar">تدريبات الكتاب</span><span class="card-title" data-i18n="bookPractice">Book Practice</span><span class="card-desc" data-i18n="bookDesc">Examples verified against the selected edition.</span></button><button class="choice-card" data-study="testSetup"><span class="card-icon tone-tan" aria-hidden="true">?</span><span class="card-ar arabic" lang="ar">اِخْتَبِرْنِي</span><span class="card-title" data-i18n="testMe">Test me</span><span class="card-desc" data-i18n="testDesc"></span></button><button class="choice-card" data-start="extra" aria-pressed="false"><span class="card-top"><span class="card-icon tone-tan"><svg class="ico" aria-hidden="true"><use href="#ic-cycle"/></svg></span><span class="card-radio" aria-hidden="true"></span></span><span class="card-ar arabic ui-ar" lang="ar">تدريبات إضافية</span><span class="card-title" data-i18n="extraPractice">Extra Practice</span><span class="card-desc" data-i18n="extraDesc">Checked generated patterns for the opening lesson.</span></button><button class="choice-card" data-help aria-pressed="false"><span class="card-top"><span class="card-icon tone-slate"><svg class="ico" aria-hidden="true"><use href="#ic-help"/></svg></span><span class="card-radio" aria-hidden="true"></span></span><span class="card-ar arabic ui-ar" lang="ar">شرح الباب</span><span class="card-title" data-i18n="chapterHelp">Chapter Help</span><span class="card-desc" data-i18n="helpDesc">Review terms and rules separately.</span></button><button class="choice-card" data-study="review"><span class="card-ar arabic" lang="ar">رَاجِعْ لَاحِقًا</span><span class="card-title" data-i18n="reviewLater">Review later</span><span class="card-desc" data-i18n="reviewDesc"></span></button></div></section>
       <section class="screen" id="testSetupScreen">
@@ -702,9 +719,14 @@ html[data-theme=dark] .grammar-dialog{background:#202a25;color:#f6f0e3}
 <script src="lesson-data.js?v=ishtighal-chapter"></script>
 <script src="why-parse-pilot.js?v=why-rollout-282-301"></script>
 <script src="study-tools.js?v=study-preview-2"></script>
-<script src="warqat-data.js"></script>
-<script src="warqat-sharh-examples.js"></script>
-<script src="warqat-reader.js"></script>
+<script src="warqat-data.js?v=warqat-evidence-1"></script>
+<script src="warqat-sharh-examples.js?v=warqat-evidence-1"></script>
+<script src="warqat-study-witnesses.js?v=warqat-evidence-1"></script>
+<script src="warqat-verified-examples.js?v=warqat-evidence-1"></script>
+<script src="warqat-comparisons.js?v=warqat-evidence-1"></script>
+<script src="warqat-reader.js?v=warqat-evidence-1"></script>
+<script src="warqat-quiz-data.js?v=warqat-evidence-1"></script>
+<script src="warqat-quiz.js?v=warqat-evidence-1"></script>
 <script>
 (function(){
 'use strict';
@@ -724,7 +746,13 @@ Object.assign(copy.en, {
   warqatCoverage:'Complete matn',
   warqatTopic:'Topic',
   warqatRead:'Read',
-  warqatMemorize:'Memorize'
+  warqatMemorize:'Memorize',
+  warqatChooseStudy:'Choose how to study Al-Waraqāt.',
+  warqatMatnMode:'Matn',
+  warqatQuizMode:'Quiz',
+  warqatQuizDesc:'Classify examples from al-Ḥaṭṭāb’s commentary.',
+  warqatQuizCrumb:'Uṣūl al-Fiqh · Quiz',
+  warqatBackToQuiz:'Back to quiz'
 });
 Object.assign(copy.ar, {
   usulDesc:'قِرَاءَةُ مَتْنِ الْوَرَقَاتِ وَحِفْظُهُ.',
@@ -736,9 +764,15 @@ Object.assign(copy.ar, {
   warqatCoverage:'الْمَتْنُ كَامِلًا',
   warqatTopic:'الْمَوْضُوعُ',
   warqatRead:'قِرَاءَةٌ',
-  warqatMemorize:'حِفْظٌ'
+  warqatMemorize:'حِفْظٌ',
+  warqatChooseStudy:'اِخْتَرْ طَرِيقَةَ دِرَاسَةِ الْوَرَقَاتِ.',
+  warqatMatnMode:'الْمَتْنُ',
+  warqatQuizMode:'الِاخْتِبَارُ',
+  warqatQuizDesc:'صَنِّفْ أَمْثِلَةً مِنْ شَرْحِ الْحَطَّابِ.',
+  warqatQuizCrumb:'أُصُولُ الْفِقْهِ · الِاخْتِبَارُ',
+  warqatBackToQuiz:'الْعَوْدَةُ إِلَى الِاخْتِبَارِ'
 });
-const vocalizedWarqatUi = new Set(['usulDesc','warqatStudyAreas','warqatAuthor','backUsul','usulCrumb','warqatCrumb','warqatCoverage','warqatTopic','warqatRead','warqatMemorize']);
+const vocalizedWarqatUi = new Set(['usulDesc','warqatStudyAreas','warqatAuthor','backUsul','usulCrumb','warqatCrumb','warqatCoverage','warqatTopic','warqatRead','warqatMemorize','warqatChooseStudy','warqatMatnMode','warqatQuizMode','warqatQuizDesc','warqatQuizCrumb','warqatBackToQuiz']);
 const accessibleNames = {
  en: {primaryNavigation:'Primary navigation',openMenu:'Open menu',closeMenu:'Close menu',brandHome:'Miftāḥ al-ʿIlm — Home',theme:'Theme',language:'Language',themePreference:'Theme preference',bab:'Bāb or section',chapter:'Chapter within bāb',helpBab:'Help bāb or section',helpChapter:'Help chapter within bāb',exampleFilter:'Example filter',filterAll:'All examples',filterQuran:'Qurʾānic examples',adjacentChapters:'Adjacent chapters'},
  ar: {primaryNavigation:'التنقل الرئيسي',openMenu:'افتح قائمة التنقل',closeMenu:'أغلق قائمة التنقل',brandHome:'مفتاح العلم، الرئيسية',theme:'المظهر',language:'اللغة',themePreference:'تفضيل المظهر',bab:'الباب أو القسم',chapter:'الفصل داخل الباب',helpBab:'باب الشرح أو قسمه',helpChapter:'الفصل داخل باب الشرح',exampleFilter:'تصفية الأمثلة',filterAll:'كل الأمثلة',filterQuran:'الأمثلة القرآنية',adjacentChapters:'الفصول المجاورة'}
@@ -918,8 +952,20 @@ function focusVisible(target, scrollBlock) {
  if (scrollBlock) target.scrollIntoView({block:scrollBlock,inline:'nearest'});
  return true;
 }
+function warqatCardInUrl() {
+ return /^#warqat-card=([a-z0-9-]+)$/.exec(location.hash)?.[1];
+}
 function setScreen(screen, {target, scrollBlock} = {}) {
  setDrawerOpen(false, {restoreFocus:false});
+ if(state.screen==='warqat' && screen!=='warqat') {
+  window.MIFTAH_WARQAT_READER.endQuizVisit();
+  window.MIFTAH_WARQAT_QUIZ.clearSourceVisit();
+  if(warqatCardInUrl()) {
+   const clean=new URL(location.href);
+   clean.hash='';
+   history.replaceState(history.state,'',clean);
+  }
+ }
  state.screen = screen;
  render();
  window.scrollTo(0, 0);
@@ -992,7 +1038,7 @@ function renderAccessibleNames() {
 function renderLanguage(){const arabic=state.lang==='ar';document.documentElement.lang=arabic?'ar':'en';document.documentElement.dir=arabic?'rtl':'ltr';document.body.classList.toggle('rtl',arabic);document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===state.lang));document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=tr(el.dataset.i18n));document.querySelectorAll('.ui-ar').forEach(el=>{if(el.dataset.arSource===undefined)el.dataset.arSource=el.textContent;el.textContent=stripMarks(el.dataset.arSource)})}
 function renderTheme(){document.documentElement.dataset.theme=state.theme;document.querySelectorAll('[data-theme-choice]').forEach(button=>{const active=button.dataset.themeChoice===state.theme;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))})}
 function renderPickers(){fillSelect($('babSelect'),topBabs,babRoot(state.selectedBabId).id);fillChapterPicker($('chapterSelect'),state.selectedBabId,state.selectedChapterId);$('babSelect').disabled=state.mode==='extra';$('chapterSelect').disabled=state.mode==='extra';fillSelect($('helpBabSelect'),topBabs,babRoot(state.helpBabId).id);fillChapterPicker($('helpChapterSelect'),state.helpBabId,state.helpChapterId);$('exampleFilter').hidden=state.mode!=='book';document.querySelectorAll('[data-filter]').forEach(button=>{const active=button.dataset.filter===state.bookFilter;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))})}
-function renderNav(){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===`${state.screen}Screen`));const activeNav=['home','usul','warqat'].includes(state.screen)?'home':state.screen==='preferences'?'preferences':'nahw';document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.go===activeNav));const crumbKeys={home:'home',usul:'usulCrumb',warqat:'warqatCrumb',nahw:'nahwCrumb',help:'helpCrumb',preferences:'preferencesCrumb',testSetup:'testMe',testRun:'testMe',review:'reviewLater',practice:state.mode==='book'?'bookCrumb':'extraCrumb'};$('crumb').textContent=tr(crumbKeys[state.screen]);const category=['book','extra','help'].includes(state.category)?state.category:'book';document.querySelectorAll('.choice-card').forEach(card=>{if(card.dataset.study)return;const selected=(card.dataset.start||'help')===category;card.classList.toggle('selected',selected);card.setAttribute('aria-pressed',String(selected))});$('returnPractice').style.display=state.resumeAvailable?'inline-flex':'none';$('backHelpLink').style.display=state.helpLaunch?'inline-flex':'none';$('chapterEssentialsBtn').hidden=state.mode!=='book';$('chapterEssentialsBtn').textContent=helpUi('chapterEssentials')}
+function renderNav(){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===`${state.screen}Screen`));const activeNav=['home','usul','warqat','warqatQuiz'].includes(state.screen)?'home':state.screen==='preferences'?'preferences':'nahw';document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.go===activeNav));const crumbKeys={home:'home',usul:'usulCrumb',warqat:'warqatCrumb',warqatQuiz:'warqatQuizCrumb',nahw:'nahwCrumb',help:'helpCrumb',preferences:'preferencesCrumb',testSetup:'testMe',testRun:'testMe',review:'reviewLater',practice:state.mode==='book'?'bookCrumb':'extraCrumb'};$('crumb').textContent=tr(crumbKeys[state.screen]);const category=['book','extra','help'].includes(state.category)?state.category:'book';document.querySelectorAll('.choice-card').forEach(card=>{if(card.dataset.study)return;const selected=(card.dataset.start||'help')===category;card.classList.toggle('selected',selected);card.setAttribute('aria-pressed',String(selected))});$('returnPractice').style.display=state.resumeAvailable?'inline-flex':'none';$('backHelpLink').style.display=state.helpLaunch?'inline-flex':'none';$('chapterEssentialsBtn').hidden=state.mode!=='book';$('chapterEssentialsBtn').textContent=helpUi('chapterEssentials')}
 const exerciseLocation=id=>{for(const chapter of chapters){const index=chapter.book.findIndex(item=>item.id===id);if(index!==-1)return{chapter,index,exercise:chapter.book[index]}}return null};
 function quranReferenceHtml(exercise){return exercise.quran?`<span class="quran-ref">(${escapeHtml(stripMarks(`سُورَةُ ${exercise.quran.surahAr}`))}، ${escapeHtml(exercise.quran.ayahAr)})</span>`:''}
 const quranQuoteHtml = html => `<span class="quran-quote">﴿${html}﴾</span>`;
@@ -1420,7 +1466,15 @@ $('grammarDialog').addEventListener('click',event=>{
  const rect=event.target.getBoundingClientRect();
  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dismissGrammar();
 });
-function render(){validateSelection();renderLanguage();renderAccessibleNames();renderTheme();renderPickers();renderNav();renderPractice();renderExampleJump(selectedChapter(),state.mode==='book'?bookExercises():null,state.mode==='book'?currentExercise():null);renderHelp();renderStudyScreens();if(state.screen==='warqat')window.renderMiftahWarqat(state.lang);save()}
+function render(){validateSelection();renderLanguage();renderAccessibleNames();renderTheme();renderPickers();renderNav();renderPractice();renderExampleJump(selectedChapter(),state.mode==='book'?bookExercises():null,state.mode==='book'?currentExercise():null);renderHelp();renderStudyScreens();if(state.screen==='warqat')window.renderMiftahWarqat(state.lang);if(state.screen==='warqatQuiz')window.MIFTAH_WARQAT_QUIZ.render(state.lang);save()}
+$('warqatQuizPane').addEventListener('warqat-quiz-source',event=>{
+ const reader=window.MIFTAH_WARQAT_READER;
+ const visit=window.MIFTAH_WARQAT_QUIZ.startSourceVisit(event.detail,reader.captureQuizOrigin());
+ if(visit) setScreen('warqat',{target:()=>reader.visitFromQuiz(visit.id,visit.origin),scrollBlock:'start'});
+});
+$('warqatReaderQuizBack').addEventListener('click',()=>{
+ setScreen('warqatQuiz',{target:()=>$('warqatQuizFeedbackHeading'),scrollBlock:'start'});
+});
 document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>setScreen(button.dataset.go)));document.querySelectorAll('[data-start]').forEach(button=>button.addEventListener('click',()=>startPractice(button.dataset.start)));document.querySelectorAll('[data-help]').forEach(button=>button.addEventListener('click',openHelp));document.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener('click',()=>{state.lang=button.dataset.lang;render()}));
 document.querySelectorAll('[data-theme-choice]').forEach(button=>button.addEventListener('click',()=>{state.theme=button.dataset.themeChoice;render()}));
 $('nahwMenuLink').addEventListener('click',()=>setScreen('nahw'));$('backHelpLink').addEventListener('click',returnToHelp);$('chapterEssentialsBtn').addEventListener('click',openChapterEssentials);$('helpNahwLink').addEventListener('click',()=>setScreen('nahw'));$('returnPractice').addEventListener('click',restorePracticeState);$('returnNahw').addEventListener('click',()=>setScreen('nahw'));$('helpPreviousChapter').addEventListener('click',()=>navigateHelpChapter(-1));$('helpNextChapter').addEventListener('click',()=>navigateHelpChapter(1));$('helpJumpNav').addEventListener('click',event=>{const button=event.target.closest('[data-help-jump]');if(button)scrollHelpTarget(button.dataset.helpJump)});$('helpEssentials').addEventListener('click',event=>{const open=event.target.closest('[data-open-exercise]');if(open)openVisualExercise(open.dataset.openExercise,open.dataset.helpAnchor)});$('revealBtn').addEventListener('click',()=>{if(state.screen==='testRun'){const s=state.study.session;if(!s||!study.active.has(s.queue[s.index]))return;s.revealed=!s.revealed;}else state.revealed=!state.revealed;render()});$('previousBtn').addEventListener('click',()=>{const index=currentIndex();if(index<=0)return;if(state.mode==='book')selectBookExercise(bookExercises()[index-1]);else state.generatedIndex-=1;state.revealed=false;render()});$('nextBtn').addEventListener('click',()=>{if(state.screen==='testRun'){advanceTest();return;}if(state.mode==='book'){const list=bookExercises(),index=currentIndex();if(index>=list.length-1)return;selectBookExercise(list[index+1])}else state.generatedIndex+=1;state.revealed=false;render()});
@@ -1513,6 +1567,20 @@ $('primaryDrawer').addEventListener('keydown', event=>{
 });
 window.miftahTestState=()=>({...state});window.miftahArabicDisplay={stripMarks,arabicDisplay,quotedWords,emphasizeIraab};window.miftahContentSummary=()=>chapters.map(c=>({id:c.id,babId:c.babId,pages:c.pages,count:c.book.length,ids:c.book.map(e=>e.id)}));render();
 setDrawerOpen(false);
+const openWarqatLink=()=>{
+ const id=warqatCardInUrl();
+ const reader=window.MIFTAH_WARQAT_READER;
+ if(!id || !reader.hasCard(id)) return false;
+ reader.endQuizVisit();
+ window.MIFTAH_WARQAT_QUIZ.clearSourceVisit();
+ setScreen('warqat',{target:()=>reader.openStudyCard(id),scrollBlock:'start'});
+ return true;
+};
+if(!openWarqatLink() && state.screen==='warqat') {
+ const visit=window.MIFTAH_WARQAT_QUIZ.sourceVisit();
+ if(visit) setScreen('warqat',{target:()=>window.MIFTAH_WARQAT_READER.visitFromQuiz(visit.id,visit.origin),scrollBlock:'start'});
+}
+window.addEventListener('hashchange',openWarqatLink);
 // A query-scoped, read-only snapshot lets release audits compare every rendered
 // sentence and card with the exact data that produced it. It contains only the
 // same public lesson content already delivered to the browser.

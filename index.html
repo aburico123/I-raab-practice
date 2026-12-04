@@ -613,18 +613,18 @@ html[data-theme=dark] .grammar-dialog{background:#202a25;color:#f6f0e3}
     <header class="topbar"><button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open menu" aria-controls="primaryDrawer" aria-expanded="false">☰</button><button class="mobile-brand" data-go="home" aria-label="Miftāḥ al-ʿIlm — Home" data-a11y="brandHome"><svg class="brand-key ico" aria-hidden="true"><use href="#keyMark"/></svg><span class="brand-text"><span class="brand-en">Miftāḥ al-ʿIlm</span><span class="brand-ar arabic ui-ar" lang="ar">مفتاح العلم</span></span></button><div class="crumb" id="crumb">Home</div><div class="header-controls"><div class="theme-switch" aria-label="Theme" data-a11y="theme"><button class="theme-btn" data-theme-choice="light" data-i18n="light">Light</button><button class="theme-btn" data-theme-choice="dark" data-i18n="dark">Dark</button></div><div class="language-switch" aria-label="Language" data-a11y="language"><button class="lang-btn" data-lang="ar">العربية</button><button class="lang-btn" data-lang="en">English</button></div></div></header>
     <div class="content">
       <section class="screen" id="homeScreen"><h1 class="screen-heading" data-i18n="appName">Miftāḥ al-ʿIlm</h1><p class="screen-sub arabic ui-ar" lang="ar">مفتاح العلم</p><div class="subject-grid"><button class="subject-card" data-go="nahw"><span class="subject-icon tone-sage arabic" aria-hidden="true">ن</span><span class="card-ar arabic ui-ar" lang="ar">النحو</span><span class="card-title" data-i18n="nahw">Nahw</span><span class="card-desc" data-i18n="nahwDesc">Practice complete iʿrāb from al-Mutammimah.</span></button>
-        <button class="subject-card" type="button" data-go="usul"><span class="subject-icon tone-tan arabic" aria-hidden="true">أ</span><span class="card-ar arabic" lang="ar">أصول الفقه</span><span class="card-desc" data-i18n="usulDesc">Read and memorize al-Waraqāt.</span></button>
+        <button class="subject-card" type="button" data-go="usul"><span class="subject-icon tone-tan arabic" aria-hidden="true">أ</span><span class="card-ar arabic" lang="ar">أُصُولُ الْفِقْهِ</span><span class="card-desc" data-i18n="usulDesc">Read and memorize al-Waraqāt.</span></button>
       </div></section>
       <section class="screen" id="usulScreen">
-        <div class="screen-backbar"><button class="back-link" type="button" data-go="home" data-i18n="studyAreas">Back to study areas</button></div>
-        <h1 class="screen-heading arabic" lang="ar">أصول الفقه</h1>
+        <div class="screen-backbar"><button class="back-link" type="button" data-go="home" data-i18n="warqatStudyAreas">Back to study areas</button></div>
+        <h1 class="screen-heading arabic" lang="ar">أُصُولُ الْفِقْهِ</h1>
         <div class="subject-grid">
-          <button class="subject-card" type="button" data-go="warqat"><span class="subject-icon tone-sage" aria-hidden="true"><svg class="ico"><use href="#ic-book"/></svg></span><span class="card-ar arabic" lang="ar">الورقات</span><span class="card-desc" data-i18n="warqatAuthor">Imām al-Ḥaramayn al-Juwaynī</span></button>
+          <button class="subject-card" type="button" data-go="warqat"><span class="subject-icon tone-sage" aria-hidden="true"><svg class="ico"><use href="#ic-book"/></svg></span><span class="card-ar arabic" lang="ar">الْوَرَقَاتُ</span><span class="card-desc" data-i18n="warqatAuthor">Imām al-Ḥaramayn al-Juwaynī</span></button>
         </div>
       </section>
       <section class="screen" id="warqatScreen">
         <div class="screen-backbar"><button class="back-link" type="button" data-go="usul" data-i18n="backUsul">Back to Uṣūl al-Fiqh</button></div>
-        <h1 class="screen-heading arabic" lang="ar">الورقات</h1>
+        <h1 class="screen-heading arabic" lang="ar">الْوَرَقَاتُ</h1>
         <p class="screen-sub" data-i18n="warqatCoverage">Complete matn</p>
         <div class="warqat-topic-controls" id="warqatTopicControls">
           <label class="picker-field warqat-topic-field" for="warqatTopic">
@@ -716,6 +716,7 @@ const copy={
 };
 Object.assign(copy.en, {
   usulDesc:'Read and memorize al-Waraqāt.',
+  warqatStudyAreas:copy.en.studyAreas,
   warqatAuthor:'Imām al-Ḥaramayn al-Juwaynī',
   backUsul:'Back to Uṣūl al-Fiqh',
   usulCrumb:'Uṣūl al-Fiqh',
@@ -726,16 +727,18 @@ Object.assign(copy.en, {
   warqatMemorize:'Memorize'
 });
 Object.assign(copy.ar, {
-  usulDesc:'قراءة متن الورقات وحفظه.',
-  warqatAuthor:'إمام الحرمين الجويني',
-  backUsul:'العودة إلى أصول الفقه',
-  usulCrumb:'أصول الفقه',
-  warqatCrumb:'أصول الفقه · الورقات',
-  warqatCoverage:'المتن كاملًا',
-  warqatTopic:'الموضوع',
-  warqatRead:'قراءة',
-  warqatMemorize:'حفظ'
+  usulDesc:'قِرَاءَةُ مَتْنِ الْوَرَقَاتِ وَحِفْظُهُ.',
+  warqatStudyAreas:'الْعَوْدَةُ إِلَى مَجَالَاتِ الدِّرَاسَةِ',
+  warqatAuthor:'إِمَامُ الْحَرَمَيْنِ الْجُوَيْنِيُّ',
+  backUsul:'الْعَوْدَةُ إِلَى أُصُولِ الْفِقْهِ',
+  usulCrumb:'أُصُولُ الْفِقْهِ',
+  warqatCrumb:'أُصُولُ الْفِقْهِ · الْوَرَقَاتُ',
+  warqatCoverage:'الْمَتْنُ كَامِلًا',
+  warqatTopic:'الْمَوْضُوعُ',
+  warqatRead:'قِرَاءَةٌ',
+  warqatMemorize:'حِفْظٌ'
 });
+const vocalizedWarqatUi = new Set(['usulDesc','warqatStudyAreas','warqatAuthor','backUsul','usulCrumb','warqatCrumb','warqatCoverage','warqatTopic','warqatRead','warqatMemorize']);
 const accessibleNames = {
  en: {primaryNavigation:'Primary navigation',openMenu:'Open menu',closeMenu:'Close menu',brandHome:'Miftāḥ al-ʿIlm — Home',theme:'Theme',language:'Language',themePreference:'Theme preference',bab:'Bāb or section',chapter:'Chapter within bāb',helpBab:'Help bāb or section',helpChapter:'Help chapter within bāb',exampleFilter:'Example filter',filterAll:'All examples',filterQuran:'Qurʾānic examples',adjacentChapters:'Adjacent chapters'},
  ar: {primaryNavigation:'التنقل الرئيسي',openMenu:'افتح قائمة التنقل',closeMenu:'أغلق قائمة التنقل',brandHome:'مفتاح العلم، الرئيسية',theme:'المظهر',language:'اللغة',themePreference:'تفضيل المظهر',bab:'الباب أو القسم',chapter:'الفصل داخل الباب',helpBab:'باب الشرح أو قسمه',helpChapter:'الفصل داخل باب الشرح',exampleFilter:'تصفية الأمثلة',filterAll:'كل الأمثلة',filterQuran:'الأمثلة القرآنية',adjacentChapters:'الفصول المجاورة'}
@@ -880,7 +883,7 @@ function emphasizeIraab(text,tokenWord){
  const startsWithComponent=merged.some(range=>range.start<=1);
  return startsWithComponent?html:`<strong class="parsed-focus">${escapeHtml(tokenWord)}</strong><span class="focus-separator"> — </span>${html}`;
 }
-const $=id=>document.getElementById(id),save=()=>localStorage.setItem(STORAGE_KEY,JSON.stringify(state)),tr=key=>{const value=copy[state.lang][key]||key;return state.lang==='ar'?stripMarks(value):value},helpUi=key=>copy[state.lang][key]||key;
+const $=id=>document.getElementById(id),save=()=>localStorage.setItem(STORAGE_KEY,JSON.stringify(state)),tr=key=>{const value=copy[state.lang][key]||key;return state.lang==='ar'&&!vocalizedWarqatUi.has(key)?stripMarks(value):value},helpUi=key=>copy[state.lang][key]||key;
 const babById=id=>babs.find(b=>b.id===id)||babs[0],chapterById=id=>chapters.find(c=>c.id===id)||chapters[0],chaptersFor=babId=>chapters.filter(c=>c.babId===babId).sort((a,b)=>a.order-b.order);
 const topBabs=babs.filter(bab=>!bab.parentId),babRoot=id=>{const bab=babById(id);return bab.parentId?babById(bab.parentId):bab};
 const arabicDigits=value=>String(value).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
@@ -977,7 +980,7 @@ function openChapterEssentials() {
  setScreen('help', {target:()=>$('helpCore'),scrollBlock:'start'});
 }
 accessibleNames.en.warqatMode = 'Al-Waraqāt view';
-accessibleNames.ar.warqatMode = 'طريقة عرض الورقات';
+accessibleNames.ar.warqatMode = 'طَرِيقَةُ عَرْضِ الْوَرَقَاتِ';
 const accessibleName = key => (accessibleNames[state.lang] || accessibleNames.en)[key];
 function renderAccessibleNames() {
  for (const element of document.querySelectorAll('[data-a11y]')) {

@@ -12,7 +12,7 @@ window.MIFTAH_WARQAT = {
   sections: [
     {
       id: 'opening',
-      ar: 'الأصل والفرع والفقه',
+      ar: 'الْأَصْلُ وَالْفَرْعُ وَالْفِقْهُ',
       en: 'Foundation, branch, and fiqh',
       matn: {viewer: 5, printed: 4},
       sharh: {viewer: '7–12', printed: '28–33'},
@@ -24,25 +24,25 @@ window.MIFTAH_WARQAT = {
         {text: 'وَالْفِقْهُ: مَعْرِفَةُ الْأَحْكَامِ الشَّرْعِيَّةِ الَّتِي طَرِيقُهَا الاجْتِهَادُ.'}
       ],
       explanation: {
-        ar: 'يشرح الجويني كلمتَي «أصول الفقه» أولًا: الأصل يعتمد عليه الفرع، والفقه هنا معرفة الأحكام الشرعية التي تُستنبط بالاجتهاد.',
-        en: 'Al-Juwaynī begins with the words that make up the name of the discipline. A branch depends on its foundation. Here, fiqh is knowing legal rulings reached through scholarly reasoning.'
+        ar: 'يُفَسِّرُ الْجُوَيْنِيُّ كَلِمَتَيْ «أُصُولِ الْفِقْهِ». الْأَصْلُ مَا يُبْنَى عَلَيْهِ غَيْرُهُ، كَمَا يُبْنَى الْجِدَارُ عَلَى أَسَاسِهِ. وَالْفِقْهُ هُنَا مَعْرِفَةُ الْأَحْكَامِ الشَّرْعِيَّةِ الَّتِي يَسْتَخْرِجُهَا الْفَقِيهُ بِالِاجْتِهَادِ.',
+        en: 'Al-Juwaynī starts with the words in “uṣūl al-fiqh.” An aṣl is a foundation: a wall, for instance, depends on its base. Fiqh here means knowing legal rulings that qualified jurists work out from the evidence.'
       },
       examples: [
         {
-          ar: 'أساس الجدار أصل، والجدار فرع، لأن الجدار مبني على أساسه.',
+          ar: 'أَسَاسُ الْجِدَارِ أَصْلٌ، وَالْجِدَارُ فَرْعٌ، لِأَنَّ الْجِدَارَ مَبْنِيٌّ عَلَى أَسَاسِهِ.',
           en: 'A wall depends on its foundation. The foundation is the aṣl and the wall is the farʿ.',
           viewer: 8, printed: 29
         },
         {
-          ar: 'يذكر الحطّاب أن الوتر مندوب عند الشافعية، ويذكر المحقّق أن أبا حنيفة يقول بوجوبه. اختلاف الحكم في هذه المسألة يبيّن معنى كون طريقها الاجتهاد.',
-          en: 'Al-Ḥaṭṭāb gives witr as recommended in the Shāfiʿī school. The editor notes that Abū Ḥanīfah holds it obligatory. The difference illustrates a ruling approached through ijtihād.',
+          ar: 'يَذْكُرُ الْحَطَّابُ أَنَّ صَلَاةَ الْوِتْرِ مَنْدُوبَةٌ عِنْدَ الشَّافِعِيَّةِ، وَيَنْقُلُ الْمُحَقِّقُ أَنَّ أَبَا حَنِيفَةَ يَقُولُ بِوُجُوبِهَا. وَالْخِلَافُ فِيهَا يُبَيِّنُ أَنَّ الْفَقِيهَ يَنْظُرُ فِي الدَّلِيلِ لِيَعْرِفَ حُكْمَهَا.',
+          en: 'Al-Ḥaṭṭāb says the Shāfiʿī school recommends the witr prayer. The editor notes that Abū Ḥanīfah considers it obligatory. The difference illustrates ijtihād: working out a ruling by studying the evidence.',
           viewer: 9, printed: 30
         }
       ]
     },
     {
       id: 'rulings',
-      ar: 'الأحكام السبعة',
+      ar: 'الْأَحْكَامُ السَّبْعَةُ',
       en: 'The seven rulings',
       matn: {viewer: 5, printed: 4},
       sharh: {viewer: '12–21', printed: '33–42'},
@@ -57,24 +57,24 @@ window.MIFTAH_WARQAT = {
         {text: 'وَالْبَاطِلُ: مَا لَا يَتَعَلَّقُ بِهِ النُّفُوذُ وَلَا يُعْتَدُّ بِهِ.'}
       ],
       explanation: {
-        ar: 'الواجب والمندوب مطلوبان، والواجب يلزم فعله. المحظور والمكروه مطلوب تركهما، والمحظور يحرم فعله. المباح في نفسه يستوي فعله وتركه. والصحة والبطلان يتعلقان بكون الفعل معتبَرًا شرعًا وترتّب أثره المقصود.',
-        en: 'The first five describe what is required, recommended, permitted, prohibited, or discouraged. Validity and invalidity concern whether the act counts in law and produces its intended legal effect.'
+        ar: 'تُجِيبُ الْأَحْكَامُ الْخَمْسَةُ الْأُولَى عَنْ سُؤَالٍ: مَاذَا يُطْلَبُ مِنِّي أَنْ أَفْعَلَ أَوْ أَتْرُكَ؟ فَالْوَاجِبُ يَلْزَمُ فِعْلُهُ، وَالْمَنْدُوبُ يُسْتَحَبُّ فِعْلُهُ، وَالْمُبَاحُ يَجُوزُ فِعْلُهُ وَتَرْكُهُ. وَالْمَحْظُورُ يَلْزَمُ تَرْكُهُ، وَالْمَكْرُوهُ يُسْتَحَبُّ تَرْكُهُ. وَتُجِيبُ الصِّحَّةُ وَالْبُطْلَانُ عَنْ سُؤَالٍ آخَرَ: هَلْ يُعْتَدُّ بِالْفِعْلِ وَتَتَرَتَّبُ عَلَيْهِ آثَارُهُ؟',
+        en: 'The first five rulings answer: What should I do or leave alone? An act may be required, encouraged, allowed, prohibited, or discouraged. Validity and invalidity answer a different question: Does the act count in law and produce its intended effect?'
       },
       examples: [
         {
-          ar: 'البيع الصحيح يترتّب عليه حلّ الانتفاع بالمبيع. هذا الأثر يوضّح معنى النفوذ.',
-          en: 'A valid sale permits use of what was bought. That legal effect illustrates what it means for a transaction to take effect.',
+          ar: 'إِذَا صَحَّ الْبَيْعُ جَازَ لِلْمُشْتَرِي أَنْ يَنْتَفِعَ بِمَا اشْتَرَاهُ. هَذَا مَا يَعْنِيهِ الْحَطَّابُ بِنُفُوذِ الْبَيْعِ: تَتَرَتَّبُ عَلَيْهِ آثَارُهُ.',
+          en: 'After a valid sale, the buyer may use what they bought. That is the effect al-Ḥaṭṭāb means when he says a sale takes effect (nufūdh).',
           viewer: 20, printed: 41
         }
       ],
       variants: [
         {
-          ar: 'يسرد المتن «الفاسد» في القائمة، ثم يعرّف «الباطل». ويسرد الحطّاب «الباطل» في القائمة. وتذكر حاشية الشرح أن الحنفية يفرّقون بين الباطل والفاسد في المعاملات.',
-          en: 'The matn lists fāsid, then defines bāṭil. Al-Ḥaṭṭāb lists bāṭil. A footnote in the commentary notes the Ḥanafī distinction between the two in transactions.',
+          ar: 'يَسْرُدُ الْمَتْنُ «الفاسد» فِي الْقَائِمَةِ، ثُمَّ يُعَرِّفُ «الباطل». وَيَسْرُدُ الْحَطَّابُ «الباطل» فِي الْقَائِمَةِ. وَتَذْكُرُ حَاشِيَةُ الشَّرْحِ أَنَّ الْحَنَفِيَّةَ يُفَرِّقُونَ بَيْنَ الْبَاطِلِ وَالْفَاسِدِ فِي الْمُعَامَلَاتِ.',
+          en: 'The matn lists fāsid (“unsound”) but defines bāṭil (“invalid”). Al-Ḥaṭṭāb lists bāṭil instead. An editor’s note points out that Ḥanafīs distinguish the two terms in transactions.',
           viewer: '12، 21', printed: '33، 42'
         },
         {
-          ar: 'يعرّف المتن المحظور قبل المباح، والشرح يقدّم تعريف المباح.',
+          ar: 'يُعَرِّفُ الْمَتْنُ الْمَحْظُورَ قَبْلَ الْمُبَاحِ، وَالشَّرْحُ يُقَدِّمُ تَعْرِيفَ الْمُبَاحِ.',
           en: 'The matn defines the prohibited before the permitted. The commentary gives the definitions in the opposite order.',
           viewer: '17–18', printed: '38–39'
         }
@@ -82,7 +82,7 @@ window.MIFTAH_WARQAT = {
     },
     {
       id: 'knowledge',
-      ar: 'العلم والجهل',
+      ar: 'الْعِلْمُ وَالْجَهْلُ',
       en: 'Knowledge and ignorance',
       matn: {viewer: 5, printed: 4},
       sharh: {viewer: '21–23', printed: '42–44'},
@@ -91,17 +91,17 @@ window.MIFTAH_WARQAT = {
         {text: 'وَالْجَهْلُ: تَصَوُّرُ الشَّيْءِ عَلَى خِلَافِ مَا هُوَ فِي الْوَاقِعِ.'}
       ],
       explanation: {
-        ar: 'الفقه نوع من العلم. في هذا التعريف، العلم إدراك الشيء على حقيقته، والجهل تصوّره على وجه لا يطابق الواقع.',
-        en: 'Fiqh is a kind of knowledge. In these definitions, knowledge accords with reality, while ignorance is conceiving of a thing otherwise than it is.'
+        ar: 'الْفِقْهُ نَوْعٌ مِنَ الْعِلْمِ. فِي هَذَا التَّعْرِيفِ، الْعِلْمُ إِدْرَاكُ الشَّيْءِ عَلَى حَقِيقَتِهِ، وَالْجَهْلُ تَصَوُّرُهُ عَلَى وَجْهٍ لَا يُطَابِقُ الْوَاقِعَ.',
+        en: 'Fiqh is one kind of knowledge. In the matn’s definition, you know something when you understand it as it really is. If you understand it differently from how it actually is, that is ignorance in the sense used here.'
       },
       variants: [
         {
-          ar: 'في تعريف العلم، تقع «فِي الْوَاقِعِ» في المتن، ويوردها الحطّاب في سياق شرحه بعد انتهاء العبارة التي يقتبسها.',
-          en: 'In the definition of knowledge, fī al-wāqiʿ is part of this matn edition. Al-Ḥaṭṭāb gives it in his explanation following the words he quotes.',
+          ar: 'فِي تَعْرِيفِ الْعِلْمِ، تَقَعُ «فِي الْوَاقِعِ» فِي الْمَتْنِ، وَيُورِدُهَا الْحَطَّابُ فِي سِيَاقِ شَرْحِهِ بَعْدَ انْتِهَاءِ الْعِبَارَةِ الَّتِي يَقْتَبِسُهَا.',
+          en: 'This matn includes fī al-wāqiʿ (“in reality”) in the definition itself. Al-Ḥaṭṭāb uses those words in his explanation, just after the text he quotes.',
           viewer: 22, printed: 43
         },
         {
-          ar: 'في تعريف الجهل، يورد الشرح «على خلاف ما هو به» ويذكر أيضًا «على خلاف ما هو عليه» في بعض النسخ.',
+          ar: 'فِي تَعْرِيفِ الْجَهْلِ، يُورِدُ الشَّرْحُ «على خلاف ما هو به» وَيَذْكُرُ أَيْضًا «على خلاف ما هو عليه» فِي بَعْضِ النُّسَخِ.',
           en: 'For ignorance, the commentary quotes ʿalā khilāfi mā huwa bihi and records mā huwa ʿalayhi in some copies.',
           viewer: 23, printed: 44
         }
@@ -109,7 +109,7 @@ window.MIFTAH_WARQAT = {
     },
     {
       id: 'kinds-of-knowledge',
-      ar: 'العلم الضروري والعلم المكتسب',
+      ar: 'الْعِلْمُ الضَّرُورِيُّ وَالْعِلْمُ الْمُكْتَسَبُ',
       en: 'Immediate and acquired knowledge',
       matn: {viewer: 5, printed: 4},
       sharh: {viewer: '24–26', printed: '45–47'},
@@ -118,19 +118,19 @@ window.MIFTAH_WARQAT = {
         {text: 'وَأَمَّا الْعِلْمُ الْمُكْتَسَبُ: فَهُوَ الْمَوْقُوفُ عَلَى النَّظَرِ وَالاسْتِدْلَالِ.'}
       ],
       explanation: {
-        ar: 'الضروري يحصل من غير بحث عن دليل. والمكتسب يتوقّف حصوله على التفكير والاستدلال.',
-        en: 'Immediate knowledge is obtained without a process of reasoning. Acquired knowledge depends on reflection and inference.'
+        ar: 'الْعِلْمُ الضَّرُورِيُّ يَحْصُلُ مِنْ غَيْرِ حَاجَةٍ إِلَى نَظَرٍ وَاسْتِدْلَالٍ. أَمَّا الْعِلْمُ الْمُكْتَسَبُ فَتَصِلُ إِلَيْهِ بِالنَّظَرِ وَالِاسْتِدْلَالِ، أَيْ بِالتَّفْكِيرِ فِي الْمَسْأَلَةِ وَالِاسْتِعَانَةِ بِالدَّلِيلِ.',
+        en: 'You gain immediate knowledge (ḍarūrī) without having to reason it out. Acquired knowledge (muktasab) takes reflection and reasoning from evidence.'
       },
       examples: [
         {
-          ar: 'تعرف أن الكلّ أكبر من جزئه بمجرد فهم المعنى، من غير أن تحتاج إلى إقامة دليل. يذكره الحطّاب مثالًا للعلم الضروري.',
+          ar: 'تَعْرِفُ أَنَّ الْكُلَّ أَكْبَرُ مِنْ جُزْئِهِ بِمُجَرَّدِ فَهْمِ الْمَعْنَى، مِنْ غَيْرِ أَنْ تَحْتَاجَ إِلَى إِقَامَةِ دَلِيلٍ. يَذْكُرُهُ الْحَطَّابُ مِثَالًا لِلْعِلْمِ الضَّرُورِيِّ.',
           en: 'Once you understand the terms, you directly know that a whole is larger than one of its proper parts. Al-Ḥaṭṭāb gives this as immediate knowledge.',
           viewer: 26, printed: 47
         }
       ],
       variants: [
         {
-          ar: 'يورد الشرح «ما لم يقع» في تعريف الضروري، ثم يشرح مثال الحواس الخمس. لفظ هذه الطبعة من المتن «مَا لَا يَقَعُ» وتعريفها يقف عند الاستدلال.',
+          ar: 'يُورِدُ الشَّرْحُ «ما لم يقع» فِي تَعْرِيفِ الضَّرُورِيِّ، ثُمَّ يَشْرَحُ مِثَالَ الْحَوَاسِّ الْخَمْسِ. لَفْظُ هَذِهِ الطَّبْعَةِ مِنَ الْمَتْنِ «مَا لَا يَقَعُ» وَتَعْرِيفُهَا يَقِفُ عِنْدَ الِاسْتِدْلَالِ.',
           en: 'The commentary quotes mā lam yaqaʿ and goes on to the five senses. This matn edition reads mā lā yaqaʿ and ends the definition at istidlāl.',
           viewer: 24, printed: 45
         }
@@ -138,7 +138,7 @@ window.MIFTAH_WARQAT = {
     },
     {
       id: 'reasoning',
-      ar: 'النظر والاستدلال والدليل',
+      ar: 'النَّظَرُ وَالِاسْتِدْلَالُ وَالدَّلِيلُ',
       en: 'Reflection, inference, and evidence',
       matn: {viewer: 5, printed: 4},
       sharh: {viewer: '26–28', printed: '47–49'},
@@ -148,20 +148,20 @@ window.MIFTAH_WARQAT = {
         {text: 'وَالدَّلِيلُ: هُوَ الْمُرْشِدُ إِلَى الْمَطْلُوبِ.'}
       ],
       explanation: {
-        ar: 'النظر هو التفكير في المسألة. والاستدلال هو طلب ما يرشد إلى المطلوب. والدليل هو ما يوصل الناظر إلى ذلك المطلوب.',
-        en: 'Reflection is thinking about the matter at hand. Istidlāl is seeking evidence, and the evidence points the thinker to what they want to establish.'
+        ar: 'النَّظَرُ أَنْ تُفَكِّرَ فِي السُّؤَالِ. وَالِاسْتِدْلَالُ هُنَا أَنْ تَبْحَثَ عَمَّا يُسَاعِدُكَ عَلَى مَعْرِفَةِ الْجَوَابِ. وَمَا يُرْشِدُكَ إِلَى الْجَوَابِ هُوَ الدَّلِيلُ.',
+        en: 'Naẓar means thinking through a question. Here, istidlāl means looking for something that can answer it. The dalīl is the evidence that points you to the answer.'
       },
       variants: [
         {
-          ar: 'يورد الشرح «الفكر في حال المنظور فيه»، وفي المتن «الْفِكْرُ فِي الْمَنْظُورِ فِيهِ».',
-          en: 'The commentary includes the word ḥāl in its quotation of the definition of naẓar. The matn here does not.',
+          ar: 'يُورِدُ الشَّرْحُ «الفكر في حال المنظور فيه»، وَفِي الْمَتْنِ «الْفِكْرُ فِي الْمَنْظُورِ فِيهِ».',
+          en: 'In his quotation, al-Ḥaṭṭāb includes ḥāl, “the state of,” in the definition of reflection (naẓar). It is not in the wording of this matn.',
           viewer: 26, printed: 47
         }
       ]
     },
     {
       id: 'supposition',
-      ar: 'الظن والشك',
+      ar: 'الظَّنُّ وَالشَّكُّ',
       en: 'Supposition and doubt',
       matn: {viewer: 6, printed: 5},
       sharh: {viewer: '28–29', printed: '49–50'},
@@ -170,20 +170,20 @@ window.MIFTAH_WARQAT = {
         {text: 'وَالشَّكُّ: تَجْوِيزُ أَمْرَيْنِ لَا مَزِيَّةَ لِأَحَدِهِمَا عَلَى الْآخَرِ.'}
       ],
       explanation: {
-        ar: 'في الحالتين يحتمل الناظر أمرين. إذا ترجّح أحدهما كان الراجح ظنًّا عنده، وإذا استويا كان ذلك شكًّا.',
-        en: 'Both allow for two possibilities. With ẓann, one appears more likely. With shakk, the possibilities are evenly balanced.'
+        ar: 'فِي الْحَالَتَيْنِ يَحْتَمِلُ النَّاظِرُ أَمْرَيْنِ. إِذَا تَرَجَّحَ أَحَدُهُمَا كَانَ الرَّاجِحُ ظَنًّا عِنْدَهُ، وَإِذَا اسْتَوَيَا كَانَ ذَلِكَ شَكًّا.',
+        en: 'When two answers seem equally likely, you are in doubt (shakk). If one seems more likely but you could still be wrong, that is ẓann: a judgment you lean toward.'
       },
       examples: [
         {
-          ar: 'إذا احتملت أن زيدًا قام أو لم يقم، واستوى الاحتمالان عندك، فهذا شك. وإذا رجح عندك أنه قام مع بقاء احتمال أنه لم يقم، فهذا ظن.',
-          en: 'If it seems equally possible that Zayd stood or stayed seated, that is doubt. If standing seems more likely while the other possibility remains open, that is supposition.',
+          ar: 'إِذَا احْتَمَلْتَ أَنَّ زَيْدًا قَامَ أَوْ لَمْ يَقُمْ، وَاسْتَوَى الِاحْتِمَالَانِ عِنْدَكَ، فَهَذَا شَكٌّ. وَإِذَا رَجَحَ عِنْدَكَ أَنَّهُ قَامَ مَعَ بَقَاءِ احْتِمَالِ أَنَّهُ لَمْ يَقُمْ، فَهَذَا ظَنٌّ.',
+          en: 'Did Zayd stand up or not? If both seem equally likely, you are in doubt. If you think he probably stood but are not sure, that is ẓann.',
           viewer: 29, printed: 50
         }
       ]
     },
     {
       id: 'usul-definition',
-      ar: 'تعريف أصول الفقه',
+      ar: 'تَعْرِيفُ أُصُولِ الْفِقْهِ',
       en: 'The definition of uṣūl al-fiqh',
       matn: {viewer: 6, printed: 5},
       sharh: {viewer: '29–30', printed: '50–51'},
@@ -191,8 +191,8 @@ window.MIFTAH_WARQAT = {
         {text: 'وَأُصُولُ الْفِقْهِ: طُرُقُهُ عَلَى سَبِيلِ الْإِجْمَالِ، وَكَيْفِيَّةُ الاسْتِدْلَالِ بِهَا.'}
       ],
       explanation: {
-        ar: 'يدرس أصول الفقه طرق معرفة الأحكام على وجه عام، وكيفية استعمالها. من ذلك دراسة دلالة الأمر عمومًا، وكيف يقدَّم الدليل الخاص على العام عند اجتماعهما.',
-        en: 'Uṣūl al-fiqh studies the general ways of arriving at rulings and how to use them. Examples are what command forms generally indicate and how specific evidence takes precedence over general evidence where both apply.'
+        ar: 'يَدْرُسُ أُصُولُ الْفِقْهِ كَيْفَ نَفْهَمُ الْأَدِلَّةَ لِنَسْتَخْرِجَ مِنْهَا الْأَحْكَامَ. فَهُوَ يَسْأَلُ مَثَلًا: عَلَامَ تَدُلُّ صِيغَةُ الْأَمْرِ عَادَةً؟ وَكَيْفَ نَعْمَلُ بِنَصٍّ عَامٍّ إِذَا بَيَّنَ نَصٌّ خَاصٌّ أَنَّ بَعْضَ الْحَالَاتِ لَا يَدْخُلُ فِي الْحُكْمِ؟',
+        en: 'Uṣūl al-fiqh studies how to read evidence and use it to work out rulings. For example: What does a command normally tell us? How do we read a general rule if a specific text shows that some cases fall outside it?'
       }
     }
   ]
@@ -216,18 +216,18 @@ window.MIFTAH_WARQAT = {
 
   add('topics', 'أَبْوَابُ أُصُولِ الْفِقْهِ', 'Topics of uṣūl al-fiqh', [5], [52], [
     readOnly('وَأَبْوَابُ أُصُولِ الْفِقْهِ: أَقْسَامُ الْكَلَامِ، وَالْأَمْرُ وَالنَّهْيُ، وَالْعَامُّ، وَالْخَاصُّ، وَالْمُجْمَلُ وَالْمُبَيَّنُ، وَالنَّصُّ وَالظَّاهِرُ، وَالْأَفْعَالُ، وَالنَّاسِخُ، وَالْمَنْسُوخُ، وَالْإِجْمَاعُ، وَالْأَخْبَارُ، وَالْقِيَاسُ، وَالْحَظْرُ وَالْإِبَاحَةُ، وَتَرْتِيبُ الْأَدِلَّةِ، وَصِفَةُ الْمُفْتِي وَالْمُسْتَفْتِي، وَأَحْكَامُ الْمُجْتَهِدِينَ.', 'roadmap')
-  ], 'هذه قائمة بالأبواب التي يفصّلها المؤلف بعد ذلك، وليست تعريفًا جديدًا.', 'This is the author’s roadmap. The topics are explained in the sections that follow.', {
-    variants: [{ar:'يذكر الحطّاب «المؤوَّل» في بعض النسخ، ويورد «التعارض» في القائمة التي يشرحها؛ واللفظ هنا باقٍ على طبعة المتن.',en:'Al-Ḥaṭṭāb records muʾawwal in some copies and includes conflict in the list he comments on. The displayed matn retains its own wording.',viewer:31,printed:52}]
+  ], 'هَذِهِ قَائِمَةٌ بِالْأَبْوَابِ الَّتِي يُفَصِّلُهَا الْمُؤَلِّفُ بَعْدَ ذَلِكَ، وَلَيْسَتْ تَعْرِيفًا جَدِيدًا.', 'This is the author’s list of what comes next. Use the topic picker to read any chapter on the list.', {
+    variants: [{ar:'يَذْكُرُ الْحَطَّابُ «المؤوَّل» فِي بَعْضِ النُّسَخِ، وَيُورِدُ «التعارض» فِي الْقَائِمَةِ الَّتِي يَشْرَحُهَا؛ وَاللَّفْظُ هُنَا بَاقٍ عَلَى طَبْعَةِ الْمَتْنِ.',en:'Al-Ḥaṭṭāb records muʾawwal in some copies and includes conflict in the list he comments on. The displayed matn retains its own wording.',viewer:31,printed:52}]
   });
 
-  add('speech-types', 'أقسام الكلام', 'Kinds of speech', [5], [53,54], [
+  add('speech-types', 'أَقْسَامُ الْكَلَامِ', 'Kinds of speech', [5], [53,54], [
     'فَأَقَلُّ مَا يَتَرَكَّبُ مِنْهُ الْكَلَامُ: اسْمَانِ، أَوْ اسْمٌ وَفِعْل، أَوْ فِعْلٌ وَحَرْف، أَوْ اسْمٌ وَحَرْف.',
     'وَالْكَلَامُ يَنْقَسِمُ إِلَى: أَمْرٍ، وَنَهْيٍ، وَخَبَرٍ، وَاسْتِخْبَارٍ، وَيَنْقَسِمُ أَيْضًا إِلَى تَمَنٍّ، وَعَرْضٍ، وَقَسَمٍ.'
-  ], 'يقسم الحطّاب الكلام أولًا بحسب تركيب كلماته، ثم بحسب ما يدل عليه: كطلب الفعل أو الترك، أو الإخبار، أو السؤال.', 'Al-Ḥaṭṭāb distinguishes what speech is made of from what it does, such as commanding, prohibiting, reporting, or asking.', {
-    examples:[{ar:'من أمثلة الحطّاب: «قام زيد» لتركيب الفعل مع الاسم، و«قُمْ» للأمر، و«لا تقم» للنهي.',en:'Al-Ḥaṭṭāb gives qāma Zayd for verb plus noun, qum for a command, and lā taqum for a prohibition.',viewer:32,printed:53}]
+  ], 'يَنْظُرُ الْحَطَّابُ إِلَى الْكَلَامِ مِنْ جِهَتَيْنِ: مِمَّ تَتَكَوَّنُ الْجُمْلَةُ، وَمَاذَا يُرِيدُ الْمُتَكَلِّمُ بِهَا؟ فَقَدْ يُخْبِرُ أَوْ يَسْأَلُ أَوْ يَطْلُبُ فِعْلَ شَيْءٍ أَوْ تَرْكَهُ.', 'Al-Ḥaṭṭāb asks two questions: What kinds of words make up a sentence? What is the speaker doing with it—for instance, telling us something, asking a question, or giving a command?', {
+    examples:[{ar:'مِنْ أَمْثِلَةِ الْحَطَّابِ: «قام زيد» لِتَرْكِيبِ الْفِعْلِ مَعَ الِاسْمِ، وَ«قُمْ» لِلْأَمْرِ، وَ«لا تقم» لِلنَّهْيِ.',en:'Al-Ḥaṭṭāb uses “Zayd stood” to show a verb joined with a noun. “Stand up” gives a command; “Don’t stand up” gives a prohibition.',viewer:32,printed:53}]
   });
 
-  add('literal-figurative', 'الحقيقة والمجاز', 'Literal and figurative usage', [5], [54,59], [
+  add('literal-figurative', 'الْحَقِيقَةُ وَالْمَجَازُ', 'Literal and figurative usage', [5], [54,59], [
     'وَمِنْ وَجْهٍ آخَرَ يَنْقَسِمُ إِلَى حَقِيقَةٍ وَمَجَازٍ.',
     'فَالْحَقِيقَةُ: مَا بَقِيَ فِي الاسْتِعْمَالِ عَلَى مَوْضُوعِهِ. وَقِيلَ: مَا اسْتُعْمِلَ فِيمَا اصْطُلِحَ عَلَيْهِ مِنَ الْمُخَاطَبَةِ.',
     'وَالْمَجَازُ: مَا تُجُوِّزَ بِهِ عَنْ مَوْضُوعِهِ.',
@@ -237,93 +237,93 @@ window.MIFTAH_WARQAT = {
     'وَالْمَجَازُ بِالنُّقْصَانِ مِثْلُ قَوْلِهِ تَعَالَى: ﴿وَسئَلِ القَريَةَ﴾.',
     'وَالْمَجَازُ بِالنقل كَالْغَائِطِ فِيمَا يَخْرُجُ مِنَ الْإِنْسَانِ.',
     'وَالْمَجَازُ بِالاسْتِعَارَةِ كَقَوْلِهِ تَعَالَى: ﴿جِدَاراً يُرِيدُ أَن يَنقَضَّ﴾.'
-  ], 'الحقيقة تستعمل اللفظ في معناه المقرّر في اللغة أو الشرع أو العرف. والمجاز يستعمله في غير ذلك المعنى لعلاقة بينهما.', 'Literal usage keeps the established linguistic, legal, or customary meaning. Figurative usage moves to a related meaning.', {
-    examples:[{ar:'يفسّر الحطّاب سؤال القرية بسؤال أهلها؛ فهذا مثال النقصان في التقسيم.',en:'Al-Ḥaṭṭāb explains asking the town as asking its people. This illustrates omission in the author’s classification.',viewer:38,printed:59}]
+  ], 'الْحَقِيقَةُ تَسْتَعْمِلُ اللَّفْظَ فِي مَعْنَاهُ الْمُقَرَّرِ فِي اللُّغَةِ أَوِ الشَّرْعِ أَوِ الْعُرْفِ. وَالْمَجَازُ يَسْتَعْمِلُهُ فِي غَيْرِ ذَلِكَ الْمَعْنَى لِعَلَاقَةٍ بَيْنَهُمَا.', 'Literal usage keeps a word’s usual meaning in the setting in which it is used: everyday language, religious law, or a community’s custom. Figurative usage uses the word for a related meaning.', {
+    examples:[{ar:'الْقَرْيَةُ نَفْسُهَا لَا تُجِيبُ. يَشْرَحُ الْحَطَّابُ أَنَّ الْمَقْصُودَ سُؤَالُ أَهْلِهَا. هَذَا مِثَالُ حَذْفِ كَلِمَةٍ يُفْهَمُ مَعْنَاهَا مِنَ الْكَلَامِ.',en:'A town cannot answer a question. Al-Ḥaṭṭāb explains that asking the town means asking its people: the words leave out a part that the reader can supply.',viewer:38,printed:59}]
   });
 
-  add('command', 'الأمر', 'Commands', [6], [60,64], [
+  add('command', 'الْأَمْرُ', 'Commands', [6], [60,64], [
     'وَالْأَمْرُ: اسْتِدْعَاءُ الْفِعْلِ بِالْقَوْلِ مِمَّنْ هُوَ دُونَهُ عَلَى سَبِيلِ الْوُجُوبِ، وَالصِّيغَةُ الدَّالَّةُ عَلَيْهِ: افْعَلْ، وَهِيَ عِنْدَ الْإِطْلَاقِ وَالتَّجَرُّدِ عَنِ الْقَرِينَةِ تُحْمَلُ عَلَيْهِ، إِلا مَا دَلَّ الدَّلِيلُ عَلَى أَنَّ الْمُرَادَ مِنْهُ النَّدْبُ أَوِ الْإِبَاحَةُ فَيُحْمَلُ عَلَيْهِ.',
     'وَلا يَقْتَضِي التَّكْرَارَ عَلَى الصَّحِيحِ إِلا إذا دَلَّ الدَّلِيلُ عَلَى قَصْدِ التَّكْرَارِ، وَلا يَقْتَضِي الْفَوْرَ،',
     'وَالْأَمْرُ بِإِيجَادِ الْفِعْلِ أَمْرٌ بِهِ وَبِمَا لا يَتِمُّ الْفِعْلُ إِلا بِهِ، كَالْأَمْرِ بِالصَّلَوَاتِ أَمْرٌ بِالطَّهَارَةِ الْمُؤَدِّيَةِ إِلَيْهَا وَإِذَا فُعِلَ يَخْرُجُ الْمَأْمُورُ عَنِ الْعُهْدَةِ.'
-  ], 'الأصل حمل صيغة الأمر المجرّدة على الوجوب هنا. وأما حملها على الندب أو الإباحة فتدل عليه القرينة. والأمر بالفعل يتناول ما لا يتم الفعل بدونه، كالطهارة للصلاة.', 'An unqualified command is read here as obligatory; a contextual indication may instead make it recommendation or permission. The command also covers what is necessary for the act, such as purification for prayer.', {
-    variants:[{ar:'يذكر الحطّاب أن بعض النسخ تصرّح بالفعل والفاعل: «وإذا فعله المأمور يخرج عن العهدة». وطبعة المتن هنا تستعمل المبني للمجهول.',en:'Al-Ḥaṭṭāb notes that some copies explicitly say “when the addressee does it.” The displayed edition uses the passive.',viewer:43,printed:64}]
+  ], 'الْأَمْرُ الَّذِي لَا تَصْحَبُهُ قَرِينَةٌ يَدُلُّ عَلَى الْوُجُوبِ فِي هَذَا الْمَتْنِ. وَقَدْ تَدُلُّ قَرِينَةٌ عَلَى أَنَّ الْفِعْلَ مُسْتَحَبٌّ أَوْ مَسْمُوحٌ بِهِ فَحَسْبُ. وَإِذَا لَمْ يُمْكِنْ فِعْلُ الْمَأْمُورِ بِهِ دُونَ مُقَدِّمَةٍ، كَالطَّهَارَةِ لِلصَّلَاةِ، تَنَاوَلَهَا الْأَمْرُ أَيْضًا.', 'In this matn, a command normally makes an act required. A clue in the text or context can show that it is only recommended or allowed. The command also includes what the act cannot be done without, such as purification before prayer.', {
+    variants:[{ar:'يَذْكُرُ الْحَطَّابُ أَنَّ بَعْضَ النُّسَخِ تُصَرِّحُ بِالْفِعْلِ وَالْفَاعِلِ: «وإذا فعله المأمور يخرج عن العهدة». وَطَبْعَةُ الْمَتْنِ هُنَا تَسْتَعْمِلُ الْمَبْنِيَّ لِلْمَجْهُولِ.',en:'Al-Ḥaṭṭāb notes that some copies explicitly say “when the addressee does it.” The displayed edition uses the passive.',viewer:43,printed:64}]
   });
 
   add('address', 'الَّذِي يَدْخُلُ فِي الْأَمْرِ وَالنَّهْيِ، وَمَا لَا يَدْخُلُ', 'Who is addressed', [6], [65,67], [
     'يَدْخُلُ فِي خِطَابِ اللَّهِ تَعَالَى الْمُؤْمِنُونَ؟ وَالسَّاهِي، وَالصَّبِيُّ، وَالْمَجْنُونُ غَيْرُ دَاخِلِينَ فِي الْخِطَابِ.',
     'وَالْكُفَّارُ مُخَاطَبُونَ بِفُرُوعِ الشَّرَائِعِ، وَبِمَا لا تَصِحُّ إِلا بِهِ – وَهُوَ الْإِسْلَامُ – لِقَوْلِهِ تَعَالَى: ﴿مَا سَلَكَكم فِي سَقَرَ قَالُوا لم نَكُ مِن المصَلِّين﴾.'
-  ], 'يفسّر الحطّاب المؤمنين هنا بالمكلّفين؛ ويشرح استثناء المذكورين بعدهم بعدم فهم الخطاب في تلك الحال. ثم يفصّل مسألة خطاب غير المسلمين بفروع الشرائع.', 'Al-Ḥaṭṭāb explains that the first statement concerns legally accountable believers. He then treats separately whether non-Muslims are addressed by the subsidiary rulings.', {
-    variants:[{ar:'بعد «الْمُؤْمِنُونَ» تظهر علامة استفهام في طبعة المتن. وشَرْح الحطّاب يقرأ العبارة على أنها تقرير، لا سؤال.',en:'The matn edition prints a question mark after al-muʾminūn. Al-Ḥaṭṭāb explains the wording as a statement, not as a question.',viewer:44,printed:65}]
+  ], 'يُفَسِّرُ الْحَطَّابُ الْمُؤْمِنِينَ هُنَا بِالْمُكَلَّفِينَ. وَمَنِ اسْتَثْنَاهُمُ الْمَتْنُ لَا يَفْهَمُونَ الْخِطَابَ فِي تِلْكَ الْحَالِ. ثُمَّ يُنَاقِشُ سُؤَالًا مُنْفَصِلًا: هَلْ تَتَوَجَّهُ الْأَحْكَامُ الْعَمَلِيَّةُ أَيْضًا إِلَى غَيْرِ الْمُسْلِمِينَ؟', 'Al-Ḥaṭṭāb says the first statement is about believers who are legally accountable. He explains the exclusions by their inability to understand the address in that state. He then takes up a separate question: Do the practical rulings address non-Muslims too?', {
+    variants:[{ar:'بَعْدَ «الْمُؤْمِنُونَ» تَظْهَرُ عَلَامَةُ اسْتِفْهَامٍ فِي طَبْعَةِ الْمَتْنِ. وَشَرْحُ الْحَطَّابِ يَقْرَأُ الْعِبَارَةَ عَلَى أَنَّهَا تَقْرِيرٌ، لَا سُؤَالٌ.',en:'The matn edition prints a question mark after al-muʾminūn. Al-Ḥaṭṭāb explains the wording as a statement, not as a question.',viewer:44,printed:65}]
   });
 
-  add('prohibition', 'الأمر بالشيء والنهي عنه', 'Commands and prohibitions', [6], [67,70], [
+  add('prohibition', 'الْأَمْرُ بِالشَّيْءِ وَالنَّهْيُ عَنْهُ', 'Commands and prohibitions', [6], [67,70], [
     'وَالْأَمْرُ بِالشَّيْءِ نَهْيٌ عَنْ ضِدِّهِ، وَالنَّهْيُ عَنِ الشَّيْءِ أَمْرٌ بِضِدِّهِ.',
     'وَالنَّهْيُ: اسْتِدْعَاءُ التَّرْكِ بِالْقَوْلِ مِمَّنْ هُوَ دُونَهُ عَلَى سَبِيلِ الْوُجُوبِ.',
     'وَتَرِدُ صِيغَةُ الْأَمْرِ وَالْمُرَادُ بِهِ الْإِبَاحَةُ، أَوِ التَّهْدِيدُ، أَوِ التَّسْوِيَةُ، أَوِ التَّكْوِينُ.'
-  ], 'النهي طلب الترك على وجه الإلزام. ويميّز الحطّاب في مسألة الضد بين نفس الطلب وصيغته اللفظية، ويذكر الخلاف في دلالته.', 'A prohibition requires leaving an act. On the opposite act, al-Ḥaṭṭāb distinguishes the request itself from its wording and records disagreement.', {
-    variants:[{ar:'للشرح فقرة مستقلة في دلالة النهي على الفساد. لا ترد تلك الفقرة بين تعريف النهي وصيغة الأمر في طبعة المتن المعروضة.',en:'The commentary has a separate passage on prohibition and invalidity. That passage is not printed between these two statements in the displayed matn edition.',viewer:48,printed:69}]
+  ], 'النَّهْيُ يَطْلُبُ مِنْكَ تَرْكَ الْفِعْلِ عَلَى سَبِيلِ الْإِلْزَامِ. وَيَسْأَلُ الْحَطَّابُ: هَلْ يَدُلُّ النَّهْيُ عَنْ فِعْلٍ عَلَى طَلَبِ ضِدِّهِ؟ وَهُوَ يُفَرِّقُ بَيْنَ نَفْسِ الطَّلَبِ وَالْكَلِمَاتِ الَّتِي يُعَبَّرُ بِهَا عَنْهُ.', 'A prohibition requires you to leave an act alone. Does forbidding one act also tell you to do its opposite? Al-Ḥaṭṭāb distinguishes what is requested from the words used to make the request, and records disagreement.', {
+    variants:[{ar:'لِلشَّرْحِ فِقْرَةٌ مُسْتَقِلَّةٌ فِي دَلَالَةِ النَّهْيِ عَلَى الْفَسَادِ. لَا تَرِدُ تِلْكَ الْفِقْرَةُ بَيْنَ تَعْرِيفِ النَّهْيِ وَصِيغَةِ الْأَمْرِ فِي طَبْعَةِ الْمَتْنِ الْمَعْرُوضَةِ.',en:'Al-Ḥaṭṭāb discusses whether forbidding an act also makes it invalid. The matn edition shown here does not have that passage between the definition of prohibition and the discussion of the command form.',viewer:48,printed:69}]
   });
 
-  add('general', 'العام', 'General expressions', [6], [71,74], [
+  add('general', 'الْعَامُّ', 'General expressions', [6], [71,74], [
     'وَأَمَّا الْعَامُّ: فَهُوَ مَا عَمَّ شَيْئَيْنِ فَصَاعِدًا مِنْ غَيْرِ حَصْرٍ، وَأَلْفَاظُهُ أَرْبَعَةٌ: الاسْمُ الْمُعَرَّفُ بِالْأَلِفِ وَاللَّامِ، وَاسْمُ الْجَمْعِ الْمُعَرَّفُ بِاللَّامِ، وَالْأَسْمَاءُ الْمُبْهَمَةُ كَمَنْ فِيمَنْ يَعْقِلُ، وَمَا فِيمَا لا يَعْقِلُ، وَأَيٍّ فِي الْجَمِيعِ، وَأَيْنَ فِي الْمَكَانِ، وَمَتَى فِي الزَّمَانِ، وَمَا فِي الاسْتِفْهَامِ وَالْجَزَاءِ وَغَيْرِهِ، وَلا فِي النَّكِرَاتِ.',
     'وَالْعُمُومُ مِنْ صِفَاتِ النُّطْقِ، وَلا يَجُوزُ دَعْوَى الْعُمُومِ فِي غَيْرِهِ مِنَ الْفِعْلِ وَمَا يَجْرِي مَجْرَاهُ.'
-  ], 'قيد «من غير حصر» يخرج الاثنين والعدد المعيّن: فهما يتناولان أكثر من واحد، لكنهما يقفان عند عدد محدود. والعموم عند المؤلف وصف للفظ، لا لمجرد وقوع فعل.', '“Without a fixed limit” excludes a dual or a specified number. On this account, generality belongs to wording, not to the mere occurrence of an act.');
+  ], 'قَيْدُ «من غير حصر» يُخْرِجُ الِاثْنَيْنِ وَالْعَدَدَ الْمُعَيَّنَ: فَهُمَا يَتَنَاوَلَانِ أَكْثَرَ مِنْ وَاحِدٍ، لَكِنَّهُمَا يَقِفَانِ عِنْدَ عَدَدٍ مَحْدُودٍ. وَالْعُمُومُ عِنْدَ الْمُؤَلِّفِ وَصْفٌ لِلَّفْظِ، لَا لِمُجَرَّدِ وُقُوعِ فِعْلٍ.', 'A general expression covers all members of a group without setting a number. “Two people” names more than one, but it sets a limit. Generality here is a feature of the words, not of an action just because it happened.');
 
-  add('particular', 'الخاص والتخصيص', 'Particular expressions and specification', [6,7], [75,81], [
+  add('particular', 'الْخَاصُّ وَالتَّخْصِيصُ', 'Particular expressions and specification', [6,7], [75,81], [
     'وَالْخَاصُّ يُقَابِلُ الْعَامَّ، وَالتَّخْصِيصُ: تَمْيِيزُ بَعْضِ الْجُمْلَةِ، وَهُوَ يَنْقَسِمُ إِلَى مُتَّصِلٍ وَمُنْفَصِلٍ، فَالْمُتَّصِلُ: الاسْتِثْنَاءُ، وَالشَّرْطُ، وَالتَّقْيِيدُ بِالصِّفَةِ.',
     'وَالاسْتِثْنَاءُ: إِخْرَاجُ مَا لَوْلَاهُ لَدَخَلَ فِي الْكَلَامِ، وَإِنَّمَا يَصِحُّ الاسْتِثْنَاءُ بِشَرْطِ أَنْ يَبْقَى مِنَ الْمُسْتَثْنَى مِنْهُ شَيْءٌ، وَمِنْ شَرْطِهِ أَنْ يَكُونَ مُتَّصِلًا بِالْكَلَامِ، وَيَجُوزُ تَقْدِيمُ الْمُسْتَثْنَى عَلَى الْمُسْتَثْنَى مِنْهُ، وَيَجُوزُ الاسْتِثْنَاءُ مِنَ الْجِنْسِ وَمِنْ غَيْرِهِ.',
     'وَالشَّرْطُ يَجُوزُ أَنْ يَتَقَدَّمَ عَلَى الْمَشْرُوطِ.',
     'وَالْمُقَيَّدُ بِالصِّفَةِ يُحْمَلُ عَلَيْهِ الْمُطْلَقُ كَالرَّقَبَةِ قُيِّدَتْ بِالْإِيمَانِ فِي بَعْضِ الْمَوَاضِعِ فَيُحْمَلُ الْمُطْلَقُ عَلَى الْمُقَيَّدِ.',
     'وَيَجُوزُ تَخْصِيصُ الْكِتَابِ بِالْكِتَابِ، وَتَخْصِيصُ الْكِتَابِ بِالسُّنَّةِ، وَتَخْصِيصُ السُّنَّةِ بِالْكِتَابِ، وَتَخْصِيصُ السُّنَّةِ بِالسُّنَّةِ، وَتَخْصِيصُ النُّطْقِ: بِالْقِيَاسِ، وَنَعْنِي بِالنُّطْقِ: قَوْلَ اللَّهِ تَعَالَى وَقَوْلَ الرَّسُولِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ.'
-  ], 'التخصيص يخرج من اللفظ العام بعض ما يتناوله. المتصل مذكور مع العام، كالاستثناء، والمنفصل دليل مستقل عنه.', 'Specification removes some instances from a general expression. An attached qualifier is part of the same utterance; a separate qualifier stands independently.', {
-    examples:[{ar:'يمثّل الحطّاب لتقديم المستثنى بقوله: «ما قام إلا زيدًا أحدٌ». ذُكر زيد قبل اللفظ الذي أُخرج منه.',en:'Al-Ḥaṭṭāb illustrates a fronted exception with mā qāma illā Zaydan aḥadun: Zayd is mentioned before the set from which he is excluded.',viewer:57,printed:78}]
+  ], 'قَدْ تَأْتِي الْعِبَارَةُ عَامَّةً. فَإِذَا بَيَّنَ دَلِيلٌ أَنَّ الْحُكْمَ لَا يَشْمَلُ بَعْضَ مَنْ تَتَنَاوَلُهُمْ، فَهَذَا هُوَ التَّخْصِيصُ. وَيَبْقَى الْحُكْمُ الْعَامُّ جَارِيًا عَلَى الْبَاقِينَ. وَالتَّخْصِيصُ مُتَّصِلٌ إِذَا جَاءَ الْقَيْدُ فِي الْكَلَامِ نَفْسِهِ، مِثْلَ «كُلُّهُمْ إِلَّا فُلَانًا»، وَمُنْفَصِلٌ إِذَا بَيَّنَ الْقَيْدَ دَلِيلٌ آخَرُ.', 'A rule can sound as if it applies to everyone it names. Takhṣīṣ shows who or what it leaves out. The general rule still applies to everyone or everything else it covers. The limit is attached (muttaṣil) if it comes in the same statement, as in “everyone except …,” and separate (munfaṣil) if another proof supplies it.', {
+    examples:[{ar:'يُمَثِّلُ الْحَطَّابُ لِتَقْدِيمِ الْمُسْتَثْنَى بِقَوْلِهِ: «ما قام إلا زيدًا أحدٌ». الْمَعْنَى أَنَّهُ لَمْ يَقُمْ أَحَدٌ غَيْرُ زَيْدٍ، لَكِنَّ زَيْدًا ذُكِرَ قَبْلَ كَلِمَةِ أَحَدٌ.',en:'The meaning is “Nobody stood up except Zayd.” In al-Ḥaṭṭāb’s Arabic example, “except Zayd” comes before the word for “anyone.”',viewer:57,printed:78}]
   });
 
-  add('clarification', 'المجمل والمبين والنص والظاهر', 'Ambiguity, clarification, and apparent meaning', [7], [82,86], [
+  add('clarification', 'الْمُجْمَلُ وَالْمُبَيَّنُ وَالنَّصُّ وَالظَّاهِرُ', 'Ambiguity, clarification, and apparent meaning', [7], [82,86], [
     'وَالْمُجْمَلُ: مَا يَفْتَقِرُ إِلَى الْبَيَانِ.',
     'وَالْبَيَانُ: إِخْرَاجُ الشَّيْءِ مِنْ حَيِّزِ الْإِشْكَالِ إِلَى حَيِّزِ التَّجَلِّي.',
     'وَالنَّصُّ: مَا لا يَحْتَمِلُ إِلا مَعْنًى وَاحِدًا، وَقِيلَ: مَا تَأْوِيلُهُ تَنْزِيلُهُ، وَهُوَ مُشْتَقٌّ مِنْ مِنَصَّةِ الْعَرُوسِ، وَهُوَ الْكُرْسِيُّ.',
     'وَالظَّاهِرُ: مَا احْتَمَلَ أَمْرَيْنِ: أَحَدُهُمَا أَظْهَرُ مِنَ الْآخَرِ، وَيُؤَوَّلُ الظَّاهِرُ بِالدَّلِيلِ، وَيُسَمَّى ظَاهِرًا بِالدَّلِيلِ.'
-  ], 'المجمل يحتاج إلى ما يبيّن المراد. والظاهر يحتمل معنيين أحدهما أرجح ابتداءً؛ فإن دل دليل على الآخر حُمِل اللفظ عليه.', 'An ambiguous expression needs clarification. An apparent expression has a stronger initial reading, but evidence can support the less obvious reading.', {
-    examples:[{ar:'يمثّل الحطّاب بقوله: «رَأَيْتُ الْيَوْمَ أَسَدًا». الظاهر الحيوان، ويحتمل الكلام الرجل الشجاع إذا دل دليل على إرادته.',en:'Al-Ḥaṭṭāb uses “I saw a lion today.” The animal is the apparent meaning, but evidence may point to a brave person.',viewer:64,printed:85}]
+  ], 'الْمُجْمَلُ لَا يَكْفِي لَفْظُهُ وَحْدَهُ لِتَعْيِينِ الْمُرَادِ، فَيَحْتَاجُ إِلَى بَيَانٍ. أَمَّا الظَّاهِرُ فَيَسْبِقُ مِنْهُ مَعْنًى إِلَى الْفَهْمِ، مَعَ أَنَّهُ يَحْتَمِلُ مَعْنًى آخَرَ. فَإِذَا دَلَّ الدَّلِيلُ عَلَى الْمَعْنَى الْآخَرِ حُمِلَ الْكَلَامُ عَلَيْهِ.', 'With a mujmal expression, the wording alone does not settle which sense is meant. With a ẓāhir expression, one sense comes to mind first, though another is possible. Evidence can show that the less obvious sense is the one intended.', {
+    examples:[{ar:'يُمَثِّلُ الْحَطَّابُ بِقَوْلِهِ: «رَأَيْتُ الْيَوْمَ أَسَدًا». أَوَّلُ مَا نَفْهَمُهُ هُوَ الْحَيَوَانُ. وَقَدْ تَدُلُّ قَرِينَةٌ عَلَى أَنَّ الْمُتَكَلِّمَ يَقْصِدُ رَجُلًا شُجَاعًا.',en:'Al-Ḥaṭṭāb uses “I saw a lion today.” You first think of the animal. A clue in the conversation might show that the speaker means a brave man.',viewer:64,printed:85}]
   });
 
-  add('prophetic-actions', 'الأفعال', 'Prophetic actions', [7], [86,88], [
+  add('prophetic-actions', 'الْأَفْعَالُ', 'Prophetic actions', [7], [86,88], [
     'فِعْلُ صَاحِبِ الشَّرِيعَةِ إِمَّا أَنْ يَكُونَ عَلَى وَجْهِ الْقُرْبَةِ وَالطَّاعَةِ، أَوْ لا يَكُونَ، فَإِنْ دَلَّ الدَّلِيلُ عَلَى الاخْتِصَاصِ بِهِ حُمِلَ عَلَى الاخْتِصَاصِ، وَإِنْ لَمْ يَدُلَّ دَلِيلٌ لا يُخَصُّ بِهِ، لِأَنَّ اللَّهَ تَعَالَى قَالَ: ﴿لَّقَد كَانَ لَكُم فِي رَسُولِ اللَّهِ أُسْوَةٌ حَسَنَةٌ﴾، فَيُحْمَلُ عَلَى الْوُجُوبِ عِنْدَ بَعْضِ أَصْحَابِنَا، وَمِنْهُمْ مَنْ قَالَ: يُتَوَقَّفُ فِيهِ، فَإِنْ كَانَ عَلَى غَيْرِ وَجْهِ الْقُرْبَةِ وَالطَّاعَةِ فَيُحْمَلُ عَلَى الْإِبَاحَةِ.'
-  ], 'يفرّق الشرح بين ما فعله النبي للتقرّب وما فعله على سبيل العادة. وما دلّ دليل على اختصاصه به لا يُعمّم. ويشرح الحطّاب اختلاف العلماء في دلالة الفعل التعبّدي عند عدم القرينة.', 'The commentary distinguishes devotional from ordinary acts, and acts shown to be specific to the Prophet from those that are not. It explains the disagreement over what an unqualified devotional act implies.', {
-    variants:[{ar:'يورد الحطّاب أيضًا قولًا بالحمل على الندب بين الوجوب والتوقف. لا ترد هذه الزيادة في طبعة المتن هنا.',en:'Al-Ḥaṭṭāb also records recommendation between obligation and suspension of judgment. The displayed matn does not include that option here.',viewer:67,printed:88}]
+  ], 'يُفَرِّقُ الْحَطَّابُ بَيْنَ مَا فَعَلَهُ النَّبِيُّ لِلتَّقَرُّبِ إِلَى اللَّهِ وَمَا فَعَلَهُ عَلَى سَبِيلِ الْعَادَةِ. وَمَا ثَبَتَ أَنَّهُ خَاصٌّ بِالنَّبِيِّ لَا نُعَمِّمُهُ. وَإِذَا كَانَ الْفِعْلُ تَعَبُّدِيًّا وَلَا قَرِينَةَ تُبَيِّنُ حُكْمَهُ لَنَا، فَفِي دَلَالَتِهِ خِلَافٌ.', 'Al-Ḥaṭṭāb separates acts of worship from ordinary acts. When evidence shows that a practice was specific to the Prophet, we do not extend it to everyone. Scholars differ on what an act of worship tells us when there is no clue to its ruling for us.', {
+    variants:[{ar:'يُورِدُ الْحَطَّابُ أَيْضًا قَوْلًا بِالْحَمْلِ عَلَى النَّدْبِ بَيْنَ الْوُجُوبِ وَالتَّوَقُّفِ. لَا تَرِدُ هَذِهِ الزِّيَادَةُ فِي طَبْعَةِ الْمَتْنِ هُنَا.',en:'Al-Ḥaṭṭāb also records the view that following the act is recommended, alongside the views that it is required or that no judgment is made yet. The displayed matn does not list recommendation here.',viewer:67,printed:88}]
   });
 
-  add('tacit-approval', 'الإقرار', 'Tacit approval', [7], [89,90], [
+  add('tacit-approval', 'الْإِقْرَارُ', 'Tacit approval', [7], [89,90], [
     'وَإِقْرَارُ صَاحِبِ الشَّرِيعَةِ عَلَى الْقَوْلِ هُوَ قَوْلُ صَاحِبِ الشَّرِيعَةِ، وَإِقْرَارُهُ عَلَى الْفِعْلِ كَفِعْلِهِ، وَمَا فُعِلَ فِي وَقْتِهِ فِي غَيْرِ مَجْلِسِهِ وَعَلِمَ بِهِ وَلَمْ يُنْكِرْهُ فَحُكْمُهُ حُكْمُ مَا فُعِلَ فِي مَجْلِسِهِ.'
-  ], 'الإقرار هنا أن يعلم النبي بالقول أو الفعل ولا ينكره. فالعبرة بالعلم وعدم الإنكار، لا بمجرد وقوعه في زمنه.', 'Tacit approval means that the Prophet knew of the statement or act and did not object. Merely occurring in his lifetime is not enough.', {
-    examples:[{ar:'يذكر الحطّاب أكل خالد بن الوليد الضب بحضرة النبي من غير إنكار، مثالًا لإقرار فعل.',en:'Al-Ḥaṭṭāb gives Khālid ibn al-Walīd eating a desert lizard in the Prophet’s presence without objection as an example of tacit approval.',viewer:69,printed:90}]
+  ], 'الْإِقْرَارُ هُنَا أَنْ يَعْلَمَ النَّبِيُّ بِالْقَوْلِ أَوِ الْفِعْلِ وَلَا يُنْكِرَهُ. فَالْعِبْرَةُ بِالْعِلْمِ وَعَدَمِ الْإِنْكَارِ، لَا بِمُجَرَّدِ وُقُوعِهِ فِي زَمَنِهِ.', 'When the Prophet knew about an act or statement and did not object, that is taqrīr, or tacit approval. That the event happened in his lifetime is not enough: he must have known about it.', {
+    examples:[{ar:'يَذْكُرُ الْحَطَّابُ أَكْلَ خَالِدِ بْنِ الْوَلِيدِ الضَّبَّ بِحَضْرَةِ النَّبِيِّ مِنْ غَيْرِ إِنْكَارٍ، مِثَالًا لِإِقْرَارِ فِعْلٍ.',en:'Khālid ibn al-Walīd ate a desert lizard in front of the Prophet, who did not stop him. For al-Ḥaṭṭāb, the key is that the Prophet saw the act and did not object.',viewer:69,printed:90}]
   });
 
-  add('abrogation', 'النسخ', 'Abrogation', [8], [90,98], [
+  add('abrogation', 'النَّسْخُ', 'Abrogation', [8], [90,98], [
     'وَأَمَّا النَّسْخُ: فَمَعْنَاهُ الْإِزَالَةُ، يُقَالُ: «نَسَخَتِ الشَّمْسُ الظِّلَّ»، إِذَا أَزَالَتْهُ، وَقِيلَ: مَعْنَاهُ النَّقْلُ مِنْ قَوْلِهِمْ: «نَسَخْتُ مَا فِي الْكِتَابِ»، إِذَا نَقَلْتُهُ بِأَشْكَالِ كِتَابَتِهِ.',
     'وَحَدُّهُ: الْخِطَابُ الدَّالُّ عَلَى رَفْعِ الْحُكْمِ الثَّابِتِ بِالْخِطَابِ الْمُتَقَدِّمِ عَلَى وَجْهٍ لَوْلَاهُ لَكَانَ ثَابِتًا، مَعَ تَرَاخِيهِ عَنْهُ. وَيَجُوزُ نَسْخُ الرَّسْمِ وَبَقَاءُ الْحُكْمِ، وَنَسْخُ الْحُكْمِ وَبَقَاءُ الرَّسْمِ، وَنَسْخُ الْأَمْرَيْنِ مَعًا.',
     'وَيَنْقَسِمُ النَّسْخُ إِلَى: بَدَلٍ، وَإِلَى غَيْرِ بَدَلٍ، وَإِلَى مَا هُوَ أَغْلَظُ، وَإِلَى مَا هُوَ أَخَفُّ.',
     'وَيَجُوزُ نَسْخُ الْكِتَابِ بِالْكِتَابِ، وَنَسْخُ السُّنَّةِ بِالْكِتَابِ، وَيَجُوزُ نَسْخُ الْمُتَوَاتِرِ بِالْمُتَوَاتِرِ، وَنَسْخُ الْآحَادِ بِالْآحَادِ وَبِالْمُتَوَاتِرِ، وَلا يَجُوزُ نَسْخُ الْمُتَوَاتِرِ بِالْآحَادِ.'
-  ], 'النسخ يرفع حكمًا ثابتًا بخطاب سابق، بدليل متأخر عنه. ويميّز الحطّاب بين رفع الحكم ورفع الرسم وبين اجتماعهما.', 'Abrogation lifts a ruling established by an earlier address. Al-Ḥaṭṭāb distinguishes lifting the ruling, lifting the wording, and lifting both.', {
-    variants:[{ar:'ينقل الحطّاب عن بعض النسخ «ولا يجوز نسخ الكتاب بالسنة»، ويذكر الخلاف في المسألة. ليست تلك الجملة في طبعة المتن المعروضة.',en:'Al-Ḥaṭṭāb records that some copies disallow abrogating the Qurʾān by the Sunnah and discusses the disagreement. That sentence is not in the displayed edition.',viewer:77,printed:98}]
+  ], 'النَّسْخُ أَنْ يَرْفَعَ دَلِيلٌ شَرْعِيٌّ مُتَأَخِّرٌ حُكْمًا سَابِقًا كَانَ سَيَبْقَى لَوْلَا هَذَا الدَّلِيلُ. وَقَدْ يُعْرَفُ الْحُكْمُ السَّابِقُ مِنْ فِعْلِ النَّبِيِّ ﷺ. أَمَّا الْحُكْمُ الْمُقَيَّدُ مِنَ الْبِدَايَةِ بِوَقْتٍ أَوْ حَالٍ، فَانْتِهَاؤُهُ عِنْدَ بُلُوغِ ذَلِكَ الْوَقْتِ أَوْ زَوَالِ تِلْكَ الْحَالِ لَيْسَ نَسْخًا. وَيُفَرِّقُ الْحَطَّابُ بَيْنَ رَفْعِ الْحُكْمِ وَرَفْعِ اللَّفْظِ الْمَتْلُوِّ: قَدْ يَرْتَفِعُ أَحَدُهُمَا دُونَ الْآخَرِ، وَقَدْ يَرْتَفِعَانِ مَعًا.', 'Naskh is when a later revealed proof lifts an earlier ruling that would otherwise continue. The earlier ruling can be known from Prophetic practice. If a ruling already had a time limit or applied only under a condition, it ends with that limit or condition; that is not naskh. Al-Ḥaṭṭāb distinguishes the ruling from its recited wording: one can be lifted while the other remains, or both can be lifted.', {
+    variants:[{ar:'يَنْقُلُ الْحَطَّابُ عَنْ بَعْضِ النُّسَخِ «ولا يجوز نسخ الكتاب بالسنة»، وَيَذْكُرُ الْخِلَافَ فِي الْمَسْأَلَةِ. لَيْسَتْ تِلْكَ الْجُمْلَةُ فِي طَبْعَةِ الْمَتْنِ الْمَعْرُوضَةِ.',en:'Al-Ḥaṭṭāb records that some copies disallow abrogating the Qurʾān by the Sunnah and discusses the disagreement. That sentence is not in the displayed edition.',viewer:77,printed:98}]
   });
 
-  add('conflicting-texts', 'فصل: تعارض النصين', 'When two texts conflict', [8], [99,105], [
+  add('conflicting-texts', 'فَصْلٌ: تَعَارُضُ النَّصَّيْنِ', 'When two texts conflict', [8], [99,105], [
     'إِذَا تَعَارَضَ نُطْقَانِ فَلا يَخْلُو: إِمَّا أَنْ يَكُونَا عَامَّيْنِ، أَوْ خَاصَّيْنِ، أَوْ أَحَدُهُمَا عَامًّا وَالْآخَرُ خَاصًّا، أَوْ كُلُّ وَاحِدٍ مِنْهُمَا عَامًّا مِنْ وَجْهٍ خَاصًّا مِنْ وَجْهٍ آخَرَ.',
     'فَإِنْ كَانَا عَامَّيْنِ فَإِنْ أَمْكَنَ الْجَمْعُ بَيْنَهُمَا جُمِعَ، فَإِنْ لَمْ يُمْكِنِ الْجَمْعُ يُتَوَقَّفْ فِيهِمَا إِنْ لَمْ يُعْلَمِ التَّارِيخُ، فَإِنْ عُلِمَ التَّارِيخُ نُسِخَ الْمُتَقَدِّمُ بِالْمُتَأَخِّرِ، وَكَذَلِكَ إِنْ كَانَا خَاصَّيْنِ، وَإِنْ كَانَ أَحَدُهُمَا عَامًّا وَالْآخَرُ خَاصًّا فَيُخَصُّ الْعَامُّ بِالْخَاصِّ، وَإِنْ كَانَ كُلٌّ مِنْهُمَا عَامًّا مِنْ وَجْهٍ وَخَاصًّا مِنْ وَجْهٍ فَيُخَصُّ عُمُومُ كُلٍّ مِنْهُمَا بِخُصُوصِ الْآخَرِ.'
-  ], 'الجمع يعمل بالنصين إذا أمكن تنزيل كل واحد على حال. أما العام والخاص فيُبيَّن نطاق العام بالخاص.', 'Reconciliation gives effect to both texts by applying each to a different case where possible. A specific text delimits the scope of a general one.');
+  ], 'قَدْ يَبْدُو أَنَّ النَّصَّيْنِ مُتَعَارِضَانِ، ثُمَّ يَتَبَيَّنُ أَنَّ كُلًّا مِنْهُمَا يَتَنَاوَلُ حَالًا غَيْرَ الْأُخْرَى، فَيُعْمَلُ بِهِمَا. وَمِنْ ذَلِكَ أَنْ يُبَيِّنَ النَّصُّ الْخَاصُّ أَيَّ الْحَالَاتِ لَا يَتَنَاوَلُهَا حُكْمُ النَّصِّ الْعَامِّ.', 'Two texts may look as if they conflict. First see if they apply to different cases so both can still be followed. A specific text, for example, can show that a certain case falls outside a general rule.');
 
-  add('consensus', 'الإجماع', 'Consensus', [8,9], [106,110], [
+  add('consensus', 'الْإِجْمَاعُ', 'Consensus', [8,9], [106,110], [
     'وَأَمَّا الْإِجْمَاعُ فَهُوَ: اتِّفَاقُ عُلَمَاءِ أَهْلِ الْعَصْرِ عَلَى الْحَادِثَةِ، وَنَعْنِي بِالْعُلَمَاءِ الْفُقَهَاءَ، وَنَعْنِي بِالْحَادِثَةِ: الْحَادِثَةَ الشَّرْعِيَّةَ.',
     'وَإِجْمَاعُ هَذِهِ الْأُمَّةِ حُجَّةٌ دُونَ غَيْرِهَا؟ لِقَوْلِهِ: «لَا تَجْتَمِعُ أُمَّتِي عَلَى ضَلَالَةٍ».',
     'وَالشَّرْعُ وَرَدَ بِعِصْمَةِ الْأُمَّةِ، وَالْإِجْمَاعُ حُجَّةٌ عَلَى الْعَصْرِ الثَّانِي، وَفِي أَيِّ عَصْرٍ كَانَ، وَلا يُشْتَرَطُ فِي حُجِّيَّتِهِ انْقِرَاضُ الْعَصْرِ، فَإِنْ قُلْنَا: «انْقِرَاضُ الْعَصْرِ شَرْطٌ»، يُعْتَبَرُ قَوْلُ مَنْ وُلِدَ فِي حَيَاتِهِمْ، وَتَفَقَّهَ وَصَارَ مِنْ أَهْلِ الاجْتِهَادِ، وَلَهُمْ – عَلَى هَذَا الْقَوْلِ – أَنْ يَرْجِعُوا عَنْ ذَلِكَ الْحُكْمِ، وَالْإِجْمَاعُ يَصِحُّ بِقَوْلِهِمْ، وَبِفِعْلِهِمْ، وَبِقَوْلِ الْبَعْضِ وَفِعْلِ الْبَعْضِ وَانْتِشَارِ ذَلِكَ الْقَوْلِ أَوِ الْفِعْلِ وَسُكُوتِ الْبَاقِينَ عَلَيْهِ.',
     'وَقَوْلُ الْوَاحِدِ مِنَ الصَّحَابَةِ لَيْسَ حُجَّةً عَلَى غَيْرِهِ، عَلَى الْقَوْلِ الْجَدِيدِ.'
-  ], 'المقصود اتفاق فقهاء العصر في حكم حادثة شرعية. ويسمّي الحطّاب صورة انتشار قول بعضهم أو فعله مع سكوت الباقين «الإجماع السكوتي»، ويذكر الخلاف فيه.', 'Consensus concerns the jurists of an age agreeing on the ruling of a legal case. Al-Ḥaṭṭāb calls the last form tacit consensus and notes the disagreement over it.', {
-    variants:[{ar:'في قول الصحابي، يذكر المتن القول الجديد للشافعي. ويذكر الحطّاب أن قول الشافعي القديم يعدّه حجة، وأن هذا قول مالك أيضًا.',en:'On a Companion’s individual opinion, the matn gives al-Shāfiʿī’s later position. Al-Ḥaṭṭāb notes that al-Shāfiʿī’s earlier position treated it as proof and attributes that position to Mālik as well.',viewer:89,printed:110}]
+  ], 'الْإِجْمَاعُ أَنْ يَتَّفِقَ فُقَهَاءُ الْعَصْرِ عَلَى حُكْمِ مَسْأَلَةٍ شَرْعِيَّةٍ. وَإِذَا اشْتَهَرَ قَوْلُ بَعْضِهِمْ أَوْ فِعْلُهُمْ وَسَكَتَ الْبَاقُونَ، سُمِّيَ ذَلِكَ «الْإِجْمَاعَ السُّكُوتِيَّ». وَقَدِ اخْتَلَفُوا: هَلْ يَكْفِي هَذَا السُّكُوتُ؟', 'Ijmāʿ means that the jurists of an age agree on a legal ruling. When some state or practice a ruling, it becomes widely known, and the others say nothing, al-Ḥaṭṭāb calls this tacit consensus. Scholars disagree over whether that silence counts.', {
+    variants:[{ar:'فِي قَوْلِ الصَّحَابِيِّ، يَذْكُرُ الْمَتْنُ الْقَوْلَ الْجَدِيدَ لِلشَّافِعِيِّ. وَيَذْكُرُ الْحَطَّابُ أَنَّ قَوْلَ الشَّافِعِيِّ الْقَدِيمَ يَعُدُّهُ حُجَّةً، وَأَنَّ هَذَا قَوْلُ مَالِكٍ أَيْضًا.',en:'On a Companion’s individual opinion, the matn gives al-Shāfiʿī’s later position. Al-Ḥaṭṭāb notes that al-Shāfiʿī’s earlier position treated it as proof and attributes that position to Mālik as well.',viewer:89,printed:110}]
   });
 
-  add('reports', 'الأخبار', 'Reports and transmission', [9], [111,116], [
+  add('reports', 'الْأَخْبَارُ', 'Reports and transmission', [9], [111,116], [
     'وَأَمَّا الْأَخْبَارُ فَالْخَبَرُ: مَا يَدْخُلُهُ الصِّدْقُ وَالْكَذِبُ.',
     'وَالْخَبَرُ يَنْقَسِمُ إِلَى: آحَادٍ، وَمُتَوَاتِرٍ.',
     'فَالْمُتَوَاتِرُ مَا يُوجِبُ الْعِلْمَ، وَهُوَ: أَنْ يَرْوِيَهُ جَمَاعَةٌ لا يَقَعُ التَّوَاطُؤُ عَلَى الْكَذِبِ عَنْ مِثْلِهِمْ، وَهَكَذَا إِلَى أَنْ يَنْتَهِيَ إِلَى الْمُخْبَرِ عَنْهُ، فَيَكُونُ فِي الْأَصْلِ عَنْ مُشَاهَدَةٍ أَوْ سَمَاعٍ، لا عَنِ اجْتِهَادٍ.',
@@ -331,9 +331,9 @@ window.MIFTAH_WARQAT = {
     'فَالْمُسْنَدُ: مَا اتَّصَلَ إِسْنَادُهُ، وَالْمُرْسَلُ: مَا لَمْ يَتَّصِلْ إِسْنَادُهُ، فَإِنْ كَانَ مِنْ مَرَاسِيلِ غَيْرِ الصَّحَابَةِ فَلَيْسَ بِحُجَّةٍ، إِلا مَرَاسِيلَ سَعِيدِ بْنِ الْمُسَيَّبِ فَإِنَّهَا فُتِّشَتْ فَوُجِدَتْ مَسَانِيدَ.',
     'وَالْعَنْعَنَةُ تَدْخُلُ عَلَى الْإِسْنَادِ.',
     'وَإِذَا قَرَأَ الشَّيْخُ يَجُوزُ لِلرَّاوِي أَنْ يَقُولَ حَدَّثَنِي أَوْ أَخْبَرَنِي، وَإِنْ قَرَأَ هُوَ عَلَى الشَّيْخِ فَيَقُولُ: أَخْبَرَنِي. وَلا يَقُولُ حَدَّثَنِي، وَإِنْ أَجَازَهُ الشَّيْخُ مِنْ غَيْرِ قِرَاءَةٍ فَيَقُولُ الرَّاوِي: أَجَازَنِي، أَوْ أَخْبَرَنِي إِجَازَةً.'
-  ], 'المتواتر عند المؤلف يفيد العلم، وخبر الآحاد المقبول يوجب العمل مع احتمال الخطأ. ويبيّن الحطّاب صيغ الأداء بحسب القراءة على الشيخ أو منه، أو الإجازة بلا قراءة.', 'For the author, a mass-transmitted report yields knowledge; an accepted non-mass-transmitted report calls for action while allowing the possibility of error. The commentary explains how the transmission formula records the means of receipt.');
+  ], 'الْخَبَرُ الْمُتَوَاتِرُ يَنْقُلُهُ فِي كُلِّ طَبَقَةٍ جَمْعٌ لَا يُتَصَوَّرُ عَادَةً تَوَاطُؤُهُمْ عَلَى الْكَذِبِ. وَأَصْلُ الْخَبَرِ شَيْءٌ رَآهُ أَوْ سَمِعَهُ مَنْ نَقَلَهُ أَوَّلًا، لَا أَمْرٌ تَوَصَّلُوا إِلَيْهِ بِاجْتِهَادِهِمْ. وَبِهَذِهِ الشُّرُوطِ يُفِيدُ الْمُتَوَاتِرُ الْعِلْمَ عِنْدَ الْمُؤَلِّفِ. وَيُعْمَلُ بِخَبَرِ الْآحَادِ الْمَقْبُولِ، مَعَ بَقَاءِ احْتِمَالِ الْخَطَأِ. وَعِبَارَةُ الرَّاوِي تُبَيِّنُ كَيْفَ تَلَقَّى الْخَبَرَ: بِقِرَاءَةِ الشَّيْخِ، أَوْ بِالْقِرَاءَةِ عَلَيْهِ، أَوْ بِإِذْنِهِ فِي الرِّوَايَةِ دُونَ قِرَاءَةٍ.', 'A report is mutawātir when, at each stage, it is passed on by a group that could not ordinarily agree to make it up. It starts with something the first people saw or heard, not a conclusion they reasoned out. On these conditions it gives knowledge, according to the author. An accepted āḥād report calls for action, but error is still possible. A narrator’s wording can also tell you how they received it: the teacher read it, the student read it to the teacher, or the teacher gave permission without a reading.');
 
-  add('analogy', 'القياس', 'Analogy', [9,10], [117,122], [
+  add('analogy', 'الْقِيَاسُ', 'Analogy', [9,10], [117,122], [
     'وَأَمَّا الْقِيَاسُ فَهُوَ: رَدُّ الْفَرْعِ إِلَى الْأَصْلِ بِعِلَّةٍ تَجْمَعُهُمَا فِي الْحُكْمِ.',
     'وَهُوَ يَنْقَسِمُ إِلَى ثَلَاثَةِ أَقْسَامٍ: إِلَى قِيَاسِ عِلَّةٍ، وَقِيَاسِ دَلَالَةٍ، وَقِيَاسِ شَبَهٍ.',
     'فَقِيَاسُ الْعِلَّةِ: مَا كَانَتِ الْعِلَّةُ فِيهِ مُوجِبَةً لِلْحُكْمِ.',
@@ -341,37 +341,37 @@ window.MIFTAH_WARQAT = {
     'وَقِيَاسُ الشَّبَهِ: هُوَ الْفَرْعُ الْمُتَرَدِّدُ بَيْنَ أَصْلَيْنِ فَيُلْحَقُ بِأَكْثَرِهِمَا شَبَهًا.',
     'وَمِنْ شَرْطِ الْفَرْعِ أَنْ يَكُونَ مُنَاسِبًا لِلْأَصْلِ فِيمَا يُجْمَعُ بِهِ بَيْنَهُمَا لِلْحُكْمِ، وَمِنْ شَرْطِ الْأَصْلِ أَنْ يَكُونَ ثَابِتًا بِدَلِيلٍ مُتَّفَقٍ عَلَيْهِ بَيْنَ الْخَصْمَيْنِ، وَمِنْ شَرْطِ الْعِلَّةِ أَنْ تَطَّرِدَ فِي مَعْلُولَاتِهَا فَلا تَنْتَقِضُ لَفْظاً وَلا مَعْنَى، وَمِنْ شَرْطِ الْحُكْمِ، أَنْ يَكُونَ مِثْلَ الْعِلَّةِ فِي النَّفْيِ، وَالْإِثْبَاتِ.',
     'وَالْعِلَّةُ: هِيَ الْجَالِبَةُ لِلْحُكْمِ، وَالْحُكْمُ هُوَ الْمَجْلُوبُ لِلْعِلَّةِ.'
-  ], 'يُلحَق الفرع بأصل ثبت حكمه. يشرح الحطّاب أن الفرع يشاركه في الوصف المناسب للحكم، وأن القياس يختلف بحسب قوة وجه الإلحاق.', 'A new case takes the ruling of an established case through a legally relevant common feature. The three kinds differ in the nature of that link.', {
-    examples:[{ar:'يمثّل الحطّاب بإلحاق الأرز بالبر في الربا؛ وينسب إلى المالكية وصف الاقتيات والادخار، وإلى الشافعية وصف كونه مطعومًا.',en:'In al-Ḥaṭṭāb’s example, rice is compared with wheat for ribā. He distinguishes the Mālikī rationale of being a storable staple from the Shāfiʿī rationale of being food.',viewer:96,printed:117}]
+  ], 'يَبْدَأُ الْقِيَاسُ بِحَالَةٍ نَعْرِفُ حُكْمَهَا، وَهِيَ الْأَصْلُ. ثُمَّ نَنْظُرُ فِي حَالَةٍ جَدِيدَةٍ، وَهِيَ الْفَرْعُ. نُعْطِيهَا حُكْمَ الْأَصْلِ إِذَا ثَبَتَ وَجْهُ الرَّبْطِ بَيْنَهُمَا؛ وَمِنْهُ أَنْ تُشَارِكَ الْأَصْلَ فِي الْعِلَّةِ الَّتِي بُنِيَ عَلَيْهَا الْحُكْمُ. وَتَخْتَلِفُ أَنْوَاعُ الْقِيَاسِ بِحَسَبِ وَجْهِ الرَّبْطِ.', 'Qiyās starts with a case whose ruling is known (the original case) and a new case. It gives the new case the same ruling when the connection is shown—for example, when both share the effective cause behind the ruling. The three kinds of analogy differ in how that connection is made.', {
+    examples:[{ar:'يَقِيسُ الْحَطَّابُ الْأَرُزَّ عَلَى الْبُرِّ فِي حُكْمِ الرِّبَا. وَيَذْكُرُ وَجْهَيْنِ: يَرَى الْمَالِكِيَّةُ هُنَا أَنَّهُمَا قُوتٌ يُمْكِنُ ادِّخَارُهُ، وَيَرَى الشَّافِعِيَّةُ أَنَّ الْوَصْفَ الْمُؤَثِّرَ هُوَ كَوْنُهُمَا طَعَامًا.',en:'Al-Ḥaṭṭāb compares rice with wheat for the rules of ribā. He gives two different reasons for the same comparison: both are staple foods that store well (Mālikī), or simply both are food (Shāfiʿī).',viewer:96,printed:117}]
   });
 
-  add('permission', 'الحظر والإباحة', 'Prohibition and permission', [10], [123,124], [
+  add('permission', 'الْحَظْرُ وَالْإِبَاحَةُ', 'Prohibition and permission', [10], [123,124], [
     'وَأَمَّا الْحَظْرُ وَالْإِبَاحَةُ فَمِنَ النَّاسِ مَنْ يَقُولُ: إِنَّ الْأَشْيَاءَ عَلَى الْحَظْرِ إِلا مَا أَبَاحَتْهُ الشَّرِيعَةُ، فَإِنْ لَمْ يُوجَدْ فِي الشَّرِيعَةِ مَا يَدُلُّ عَلَى الْإِبَاحَةِ فَيُسْتَمْسَكُ بِالْأَصْلِ وَهُوَ الْحَظْرُ، وَمِنَ النَّاسِ مَنْ يَقُولُ بِضِدِّهِ، وَهُوَ أَنَّ الْأَصْلَ فِي الْأَشْيَاءِ الْإِبَاحَةُ إِلا مَا حَظَرَهُ الشَّرْعُ.'
-  ], 'ينقل المتن قولين في الأصل عند عدم الدليل الخاص. ويفصّل الحطّاب فيختار التحريم في المضار والحل في المنافع.', 'The matn presents two views on the default when there is no specific evidence. Al-Ḥaṭṭāb distinguishes harmful things, which he treats as prohibited by default, from beneficial things, which he treats as permitted.');
+  ], 'يَنْقُلُ الْمَتْنُ قَوْلَيْنِ فِي الْأَصْلِ عِنْدَ عَدَمِ الدَّلِيلِ الْخَاصِّ. وَيُفَصِّلُ الْحَطَّابُ فَيَخْتَارُ التَّحْرِيمَ فِي الْمَضَارِّ وَالْحِلَّ فِي الْمَنَافِعِ.', 'What is the starting rule when there is no specific evidence? The matn gives two views. Al-Ḥaṭṭāb draws a distinction of his own: by default, he treats harmful things as prohibited and beneficial things as allowed.');
 
-  add('presumption', 'استصحاب الحال', 'Presumption of continuity', [10], [125], [
+  add('presumption', 'اِسْتِصْحَابُ الْحَالِ', 'Presumption of continuity', [10], [125], [
     'وَمَعْنَى اسْتِصْحَابِ الْحَالِ: أَنْ يُسْتَصْحَبَ الْأَصْلُ عِنْدَ عَدَمِ الدَّلِيلِ الشَّرْعِيِّ.'
-  ], 'يبقى الأصل عند عدم العثور على دليل يغيّره بعد البحث عنه، كما يشرح الحطّاب.', 'Al-Ḥaṭṭāb explains that the starting position remains when a search finds no evidence that changes it.', {
-    examples:[{ar:'يمثّل الحطّاب بعدم إيجاب صوم رجب عند عدم الدليل؛ فيبقى الأصل، وهو عدم الوجوب.',en:'Al-Ḥaṭṭāb illustrates this with fasting in Rajab: if no evidence establishes an obligation, the default of no obligation remains.',viewer:104,printed:125}]
+  ], 'الِاسْتِصْحَابُ أَنْ تُبْقِيَ الْحُكْمَ الَّذِي بَدَأْتَ بِهِ إِذَا بَحَثْتَ عَنْ دَلِيلٍ يُغَيِّرُهُ فَلَمْ تَجِدْ، كَمَا يَشْرَحُ الْحَطَّابُ.', 'Istiṣḥāb means keeping the starting position if you look for evidence that would change it and find none, as al-Ḥaṭṭāb explains.', {
+    examples:[{ar:'يُمَثِّلُ الْحَطَّابُ بِعَدَمِ إِيجَابِ صَوْمِ رَجَبٍ عِنْدَ عَدَمِ الدَّلِيلِ؛ فَيَبْقَى الْأَصْلُ، وَهُوَ عَدَمُ الْوُجُوبِ.',en:'Al-Ḥaṭṭāb asks whether we must fast in Rajab. Without evidence making it obligatory, the starting rule remains: there is no obligation to fast in Rajab.',viewer:104,printed:125}]
   });
 
-  add('evidence-priority', 'تعارض الأدلة', 'Priority among proofs', [10], [126,127], [
+  add('evidence-priority', 'تَعَارُضُ الْأَدِلَّةِ', 'Priority among proofs', [10], [126,127], [
     'وَأَمَّا الْأَدِلَّةُ فَيُقَدَّمُ الْجَلِيُّ مِنْهَا عَلَى الْخَفِيِّ، وَالْمُوجِبُ لِلْعِلْمِ عَلَى الْمُوجِبِ لِلظَّنِّ، وَالنُّطْقُ عَلَى الْقِيَاسِ، وَالْقِيَاسُ الْجَلِيُّ عَلَى الْخَفِيِّ، فَإِنْ وُجِدَ فِي النُّطْقِ مَا يُغَيِّرُ الْأَصْلَ، وَإِلا فَيُسْتَصْحَبُ الْحَالُ.'
-  ], 'يشرح الحطّاب أن النطق هنا نص من الكتاب أو السنة، وأن ما يغيّر الأصل من دليل يُعمل به، وإلا بقي الأصل.', 'Al-Ḥaṭṭāb explains that “stated proof” here means the Qurʾān or Sunnah. Evidence that changes the starting position takes effect; otherwise that position remains.');
+  ], 'يُقَدِّمُ الْمُؤَلِّفُ الدَّلِيلَ الْوَاضِحَ عَلَى الْخَفِيِّ، وَمَا يُفِيدُ الْعِلْمَ عَلَى مَا يُفِيدُ الظَّنَّ. وَيُقَدِّمُ النُّطْقَ، أَيْ لَفْظَ الْقُرْآنِ أَوِ السُّنَّةِ، عَلَى الْقِيَاسِ، وَالْقِيَاسَ الْوَاضِحَ عَلَى الْقِيَاسِ الْخَفِيِّ. فَإِنْ دَلَّ نَصٌّ عَلَى تَغْيِيرِ الْحُكْمِ الَّذِي بَدَأْنَا بِهِ عَمِلْنَا بِهِ، وَإِلَّا بَقِيَ الْأَصْلُ.', 'The author gives clearer evidence priority over less clear evidence, and proof that gives certainty priority over proof that makes one answer more likely. The wording of the Qurʾān or Sunnah comes before analogy. A clearer analogy comes before a less evident one. If the wording changes the starting rule, follow it; otherwise, keep the starting rule.');
 
-  add('mufti', 'المفتي والمستفتي', 'The mufti and the questioner', [11], [128,130], [
+  add('mufti', 'الْمُفْتِي وَالْمُسْتَفْتِي', 'The mufti and the questioner', [11], [128,130], [
     'وَمِنْ شَرْطِ الْمُفْتِي: أَنْ يَكُونَ عَالِمًا بِالْفِقْهِ أَصْلًا وَفَرْعًا، خِلَافًا وَمَذْهَبًا وَأَنْ يَكُونَ كَامِلَ الْآلَةِ فِي الاجْتِهَادِ، عَارِفًا بِمَا يَحْتَاجُ إِلَيْهِ فِي اسْتِنْبَاطِ الْأَحْكَامِ مِنَ النَّحْوِ وَاللُّغَةِ، وَمَعْرِفَةِ الرِّجَالِ الرَّاوِينَ، وَتَفْسِيرِ الْآيَاتِ الْوَارِدَةِ فِي الْأَحْكَامِ وَالْأَخْبَارِ الْوَارِدَةِ فِيهَا.',
     'وَمِنْ شَرْطِ الْمُسْتَفْتِي أَنْ يَكُونَ أَهْلًا لِلتَّقْلِيدِ فَيُقَلِّدُ الْمُفْتِي فِي الْفُتْيَا.'
-  ], 'يفصّل الحطّاب أدوات المفتي للاستنباط. ومن لم يبلغ رتبة الاجتهاد يسأل المؤهل ويتبعه في الفتوى، لا في كل فعل يراه يفعله.', 'Al-Ḥaṭṭāb explains the tools needed to derive rulings. A questioner who lacks those qualifications follows a qualified mufti’s answer, not every act the mufti happens to perform.');
+  ], 'يُفَصِّلُ الْحَطَّابُ أَدَوَاتِ الْمُفْتِي لِلِاسْتِنْبَاطِ. وَمَنْ لَمْ يَبْلُغْ رُتْبَةَ الِاجْتِهَادِ يَسْأَلُ الْمُؤَهَّلَ وَيَتْبَعُهُ فِي الْفَتْوَى، لَا فِي كُلِّ فِعْلٍ يَرَاهُ يَفْعَلُهُ.', 'Al-Ḥaṭṭāb explains what a mufti needs to work out rulings from the evidence. A person who cannot do that work asks a qualified mufti and follows the answer. That does not mean copying everything the mufti does.');
 
-  add('ijtihad', 'الاجتهاد والتقليد', 'Ijtihād and taqlīd', [11], [130,135], [
+  add('ijtihad', 'الِاجْتِهَادُ وَالتَّقْلِيدُ', 'Ijtihād and taqlīd', [11], [130,135], [
     'وَلَيْسَ لِلْعَالِمِ أَنْ يُقَلِّدَ، وَالتَّقْلِيدُ: قَبُولُ قَوْلِ الْقَائِلِ بِلَا حُجَّةٍ، فَعَلَى هَذَا قَبُولُ قَوْلِ النَّبِيِّ لا يُسَمَّى تَقْلِيدًا،',
     'وَمِنْهُمْ مَنْ قَالَ: التَّقْلِيدُ قَبُولُ قَوْلِ الْقَائِلِ وَأَنْتَ لا تَدْرِي مِنْ أَيْنَ قَالَهُ، فَإِنْ قُلْنَا إِنَّ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ كَانَ يَقُولُ بِالْقِيَاسِ، فَيَجُوزُ أَنْ يُسَمَّى قَبُولُ قَوْلِهِ تَقْلِيدًا.',
     'وَأَمَّا الاجْتِهَادُ فَهُوَ: بَذْلُ الْوُسْعِ فِي بُلُوغِ الْغَرَضِ، فَالْمُجْتَهِدُ إِنْ كَانَ كَامِلَ الْآلَةِ فِي الاجْتِهَادِ فَإِنِ اجْتَهَدَ فِي الْفُرُوعِ فَأَصَابَ فَلَهُ أَجْرَانِ وَإِنِ اجْتَهَدَ فِيهَا وَأَخْطَأَ فَلَهُ أَجْرٌ،',
     'وَمِنْهُمْ مَنْ قَالَ: كُلُّ مُجْتَهِدٍ فِي الْفُرُوعِ مُصِيبٌ، وَلا يَجُوزُ أَنْ يُقَالَ: كُلُّ مُجْتَهِدٍ فِي الْأُصُولِ الْكَلَامِيَّةِ مُصِيبٌ، لِأَنَّ ذَلِكَ يُؤَدِّي إِلَى تَصْوِيبِ أَهْلِ الضَّلَالَةِ مِنَ النَّصَارَى وَالْمَجُوسِ وَالْكُفَّارِ، وَالْمُلْحِدِينَ،',
     'وَدَلِيلُ مَنْ قَالَ: «لَيْسَ كُلُّ مُجْتَهِدٍ فِي الْفُرُوعِ مُصِيبًا»، قَوْلُهُ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «مَنِ اجْتَهَدَ فَأَصَابَ فَلَهُ أَجْرَانِ، وَمَنِ اجْتَهَدَ وَأَخْطَأَ فَلَهُ أَجْرٌ وَاحِدٌ»، وَجْهُ الدَّلِيلِ أَنَّ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ خَطَّأَ الْمُجْتَهِدَ تَارَةً وَصَوَّبَهُ أُخْرَى.',
     readOnly('واللَّه سُبْحَانَه وَتَعَالَى أَعْلَى وَأَعْلَم.', 'closing')
-  ], 'الاجتهاد بذل الطاقة لاستنباط الحكم من المؤهل. يشرح الحطّاب أن الحديث فرّق بين المصيب والمخطئ؛ فاستدل به من قال إن الإصابة ليست لازمة لكل مجتهد.', 'Ijtihād is exerting one’s full effort in qualified legal reasoning. The report distinguishes a correct judgment from an error, supporting the view that not every qualified jurist reaches the correct answer.');
+  ], 'التَّقْلِيدُ فِي التَّعْرِيفِ الْأَوَّلِ أَنْ تَقْبَلَ قَوْلًا مِنْ غَيْرِ دَلِيلٍ يُبَرِّرُ قَبُولَهُ. وَفِي التَّعْرِيفِ الثَّانِي أَنْ تَقْبَلَ الْقَوْلَ مِنْ غَيْرِ أَنْ تَعْرِفَ مِنْ أَيْنَ أَخَذَ صَاحِبُهُ هَذَا الْحُكْمَ. فَعَلَى التَّعْرِيفِ الْأَوَّلِ، لَا يُعَدُّ قَبُولُ قَوْلِ النَّبِيِّ ﷺ تَقْلِيدًا؛ لِأَنَّ الدَّلِيلَ قَائِمٌ عَلَى اتِّبَاعِهِ، وَلَوْ لَمْ يُبَيِّنْ كَيْفَ تَوَصَّلَ إِلَى حُكْمٍ مُعَيَّنٍ. وَعَلَى الثَّانِي، قَدْ يُسَمَّى كَذَلِكَ إِنْ قُلْنَا إِنَّهُ يَجْتَهِدُ. وَالِاجْتِهَادُ أَنْ يَبْذُلَ الْفَقِيهُ الْمُؤَهَّلُ وُسْعَهُ لِاسْتِنْبَاطِ الْحُكْمِ مِنْ دَلِيلِهِ. وَيُرَجِّحُ الْحَطَّابُ أَنَّ مَنْ تَمَكَّنَ مِنَ الِاجْتِهَادِ لَا يُقَلِّدُ غَيْرَهُ. وَالْحَدِيثُ يُفَرِّقُ بَيْنَ الْمُصِيبِ وَالْمُخْطِئِ فِي الْفُرُوعِ؛ وَيُبَيِّنُ الْحَطَّابُ أَنَّ الْمُجْتَهِدَ لَا يَأْثَمُ بِخَطَئِهِ إِذَا لَمْ يُقَصِّرْ.', 'In the first definition, taqlīd means accepting someone’s statement without evidence that warrants accepting it. In the second, it means accepting the statement without knowing where that particular ruling came from. On the first definition, following the Prophet’s statement is not taqlīd: there is evidence for following him even if he does not explain how he reached a particular ruling. On the second, it can count if one holds that he exercised ijtihād. Ijtihād means a qualified jurist doing their best to work out a ruling from the evidence. Al-Ḥaṭṭāb favors the view that those qualified to do this should not follow another jurist in place of doing it themselves. The report distinguishes right and wrong judgments in practical law. Al-Ḥaṭṭāb explains that error is not a sin if the jurist did not fall short in their effort.');
 }
 
 /* App-written Read examples, separate from the matn and the edition's commentary. */
@@ -379,47 +379,100 @@ window.MIFTAH_WARQAT = {
   const pair = (ar, en) => ({ar, en});
   const quran = (ar, surah, ayah, url) => ({kind: 'quran', ar, surah, ayah, url});
   const report = (kind, collection, number, url, narrator) => ({kind, collection, number, url, narrator});
-  const salama = report('companion', 'bukhari', '4507', 'https://sunnah.com/bukhari:4507', pair('سلمة بن الأكوع', 'Salama ibn al-Akwaʿ'));
-  const ibnAbbas = report('companion', 'bukhari', '4505', 'https://sunnah.com/bukhari:4505', pair('ابن عباس', 'Ibn ʿAbbās'));
+  const salama = {...report('companion', 'bukhari', '4507', 'https://sunnah.com/bukhari:4507', pair('سلمة بن الأكوع', 'Salama ibn al-Akwaʿ')),
+    ar:'كَانَ مَنْ أَرَادَ أَنْ يُفْطِرَ وَيَفْتَدِيَ حَتَّى نَزَلَتِ الْآيَةُ الَّتِي بَعْدَهَا فَنَسَخَتْهَا'};
+  const ibnAbbas = {...report('companion', 'bukhari', '4505', 'https://sunnah.com/bukhari:4505', pair('ابن عباس', 'Ibn ʿAbbās')),
+    ar:'هُوَ الشَّيْخُ الْكَبِيرُ وَالْمَرْأَةُ الْكَبِيرَةُ لَا يَسْتَطِيعَانِ أَنْ يَصُومَا، فَلْيُطْعِمَانِ مَكَانَ كُلِّ يَوْمٍ مِسْكِينًا'};
+  const intoxicants = [
+    {quote:quran('يَا أَيُّهَا الَّذِينَ آمَنُوا إِنَّمَا الْخَمْرُ وَالْمَيْسِرُ وَالْأَنْصَابُ وَالْأَزْلَامُ رِجْسٌ مِنْ عَمَلِ الشَّيْطَانِ فَاجْتَنِبُوهُ لَعَلَّكُمْ تُفْلِحُونَ','المائدة',90,'https://quran.com/al-maidah/90'),
+      note:pair('قَوْلُهُ «فَاجْتَنِبُوهُ» يَأْمُرُ بِاجْتِنَابِ مَا ذَكَرَتْهُ الْآيَةُ، وَمِنْهُ الْخَمْرُ.','“Avoid it” is a command to stay away from the things listed in the verse, including khamr.')},
+    {quote:{...report('prophetic','muslim','2003a','https://sunnah.com/muslim:2003a'),ar:'كُلُّ مُسْكِرٍ خَمْرٌ وَكُلُّ مُسْكِرٍ حَرَامٌ'},
+      note:pair('الْحَدِيثُ نَفْسُهُ يُحَرِّمُ كُلَّ مُسْكِرٍ. فَالْقِيَاسُ يُوَضِّحُ وَجْهَ الشَّبَهِ، لَكِنَّنَا لَا نَحْتَاجُ إِلَيْهِ وَحْدَهُ لِإِثْبَاتِ الْحُكْمِ.','The hadith itself says that every intoxicant is prohibited. The analogy shows what the two cases share, but the hadith already covers the new case.')}
+  ];
   window.MIFTAH_WARQAT.guidedExamples = {
-    analogy: {
+    reasoning: {
+      showAppLabel: true,
+      question: pair('هَلْ تَغَيَّرَتْ قَاعَةُ الدَّرْسِ؟', 'Has the class moved to another room?'),
       blocks: [
-        {quote: quran('يَا أَيُّهَا الَّذِينَ آمَنُوا إِنَّمَا الْخَمْرُ وَالْمَيْسِرُ وَالْأَنْصَابُ وَالْأَزْلَامُ رِجْسٌ مِنْ عَمَلِ الشَّيْطَانِ فَاجْتَنِبُوهُ لَعَلَّكُمْ تُفْلِحُونَ', 'المائدة', 90, 'https://quran.com/al-maidah/90')},
+        {title: pair('١. النَّظَرُ: التَّفْكِيرُ فِي السُّؤَالِ', '1. Reflection (naẓar)'),
+         note: pair('تَجِدُ الْقَاعَةَ الْمُعْتَادَةَ مُغْلَقَةً، فَتُفَكِّرُ: هَلْ نُقِلَ الدَّرْسُ، أَمْ أَنَّ الْبَابَ لَمْ يُفْتَحْ بَعْدُ؟', 'The usual room is locked. You pause to consider: Has class moved, or has the door simply not been opened yet?')},
+        {title: pair('٢. الِاسْتِدْلَالُ: طَلَبُ الدَّلِيلِ', '2. Seeking evidence (istidlāl)'),
+         note: pair('تَبْحَثُ عَنْ إِعْلَانٍ يُبَيِّنُ أَيْنَ يُعْقَدُ دَرْسُ الْيَوْمِ.', 'You look for a notice saying where today’s class will meet.')},
+        {title: pair('٣. الدَّلِيلُ: مَا يُرْشِدُكَ إِلَى الْجَوَابِ', '3. The evidence (dalīl)'),
+         note: pair('تَجِدُ إِعْلَانَ الْيَوْمِ: نُقِلَ الدَّرْسُ إِلَى الْقَاعَةِ الثَّالِثَةِ. هَذَا الْإِعْلَانُ يُرْشِدُكَ إِلَى الْقَاعَةِ الْجَدِيدَةِ.', 'You find today’s notice: class has moved to Room 3. The notice points you to the new room.')}
+      ],
+      takeaway: pair('فَكَّرْتَ فِي السُّؤَالِ، ثُمَّ بَحَثْتَ عَمَّا يُجِيبُ عَنْهُ. الْإِعْلَانُ هُوَ الدَّلِيلُ الَّذِي دَلَّكَ عَلَى الْجَوَابِ.', 'Thinking through the question, looking for evidence, and finding the notice are three different things. The notice itself is the evidence.')
+    },
+    analogy: {
+      question: pair('مَا حُكْمُ الْحَشِيشِ الْمُسْكِرِ، وَمَا وَجْهُ قِيَاسِهِ عَلَى الْخَمْرِ؟','Why compare intoxicating cannabis with khamr (intoxicating drink)?'),
+      evidence: intoxicants,
+      blocks: [
         {roles: [
-          [pair('الأَصْلُ', 'Original case'), pair('الْخَمْرُ', 'Khamr')],
+          [pair('الْأَصْلُ', 'Original case'), pair('الْخَمْرُ', 'Khamr')],
           [pair('الْفَرْعُ', 'New case'), pair('الْحَشِيشُ الْمُسْكِرُ', 'Intoxicating cannabis')],
           [pair('الْعِلَّةُ', 'Shared cause'), pair('الْإِسْكَارُ', 'Intoxication')],
           [pair('الْحُكْمُ', 'Ruling'), pair('التَّحْرِيمُ', 'Prohibition')]
-        ]},
-        {quote: {...report('prophetic', 'muslim', '2003a', 'https://sunnah.com/muslim:2003a'), ar: 'كُلُّ مُسْكِرٍ خَمْرٌ وَكُلُّ مُسْكِرٍ حَرَامٌ'}}
+        ]}
       ],
-      takeaway: pair('في القياس يشترك الأصل والفرع في الإسكار، فيشتركان في الحكم. وعموم الحديث يشمل المسكرات مباشرةً، فلا يتوقف التحريم هنا على القياس وحده.', 'Both cases share the cause, intoxication, so the same ruling applies by analogy. The hadith also covers intoxicants directly, so the ruling here does not depend on analogy alone.')
+      takeaway: pair('نَبْدَأُ بِحُكْمِ الْخَمْرِ، فَهِيَ الْأَصْلُ. وَالْحَشِيشُ الْمُسْكِرُ يُشَارِكُهَا فِي الْإِسْكَارِ، وَهُوَ الْعِلَّةُ الَّتِي تَجْمَعُ الْحَالَتَيْنِ فِي حُكْمِ التَّحْرِيمِ.','Khamr is the case whose ruling we already know. Intoxicating cannabis shares the feature that matters for that ruling: it intoxicates. That is why the analogy gives the same ruling.')
     },
     abrogation: {
       blocks: [
-        {title: pair('١. التخيير أولًا', '1. The earlier choice'),
+        {title: pair('١. التَّخْيِيرُ أَوَّلًا', '1. First: fast or feed someone'),
          quote: quran('وَعَلَى الَّذِينَ يُطِيقُونَهُ فِدْيَةٌ طَعَامُ مِسْكِينٍ', 'البقرة', 184, 'https://quran.com/al-baqarah/184-185'),
-         note: pair('كان القادر على الصوم مخيَّرًا بين الصيام وإطعام مسكين.', 'Someone able to fast could initially choose between fasting and feeding a person in need.')},
-        {title: pair('٢. ثم وجب الصوم', '2. Fasting then became required'),
+         note: pair('كَانَ الْقَادِرُ عَلَى الصَّوْمِ مُخَيَّرًا بَيْنَ الصِّيَامِ وَإِطْعَامِ مِسْكِينٍ.', 'Someone able to fast could initially choose between fasting and feeding a person in need.')},
+        {title: pair('٢. ثُمَّ وَجَبَ الصَّوْمُ', '2. Later: fast if present and able'),
          quote: quran('فَمَنْ شَهِدَ مِنْكُمُ الشَّهْرَ فَلْيَصُمْهُ', 'البقرة', 185, 'https://quran.com/al-baqarah/184-185'),
-         note: pair('ثم وجب على القادر الحاضر أن يصوم، كما في أثر سلمة بن الأكوع.', 'Then those who were present and able had to fast, as Salama ibn al-Akwaʿ reports.'), report: salama}
+         note: pair('ثُمَّ نَزَلَتِ الْآيَةُ التَّالِيَةُ، فَصَارَ الصَّوْمُ وَاجِبًا عَلَى مَنْ حَضَرَ الشَّهْرَ وَكَانَ قَادِرًا عَلَيْهِ. يَرْوِي سَلَمَةُ بْنُ الْأَكْوَعِ هَذَا التَّغَيُّرَ.', 'The next verse made fasting obligatory for those present for Ramadan and able to fast. Salama ibn al-Akwaʿ reports that change.'), report: salama}
       ],
-      takeaway: pair('رُفع التخيير عن القادر، وبقيت تلاوة الآية الأولى. وبيّن ابن عباس أن الفدية تبقى لكبير السن الذي لا يستطيع الصوم.', 'The earlier choice was lifted for those able to fast; the earlier verse is still recited. Ibn ʿAbbās applied fidyah to elderly people unable to fast.'),
+      takeaway: pair('الَّذِي تَغَيَّرَ هُوَ اخْتِيَارُ الْقَادِرِ بَيْنَ الصِّيَامِ وَالْإِطْعَامِ. وَمَا زِلْنَا نَتْلُو الْآيَةَ الْأُولَى. وَبَيَّنَ ابْنُ عَبَّاسٍ أَنَّ كَبِيرَ السِّنِّ الَّذِي لَا يَسْتَطِيعُ الصَّوْمَ يُطْعِمُ مِسْكِينًا عَنْ كُلِّ يَوْمٍ؛ وَهَذِهِ هِيَ الْفِدْيَةُ فِي هَذَا الْمِثَالِ.', 'What ended was the choice for people able to fast. The earlier verse is still recited. Ibn ʿAbbās explained what elderly people unable to fast do: they feed one person in need for each day. That is the fidyah in this example.'),
       report: ibnAbbas
     },
     clarification: {
       blocks: [
-        {quote: quran('وَأَقِيمُوا الصَّلَاةَ', 'البقرة', 43, 'https://quran.com/al-baqarah/43')},
-        {quote: {...report('prophetic', 'bukhari', '631', 'https://sunnah.com/bukhari:631'), ar: 'وَصَلُّوا كَمَا رَأَيْتُمُونِي أُصَلِّي'}}
+        {quote: quran('وَأَقِيمُوا الصَّلَاةَ', 'البقرة', 43, 'https://quran.com/al-baqarah/43'),note:pair('هَذَا أَمْرٌ بِإِقَامَةِ الصَّلَاةِ.','Here the Qurʾān tells us to pray.')},
+        {quote: {...report('prophetic', 'bukhari', '631', 'https://sunnah.com/bukhari:631'), ar: 'وَصَلُّوا كَمَا رَأَيْتُمُونِي أُصَلِّي'},note:pair('يَدُلُّ الْحَدِيثُ عَلَى أَنَّ النَّبِيَّ ﷺ بَيَّنَ كَيْفِيَّةَ الصَّلَاةِ بِفِعْلِهِ.','The Prophet ﷺ showed how to pray through his own practice.')}
       ],
-      takeaway: pair('تأمر الآية بإقامة الصلاة، وبيّن النبي ﷺ بفعله كيف نصلّي.', 'The verse tells us to pray, and the Prophet ﷺ showed us how.')
+      takeaway: pair('تَأْمُرُ الْآيَةُ بِإِقَامَةِ الصَّلَاةِ، وَبَيَّنَ النَّبِيُّ ﷺ بِفِعْلِهِ كَيْفَ نُصَلِّي.', 'The verse tells us to pray, and the Prophet ﷺ showed us how.')
     },
     particular: {
       blocks: [
-        {quote: quran('إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ', 'العصر', 2, 'https://quran.com/al-asr/2-3')},
-        {quote: quran('إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ', 'العصر', 3, 'https://quran.com/al-asr/2-3')}
+        {quote: quran('إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ', 'العصر', 2, 'https://quran.com/al-asr/2-3'),note:pair('لَفْظُ «الْإِنْسَانَ» هُنَا عَامٌّ: يَشْمَلُ النَّاسَ جَمِيعًا قَبْلَ ذِكْرِ الِاسْتِثْنَاءِ.','“Al-insān” here means people in general. At this point, the verse has not singled out a group.')},
+        {quote: quran('إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ', 'العصر', 3, 'https://quran.com/al-asr/2-3'),note:pair('تَبْدَأُ الْآيَةُ بِاسْتِثْنَاءٍ مِنْ حُكْمِ الْخُسْرَانِ، ثُمَّ تَذْكُرُ صِفَاتِ مَنْ يَشْمَلُهُمُ الِاسْتِثْنَاءُ.','The next verse starts with “except,” then describes who is left out of the statement about loss.')}
       ],
-      takeaway: pair('لفظ «الْإِنْسَانَ» عامّ، و«إِلَّا الَّذِينَ» تستثني من حكم الخسران من تحققت فيهم الصفات المذكورة.', '“Al-insān” is general. “Except those who…” excludes from the judgment of loss those with the qualities named in the next verse.')
+      takeaway: pair('لَفْظُ «الْإِنْسَانَ» عَامٌّ. ثُمَّ تُبَيِّنُ «إِلَّا الَّذِينَ» أَنَّ حُكْمَ الْخُسْرَانِ لَا يَشْمَلُ مَنِ اتَّصَفُوا بِالصِّفَاتِ الْمَذْكُورَةِ فِي الْآيَةِ الثَّالِثَةِ مِنَ السُّورَةِ.', '“Al-insān” names people in general. “Except those who…” narrows that statement: the loss does not apply to the people described in verse 3.')
+    }
+  };
+
+  const lizard = {...report('prophetic-approval','muslim','1946a','https://sunnah.com/muslim:1946a',pair('خالد بن الوليد','Khālid ibn al-Walīd')),
+    ar:'فَاجْتَرَرْتُهُ فَأَكَلْتُهُ وَرَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَنْظُرُ فَلَمْ يَنْهَنِي'};
+  const lizardStep = {quote:lizard,note:pair('أَكَلَ خَالِدٌ بِحَضْرَةِ النَّبِيِّ ﷺ، فَلَمْ يَنْهَهُ.','Khālid ate it in the Prophet’s presence and was not told to stop.')};
+  const harvest = {quote:{...report('prophetic','bukhari','1483','https://sunnah.com/bukhari:1483'),
+    ar:'فِيمَا سَقَتِ السَّمَاءُ وَالْعُيُونُ أَوْ كَانَ عَثَرِيًّا الْعُشْرُ'}};
+  window.MIFTAH_WARQAT.readingEvidence = {
+    sharh: {
+      's120-nabidh':{steps:intoxicants},
+      's122-single':{steps:intoxicants},
+      's050-kaaba':{steps:[{quote:{...report('prophetic-act','bukhari','397','https://sunnah.com/bukhari:397',pair('عبد الله بن عمر عن بلال','ʿAbd Allāh ibn ʿUmar reporting Bilāl’s answer')),
+        ar:'فَقُلْتُ أَصَلَّى النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ فِي الْكَعْبَةِ قَالَ نَعَمْ رَكْعَتَيْنِ بَيْنَ السَّارِيَتَيْنِ اللَّتَيْنِ عَلَى يَسَارِهِ إِذَا دَخَلْتَ'}}]},
+      's057-case':{from:['s056-likeness','s057-village']},
+      's073-travel':{steps:[{quote:{...report('prophetic-act','bukhari','1106','https://sunnah.com/bukhari:1106',pair('عبد الله بن عمر','ʿAbd Allāh ibn ʿUmar')),
+        ar:'كَانَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَجْمَعُ بَيْنَ الْمَغْرِبِ وَالْعِشَاءِ إِذَا جَدَّ بِهِ السَّيْرُ'}}]},
+      's080-harvest':{steps:[harvest],before:true},
+      's090-lizard':{steps:[lizardStep]},
+      's096-charity':{steps:[{quote:quran('أَأَشْفَقْتُمْ أَنْ تُقَدِّمُوا بَيْنَ يَدَيْ نَجْوَاكُمْ صَدَقَاتٍ فَإِذْ لَمْ تَفْعَلُوا وَتَابَ اللَّهُ عَلَيْكُمْ','المجادلة',13,'https://quran.com/al-mujadila/13'),
+        note:pair('فِي الْآيَةِ التَّالِيَةِ لَمْ تَعُدِ الصَّدَقَةُ وَاجِبَةً قَبْلَ الْحَدِيثِ الْخَاصِّ مَعَ النَّبِيِّ ﷺ.','The next verse removes the duty to give charity before a private talk with the Prophet ﷺ.')}]},
+      's096-fidyah':{steps:window.MIFTAH_WARQAT.guidedExamples.abrogation.blocks.map((block,i)=>i ? block : ({
+        ...block,quote:{...block.quote,ar:'وَعَلَى الَّذِينَ يُطِيقُونَهُ فِدْيَةٌ'}
+      })),editorial:true},
+      's101-widow':{from:['s094-widow']},
+      's101-steadfast':{from:['s096-ratio']},
+      's103-crops':{steps:[harvest],before:true},
+      's118-parents':{steps:[{quote:quran('فَلَا تَقُلْ لَهُمَا أُفٍّ','الإسراء',23,'https://quran.com/al-isra/23')}]}
+    },
+    brief: {
+      'literal-figurative':{from:['s057-village']},
+      'tacit-approval':{steps:[lizardStep]}
     }
   };
 }

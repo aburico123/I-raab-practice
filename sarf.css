@@ -1,0 +1,416 @@
+/* The Ṣarf subject shares the site palette, but keeps its reading and
+   practice styles local to its own screen. */
+#sarfScreen {
+  --sarf-accent: var(--forest-3);
+  --sarf-round: 14px;
+  --sarf-gap: clamp(14px, 2.4vw, 24px);
+  min-width: 0;
+}
+html[data-theme="dark"] #sarfScreen { --sarf-accent: #b5d7bf; }
+.content:has(> #sarfScreen.active) { padding-block: clamp(18px,3vw,37px); }
+#sarfScreen .screen-backbar { margin-bottom: 4px; }
+#sarfScreen .sarf-page-heading {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 15px;
+  font-size: clamp(32px,4vw,40px); letter-spacing: 0; line-height: 1.45;
+}
+#sarfScreen .sarf-page-heading .arabic { color: var(--heading); }
+#sarfScreen .sarf-page-en {
+  color: var(--muted); font-size: .58em; font-weight: 400;
+}
+.rtl #sarfScreen .sarf-page-en { display: none; }
+#sarfScreen .sarf-page-sub { line-height: 1.65; margin-top: 3px; }
+.rtl #sarfScreen .sarf-page-sub { font-size: 21px; line-height: 1.9; }
+#sarfScreen .back-link { color: var(--sarf-accent); min-height: 44px; }
+#sarfPane {
+  margin-top: var(--sarf-gap); min-width: 0;
+  text-align: start;
+}
+#sarfPane * { min-width: 0; }
+#sarfPane .sarf-ar {
+  display: block; color: inherit; font-family: var(--arabic);
+  font-size: 21px; line-height: 1.9; letter-spacing: 0; text-align: inherit;
+  overflow-wrap: break-word;
+}
+#sarfPane .sarf-en {
+  display: block; color: inherit; font-family: var(--sans); font-weight: 400;
+  font-size: 15px; line-height: 1.6; letter-spacing: normal; text-align: inherit;
+  overflow-wrap: break-word;
+}
+/* Keep short bilingual labels together at one edge. Longer Arabic prose
+   stays RTL, with the supporting English paragraph beneath it. */
+html[dir="ltr"] #sarfPane :is(.sarf-field-label,.sarf-heading,.sarf-question-title,.sarf-group-title,.sarf-mini-heading,.sarf-role,.sarf-root-label,.sarf-scope-title,.sarf-progress-label,.sarf-resume-title) > :is(.sarf-ar,.sarf-en) { text-align: left; }
+html[dir="ltr"] #sarfPane :is(.sarf-form-tile,.sarf-given-tile,.sarf-contrast-pair) .sarf-role > :is(.sarf-ar,.sarf-en) { text-align: center; }
+#sarfPane .sarf-hero > .sarf-heading > :is(.sarf-ar,.sarf-en) { text-align: center; }
+#sarfPane .sarf-thought { display: block; }
+#sarfPane .sarf-thought + .sarf-thought { margin-top: .5em; }
+#sarfPane button { max-width: 100%; min-height: 44px; }
+#sarfPane button:focus-visible,
+#sarfPane select:focus-visible,
+#sarfPane summary:focus-visible,
+#sarfPane [tabindex="-1"]:focus-visible {
+  outline: 3px solid var(--sarf-accent); outline-offset: 4px;
+}
+#sarfPane [tabindex="-1"],
+#sarfPane details,
+#sarfPane select,
+#sarfPane button { scroll-margin-block: 86px 18px; }
+
+/* A simple local mode switch and two native selectors. */
+#sarfPane .sarf-tabs {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 4px; width: min(100%, 430px); padding: 4px;
+  margin: 0 0 var(--sarf-gap);
+  border: 1px solid var(--line); border-radius: 12px;
+  background: color-mix(in srgb,var(--sage-fill) 65%,var(--paper));
+}
+#sarfPane .sarf-tab {
+  border: 1px solid transparent; border-radius: 8px;
+  background: transparent; color: var(--muted); padding: 5px 12px;
+  text-align: center;
+}
+#sarfPane .sarf-tab .sarf-ar { font-size: 22px; line-height: 1.55; }
+#sarfPane .sarf-tab .sarf-en { font-size: 13px; line-height: 1.45; }
+#sarfPane .sarf-tab[aria-pressed="true"] {
+  border-color: var(--sage-line); background: var(--card); color: var(--heading);
+  box-shadow: 0 1px 3px #182b2015;
+}
+#sarfPane .sarf-learning, #sarfPane .sarf-setup { display: grid; gap: var(--sarf-gap); }
+#sarfPane .sarf-pickers {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 12px 16px;
+}
+#sarfPane .sarf-field { display: grid; align-content: start; gap: 6px; }
+#sarfPane .sarf-field-label { color: var(--muted); }
+#sarfPane .sarf-field-label .sarf-ar { font-size: 18px; line-height: 1.6; font-weight: 700; }
+#sarfPane .sarf-field-label .sarf-en { font-size: 13px; line-height: 1.35; }
+#sarfPane .sarf-select {
+  width: 100%; height: auto; min-height: 51px; border-color: var(--line);
+  border-radius: 10px; background-color: var(--card); color: var(--ink);
+  font-size: 21px; line-height: 1.9; padding: 10px 13px;
+  text-overflow: ellipsis;
+}
+
+/* The primary lesson is a two-form comparison; the rest of the paradigm
+   is grouped by purpose, not in a long conjugation table. */
+#sarfPane .sarf-panel, #sarfPane .sarf-group, #sarfPane .sarf-extras {
+  border: 1px solid var(--line); border-radius: var(--sarf-round);
+  background: var(--card); padding: clamp(17px, 3vw, 30px);
+}
+#sarfPane .sarf-panel { box-shadow: 0 3px 16px #25352a06; }
+#sarfPane .sarf-hero { border-color: var(--sage-line); }
+#sarfPane .sarf-heading, #sarfPane .sarf-group-title, #sarfPane .sarf-mini-heading,
+#sarfPane .sarf-question-title {
+  margin: 0; color: var(--heading); font-weight: 500;
+}
+#sarfPane .sarf-heading .sarf-ar, #sarfPane .sarf-question-title .sarf-ar {
+  font-size: clamp(24px,3.2vw,31px); line-height: 1.7; font-weight: 700;
+}
+#sarfPane .sarf-heading .sarf-en, #sarfPane .sarf-question-title .sarf-en {
+  font-family: var(--serif); font-size: clamp(19px,2.2vw,25px); line-height: 1.42;
+}
+#sarfPane .sarf-role { color: var(--muted); }
+#sarfPane .sarf-role .sarf-ar { font-size: 17px; line-height: 1.7; font-weight: 700; }
+#sarfPane .sarf-role .sarf-en { font-size: 12px; line-height: 1.45; }
+#sarfPane .sarf-meta {
+  display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap;
+  margin: 18px 0 12px;
+}
+#sarfPane .sarf-root {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  color: var(--heading); font-size: 15px;
+}
+#sarfPane .sarf-root-label .sarf-ar { font-size: 17px; font-weight: 700; line-height: 1.6; }
+#sarfPane .sarf-root-label .sarf-en { font-size: 12px; line-height: 1.35; color: var(--muted); }
+#sarfPane .sarf-radicals { display: flex; gap: 4px; flex-wrap: wrap; }
+#sarfPane .sarf-radical {
+  display: grid; place-items: center; border: 1px solid var(--sage-line);
+  border-radius: 8px; min-width: 36px; min-height: 40px;
+  padding: 2px 7px; background: var(--sage-fill); font-size: 24px; line-height: 1.35;
+}
+#sarfPane .sarf-badge {
+  align-self: center; border-radius: 9px; padding: 4px 9px;
+  border: 1px solid var(--line); color: var(--muted); background: var(--paper);
+}
+#sarfPane .sarf-badge .sarf-ar { font-size: 15px; line-height: 1.65; }
+#sarfPane .sarf-badge .sarf-en { font-size: 11px; line-height: 1.4; }
+#sarfPane .sarf-sense {
+  padding: 12px 0 15px; border-top: 1px solid var(--line);
+}
+#sarfPane .sarf-sense-value, #sarfPane .sarf-resume p { margin: 0; }
+#sarfPane .sarf-sense-value .sarf-ar { line-height: 1.9; }
+#sarfPane .sarf-sense-value .sarf-en { color: var(--muted); }
+#sarfPane .sarf-pattern {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 6px 16px; flex-wrap: wrap; border-radius: 8px;
+  background: var(--paper); padding: 9px 13px;
+}
+#sarfPane .sarf-pattern-pair {
+  display: flex; align-items: center; gap: 8px; color: var(--heading);
+  font-size: 23px; line-height: 1.65;
+}
+#sarfPane .sarf-compare {
+  display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  align-items: stretch; gap: 8px; margin-top: 12px;
+}
+#sarfPane .sarf-arrow {
+  align-self: center; color: var(--sarf-accent); font: 500 22px/1 var(--sans);
+}
+#sarfPane .sarf-form-tile {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--paper);
+  padding: 11px 8px 13px; gap: 1px;
+}
+#sarfPane .sarf-form-large { padding: 15px 10px 18px; border-color: var(--sage-line); background: var(--sage-fill); }
+#sarfPane .sarf-word, #sarfPane .sarf-given-word {
+  display: block; font-family: var(--arabic); font-size: clamp(29px,3.8vw,42px);
+  line-height: 1.8; color: var(--heading); font-weight: 400;
+  text-align: center; overflow-wrap: normal;
+}
+#sarfPane .sarf-form-large .sarf-word { font-size: clamp(34px,5.1vw,53px); }
+#sarfPane .sarf-gloss { font-size: 14px; line-height: 1.45; color: var(--muted); text-align: center; }
+#sarfPane .sarf-note, #sarfPane .sarf-person, #sarfPane .sarf-group-hint,
+#sarfPane .sarf-contrast-note, #sarfPane .sarf-related-example,
+#sarfPane .sarf-related-note, #sarfPane .sarf-feedback-why {
+  margin: 12px 0 0; color: var(--ink);
+}
+#sarfPane .sarf-note .sarf-en, #sarfPane .sarf-feedback-why .sarf-en,
+#sarfPane .sarf-group-hint .sarf-en, #sarfPane .sarf-contrast-note .sarf-en,
+#sarfPane .sarf-related-example .sarf-en, #sarfPane .sarf-related-note .sarf-en {
+  margin-top: 5px;
+}
+#sarfPane .sarf-person { text-align: center; margin-top: 7px; color: var(--muted); }
+#sarfPane .sarf-person .sarf-ar { font-size: 17px; line-height: 1.65; }
+#sarfPane .sarf-person .sarf-en { font-size: 12px; }
+#sarfPane .sarf-why-main, #sarfPane .sarf-positive-note {
+  margin: 17px 0 0; padding: 11px 15px; border-inline-start: 3px solid var(--sage-line);
+  background: var(--sage-fill); border-radius: 8px; color: var(--ink);
+}
+#sarfPane .sarf-why-main .sarf-en { margin-top: 5px; }
+#sarfPane .sarf-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; align-items: stretch; }
+#sarfPane .sarf-actions .primary, #sarfPane .sarf-actions .secondary { flex: 1 1 190px; border-radius: 10px; min-height: 54px; }
+#sarfPane .sarf-actions .secondary { background: var(--card); }
+#sarfPane .sarf-actions .secondary:hover { background: var(--sage-fill); }
+#sarfPane .sarf-action-label { display: block; }
+#sarfPane .sarf-action-label .sarf-ar { font-size: 19px; line-height: 1.65; }
+#sarfPane .sarf-action-label .sarf-en { font-size: 13px; line-height: 1.4; font-weight: 500; }
+#sarfPane .sarf-text-button {
+  padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--card); color: var(--sarf-accent); text-align: start;
+}
+#sarfPane .sarf-text-button:hover { background: var(--sage-fill); border-color: var(--sage-line); }
+#sarfPane .sarf-text-button .sarf-ar { font-size: 17px; line-height: 1.6; }
+#sarfPane .sarf-text-button .sarf-en { font-size: 12px; line-height: 1.35; }
+#sarfPane .sarf-family-grid {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px;
+  align-items: start; margin-top: 15px;
+}
+#sarfPane .sarf-group { padding: clamp(14px,2.25vw,23px); }
+#sarfPane .sarf-group-wide, #sarfPane .sarf-no-passive, #sarfPane .sarf-same-note { grid-column: 1/-1; }
+#sarfPane .sarf-group-title .sarf-ar { font-size: 23px; font-weight: 700; line-height: 1.75; }
+#sarfPane .sarf-group-title .sarf-en { font-family: var(--serif); font-size: 18px; line-height: 1.5; }
+#sarfPane .sarf-tiles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 13px; }
+#sarfPane .sarf-group-wide .sarf-tiles { grid-template-columns: repeat(3,minmax(0,1fr)); }
+#sarfPane .sarf-group-hint { color: var(--muted); }
+#sarfPane .sarf-group-hint .sarf-ar { font-size: 18px; }
+#sarfPane .sarf-group-hint .sarf-en { font-size: 13px; }
+#sarfPane .sarf-contrast {
+  border-top: 1px solid var(--line); margin-top: 15px; padding-top: 14px;
+}
+#sarfPane .sarf-contrast-pair {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 7px; margin-top: 10px;
+}
+#sarfPane .sarf-contrast-pair > div {
+  padding: 9px 4px; text-align: center; border-radius: 8px;
+  background: var(--paper); border: 1px solid var(--line);
+}
+#sarfPane .sarf-contrast-word {
+  display: block; color: var(--heading); font-family: var(--arabic);
+  font-size: clamp(25px,2.8vw,31px); line-height: 1.8;
+}
+#sarfPane .sarf-mini-heading .sarf-ar { font-size: 19px; line-height: 1.8; font-weight: 700; }
+#sarfPane .sarf-mini-heading .sarf-en { font-size: 14px; }
+#sarfPane .sarf-contrast-note .sarf-en { font-size: 13px; }
+#sarfPane .sarf-explanation {
+  margin-top: 15px; border-top: 1px solid var(--line); padding-top: 3px;
+}
+#sarfPane .sarf-explanation > summary, #sarfPane .sarf-extras > summary {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 0 13px;
+  color: var(--sarf-accent); font-weight: 700; cursor: pointer; list-style: none;
+  padding: 9px 0; min-height: 44px;
+}
+#sarfPane summary::-webkit-details-marker { display: none; }
+#sarfPane summary > .sarf-ar, #sarfPane summary > .sarf-en { grid-column: 1; }
+#sarfPane summary::after {
+  content: "+"; grid-area: 1/2/span 2/3; align-self: center;
+  background: var(--sage-fill); border: 1px solid var(--line); border-radius: 50%;
+  display: grid; place-items: center; width: 28px; height: 28px; font: 600 20px/1 var(--sans);
+}
+#sarfPane details[open] > summary::after { content: "−"; }
+#sarfPane .sarf-explanation-row { margin-top: 8px; padding: 14px 0 0; border-top: 1px solid var(--line); }
+#sarfPane .sarf-explanation-row .sarf-note { margin-top: 5px; }
+#sarfPane .sarf-no-passive, #sarfPane .sarf-same-note {
+  border: 1px solid var(--line); border-radius: 10px; padding: 13px 16px; background: var(--card);
+}
+#sarfPane .sarf-no-passive .sarf-note, #sarfPane .sarf-same-note .sarf-note { margin-top: 5px; }
+#sarfPane .sarf-same-note { background: var(--gold-soft); }
+#sarfPane .sarf-extras { padding-block: 13px; }
+#sarfPane .sarf-related-list { display: grid; margin-top: 15px; }
+#sarfPane .sarf-related-row {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;
+  border-top: 1px solid var(--line); padding-block: 17px;
+}
+#sarfPane .sarf-related-word { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+#sarfPane .sarf-related-word .arabic { font-size: 29px; line-height: 1.75; color: var(--heading); }
+#sarfPane .sarf-related-derived { font-weight: 700; }
+#sarfPane .sarf-related-content > .sarf-gloss { text-align: start; display: block; }
+#sarfPane .sarf-related-note { color: var(--muted); }
+
+/* Practice has its own single-question surface. */
+#sarfPane .sarf-resume {
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  flex-wrap: wrap; margin: 19px 0; padding: 13px 16px; border: 1px solid var(--sage-line);
+  background: var(--sage-fill); border-radius: 10px;
+}
+#sarfPane .sarf-resume-kicker { color: var(--muted); }
+#sarfPane .sarf-resume-kicker .sarf-ar { font-size: 17px; }
+#sarfPane .sarf-resume-kicker .sarf-en, #sarfPane .sarf-count .sarf-en { font-size: 12px; }
+#sarfPane .sarf-resume-title .sarf-ar { font-weight: 700; font-size: 24px; }
+#sarfPane .sarf-count .sarf-ar { font-size: 17px; }
+#sarfPane .sarf-scopes { display: grid; gap: 10px; margin-top: 20px; }
+#sarfPane .sarf-scope-card {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 12px;
+  padding: 15px 16px; background: var(--paper); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 12px; text-align: start;
+}
+#sarfPane .sarf-scope-card:hover:not(:disabled) { border-color: var(--sage-line); background: var(--sage-fill); }
+#sarfPane .sarf-scope-card:disabled { opacity: .72; }
+#sarfPane .sarf-scope-title { grid-column: 1; color: var(--heading); }
+#sarfPane .sarf-scope-title .sarf-ar { font-size: 24px; line-height: 1.7; font-weight: 700; }
+#sarfPane .sarf-scope-title .sarf-en { font-family: var(--serif); font-size: 19px; }
+#sarfPane .sarf-scope-copy { grid-column: 1/-1; color: var(--muted); }
+#sarfPane .sarf-scope-copy .sarf-ar { font-size: 19px; line-height: 1.85; }
+#sarfPane .sarf-scope-copy .sarf-en { font-size: 14px; }
+#sarfPane .sarf-scope-count {
+  grid-area: 1/2; align-self: start; padding: 4px 8px; border: 1px solid var(--line);
+  border-radius: 8px; color: var(--muted); background: var(--card); text-align: center;
+}
+#sarfPane .sarf-scope-count .sarf-ar { font-size: 16px; line-height: 1.6; }
+#sarfPane .sarf-scope-count .sarf-en { font-size: 12px; }
+#sarfPane .sarf-question-card, #sarfPane .sarf-complete {
+  max-width: 790px; margin-inline: auto;
+}
+#sarfPane .sarf-question-bar { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
+#sarfPane .sarf-question-pattern { flex: 1 1 165px; padding-block: 3px; }
+#sarfPane .sarf-pattern-tag { display: block; color: var(--heading); font-size: 21px; line-height: 1.7; }
+#sarfPane .sarf-progress-head { display: grid; gap: 6px; margin-bottom: 20px; }
+#sarfPane .sarf-progress-label { color: var(--muted); }
+#sarfPane .sarf-progress-label .sarf-ar { font-size: 17px; line-height: 1.65; }
+#sarfPane .sarf-progress-label .sarf-en { font-size: 13px; }
+#sarfPane .sarf-meter { display: block; width: 100%; height: 7px; border: 0; border-radius: 999px; overflow: hidden; background: var(--sage-fill); color: var(--sarf-accent); }
+#sarfPane .sarf-meter::-webkit-progress-bar { background: var(--sage-fill); border-radius: 999px; }
+#sarfPane .sarf-meter::-webkit-progress-value { background: var(--sarf-accent); border-radius: 999px; }
+#sarfPane .sarf-meter::-moz-progress-bar { background: var(--sarf-accent); border-radius: 999px; }
+#sarfPane .sarf-question-card > .sarf-root { margin-top: 17px; }
+#sarfPane .sarf-given { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+#sarfPane .sarf-given-tile {
+  flex: 1 1 100px; display: flex; flex-direction: column; justify-content: center;
+  align-items: center; text-align: center; padding: 11px 9px;
+  border: 1px solid var(--sage-line); border-radius: 10px; background: var(--sage-fill);
+}
+#sarfPane .sarf-given-word { font-size: clamp(30px,4.5vw,43px); }
+#sarfPane .sarf-options {
+  display: grid; gap: 10px; margin: 18px 0 0; padding: 0; border: 0;
+}
+#sarfPane .sarf-options legend { padding: 0 0 9px; }
+#sarfPane .sarf-option {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  text-align: start; background: var(--card); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 10px; width: 100%; min-height: 62px; padding: 12px 16px;
+}
+@media (hover:hover) and (pointer:fine) {
+  #sarfPane .sarf-option:hover:not(:disabled) { border-color: var(--sage-line); background: var(--sage-fill); }
+}
+#sarfPane .sarf-option-word { font-family: var(--arabic); font-size: clamp(30px,4.1vw,39px); line-height: 1.75; color: var(--heading); }
+#sarfPane .sarf-option-description .sarf-ar { font-size: 22px; line-height: 1.9; }
+#sarfPane .sarf-option-description .sarf-en { font-size: 14px; line-height: 1.55; }
+#sarfPane .sarf-option:disabled {
+  opacity: 1; cursor: default; background: var(--paper); color: var(--muted);
+}
+#sarfPane .sarf-option:disabled.sarf-option-right { color: var(--heading); border-color: var(--sage-line); background: var(--sage-fill); }
+#sarfPane .sarf-option:disabled.sarf-option-review { color: var(--ink); border: 1px solid var(--gold); background: var(--gold-soft); }
+#sarfPane .sarf-option-status { flex: 0 0 auto; border-radius: 7px; padding: 4px 6px; border: 1px solid var(--line); background: var(--card); text-align: center; }
+#sarfPane .sarf-option-status .sarf-ar { font-size: 16px; line-height: 1.55; font-weight: 700; }
+#sarfPane .sarf-option-status .sarf-en { font-size: 12px; }
+#sarfPane .sarf-feedback {
+  margin-top: 20px; padding: 18px; border: 1px solid var(--sage-line); border-radius: 12px;
+  background: color-mix(in srgb,var(--sage-fill) 72%,var(--card));
+}
+#sarfPane .sarf-feedback-review { border-color: var(--gold); background: color-mix(in srgb,var(--gold-soft) 65%,var(--card)); }
+#sarfPane .sarf-feedback-word { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-top: 9px; }
+#sarfPane .sarf-feedback-word .sarf-gloss { font-size: 15px; text-align: start; }
+#sarfPane .sarf-correct-meaning { margin: 10px 0 0; font-weight: 700; color: var(--heading); }
+#sarfPane .sarf-metrics {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px;
+  margin: 20px 0;
+}
+#sarfPane .sarf-metric {
+  display: grid; justify-items: center; text-align: center; gap: 2px;
+  border: 1px solid var(--line); border-radius: 10px; padding: 15px 6px;
+  background: var(--paper);
+}
+#sarfPane .sarf-number { font: 400 clamp(26px,4vw,40px)/1.4 var(--serif); color: var(--heading); }
+#sarfPane .sarf-metric .sarf-ar { font-size: 17px; line-height: 1.7; }
+#sarfPane .sarf-metric .sarf-en { font-size: 12px; line-height: 1.4; }
+
+@media (min-width: 1180px) {
+  /* Place the two modes and the two selectors in one shallow control row
+     so the actual past / imperfect forms fit the first desktop viewport. */
+  .content:has(> #sarfScreen.active) { padding-block-start: 25px; }
+  #sarfScreen { --sarf-gap: 18px; }
+  #sarfPane:is([data-sarf-view="learn"],[data-sarf-view="setup"]) {
+    display: grid; grid-template-columns: minmax(210px,.72fr) minmax(0,2fr);
+    align-items: end; gap: var(--sarf-gap);
+  }
+  #sarfPane:is([data-sarf-view="learn"],[data-sarf-view="setup"]) .sarf-tabs { width: 100%; margin: 0; }
+  #sarfPane .sarf-learning, #sarfPane .sarf-setup { display: contents; }
+  #sarfPane :is(.sarf-hero,.sarf-family,.sarf-extras,.sarf-setup > .sarf-panel) { grid-column: 1/-1; }
+  #sarfPane .sarf-form-large { padding-block: 12px 13px; }
+}
+@media (max-width: 1020px) {
+  #sarfPane .sarf-family-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 640px) {
+  #sarfScreen .sarf-page-heading { gap: 0 9px; font-size: 34px; }
+  #sarfScreen .sarf-page-sub { font-size: 15px; }
+  .rtl #sarfScreen .sarf-page-sub { font-size: 19px; line-height: 1.8; }
+  #sarfPane .sarf-tabs { width: 100%; }
+  #sarfPane .sarf-pickers { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  #sarfPane .sarf-select { min-height: 47px; padding-block: 7px; font-size: 20px; }
+  #sarfPane .sarf-panel, #sarfPane .sarf-group { padding: 15px; }
+  #sarfPane .sarf-meta { margin-block: 12px; }
+  #sarfPane .sarf-form-large { padding: 10px 5px; }
+  #sarfPane .sarf-form-large .sarf-word { font-size: 36px; }
+  #sarfPane .sarf-form-tile:not(.sarf-form-large) { padding-inline: 6px; }
+  #sarfPane .sarf-form-tile:not(.sarf-form-large) .sarf-word { font-size: 32px; }
+  #sarfPane .sarf-group-wide .sarf-tiles { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #sarfPane .sarf-group-wide .sarf-tiles > :last-child { grid-column: 1/-1; }
+  #sarfPane .sarf-person .sarf-ar { font-size: 16px; }
+  #sarfPane .sarf-actions { gap: 8px; }
+  #sarfPane .sarf-actions .primary, #sarfPane .sarf-actions .secondary { flex-basis: 100%; }
+  #sarfPane .sarf-related-row { flex-direction: column; gap: 10px; }
+  #sarfPane .sarf-question-bar .sarf-question-pattern { flex-basis: 100%; }
+  #sarfPane .sarf-question-bar { gap: 6px; }
+  #sarfPane .sarf-question-bar .sarf-text-button { flex: 1 1 130px; }
+  #sarfPane .sarf-option { min-height: 62px; padding: 10px 12px; }
+  #sarfPane .sarf-given-tile { padding: 10px 6px; flex-basis: 128px; }
+  #sarfPane .sarf-feedback { padding: 13px; }
+  #sarfPane .sarf-scope-card { padding-inline: 12px; }
+}
+@media (max-width: 350px) {
+  #sarfPane .sarf-form-large .sarf-word { font-size: 31px; }
+  #sarfPane .sarf-form-tile:not(.sarf-form-large) .sarf-word { font-size: 27px; }
+  #sarfPane .sarf-compare { gap: 4px; }
+  #sarfPane .sarf-arrow { font-size: 18px; }
+  #sarfPane .sarf-option { flex-wrap: wrap; }
+}

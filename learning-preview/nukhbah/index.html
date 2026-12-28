@@ -29,74 +29,75 @@ header{background:var(--forest);color:#fcfff6}
 #language{min-height:2.75rem;min-width:5.7rem;padding:.16rem .82rem;border:1px solid #9eb6a184;border-radius:.65rem;color:var(--sage);font-weight:700}
 #language[lang=ar]{font:700 1.12rem/1.8 var(--ar)}
 #language[lang=en]{font:600 .92rem/1.6 system-ui}
-main{max-width:46rem;padding:0 .9rem calc(1.5rem + env(safe-area-inset-bottom));margin:clamp(1.15rem,4vh,2.7rem) auto 0}
-.mast{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.3rem 1rem;margin-bottom:1.22rem}
-h1{color:var(--ink);margin:0;font:700 clamp(1.95rem,5.6vw,2.5rem)/1.5 var(--ar)}
-.subtitle{margin:0;color:var(--soft);font-size:.92rem}
-#position{white-space:nowrap;color:var(--soft);font-weight:600;font-size:.86rem;font-variant-numeric:tabular-nums}
-#position:lang(ar){font-size:1.15rem}
-#picker{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:.9rem;display:flex;gap:0;overflow:hidden}
-.choice{position:relative;display:flex;align-items:center;gap:.7rem;min-width:0;min-height:3.8rem;flex:1 1 auto;padding:.65rem .9rem}
-.choice:focus-within{box-shadow:inset 0 0 0 3px var(--ring)}
-.choice span{font-weight:600;font-size:.95rem;line-height:1.4;overflow-wrap:anywhere}
-.choice:lang(ar) span{font-size:1.29rem;line-height:1.8}
-.choice .icon:last-of-type{margin-inline-start:auto;width:1rem}
+main{max-width:41rem;margin:auto;padding:0 clamp(1rem,4vw,1.65rem) calc(2rem + env(safe-area-inset-bottom))}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:clamp(1rem,3.5vh,2rem) 0}
+h1{color:var(--ink);margin:0;font:700 clamp(2rem,6vw,2.5rem)/1.45 var(--ar)}
+.subtitle{margin:0;color:var(--soft);font:1.04rem/1.4 Georgia,serif;text-align:right}
+.views{display:flex;border-radius:.68rem;padding:.22rem;background:var(--pale)}
+.views button,.modes button,.action,.quiet,#scope,.dialog-actions button,.select-all{min-height:2.9rem;padding:.45rem .85rem;font-size:.95rem;line-height:1.45;font-weight:600}
+:is(.views button,.modes button,.action,.quiet,#scope,.dialog-actions button,.select-all):lang(ar){font-size:1.2rem;line-height:1.75}
+.views button{flex:1;padding-inline:.25rem;border-radius:.5rem;color:var(--soft)}
+.views button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px #102a211c}
+.count{color:var(--soft);font-size:.89em;margin-inline-start:.25em;font-weight:400}
+.toolbar,.modes,#picker,#scope,.choice,.actions,.turns,.dialog-actions,.select-all,.scope-row{display:flex;align-items:center}
+.toolbar{border-bottom:1px solid var(--line);justify-content:space-between;padding-top:.55rem}
+.modes{gap:1.45rem}
+.modes button{color:var(--soft);padding-inline:.12rem;display:flex;align-items:center;gap:.42rem;border-bottom:3px solid transparent;margin-bottom:-1px}
+.modes .icon{width:1.1rem}
+.modes button[aria-pressed=true]{border-bottom-color:var(--gold);color:var(--ink)}
+#place,.progress{color:var(--soft);font-size:.9rem;font-variant-numeric:tabular-nums}
+#place:lang(ar),.progress:lang(ar){font-size:1.22rem}
+#picker,#scope{width:100%;min-height:3.5rem;justify-content:space-between;gap:.75rem}
+.choice{position:relative;gap:.35rem;min-height:2.8rem;min-width:0;color:var(--call)}
+.choice:focus-within{outline:3px solid var(--ring);outline-offset:2px}
+.choice span,#scope{font-size:.91rem;font-weight:500;line-height:1.6}
+.choice:lang(ar) span,#scope:lang(ar){font-size:1.18rem;line-height:1.9}
+.choice .icon,#scope .icon{width:1rem}
 .choice select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:1rem;background:var(--panel)}
-#jumpLabel{flex:0 0 auto;border-inline-start:1px solid var(--line);color:var(--call)}
-#jumpLabel span{font-size:.9rem}
-#jumpLabel:lang(ar) span{font-size:1.15rem}
-#jump{font:1.28rem var(--ar)}
-.track{display:flex;gap:4px;margin:1.1rem 0 .84rem;height:.24rem}
-.track i{flex:1;border-radius:.5rem;background:var(--line)}
-.track .past{background:var(--soft)}
-.track .here{background:var(--gold)}
-#sheet{background:var(--panel);border:1px solid var(--line);border-radius:1.2rem;box-shadow:0 5px 16px #14382808,0 8px 0 -4px var(--pale),0 9px 0 -4px var(--line);position:relative}
-#flip{display:block;text-align:inherit;width:100%;border-radius:1.2rem;color:var(--ink);padding:clamp(1.05rem,4vw,2.05rem);overflow-wrap:anywhere}
-#front{min-height:clamp(15rem,39vh,22.5rem);min-height:clamp(15rem,39svh,22.5rem);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:1.4rem;text-align:center}
-.ornament{display:flex;align-items:center;justify-content:center;gap:.85rem;color:var(--gold);padding-top:.45rem}
-.ornament::before,.ornament::after{content:"";width:3rem;height:1px;background:currentColor;opacity:.46}
-.ornament svg{width:1.65rem;height:1.65rem;stroke-width:1.1}
-#term{display:block;font:700 clamp(2.12rem,7.6vw,3.34rem)/1.95 var(--ar);text-wrap:balance}
-#term.long{font-size:clamp(1.7rem,5.8vw,2.35rem)}
-.turn{display:flex;justify-content:center;align-items:center;gap:.52rem;color:var(--call);font-size:.9rem;font-weight:600}
-.turn:lang(ar){font-size:1.16rem}
-#back,.pair,.pair>span,#backTerm,#origin{display:block}
-#origin{color:var(--soft);font-size:.82rem;font-weight:600}
-#origin:lang(ar){font-size:1.15rem}
-#backTerm{font:700 clamp(1.7rem,5.8vw,2.25rem)/1.9 var(--ar);text-align:right;margin:.38rem 0 .5rem}
+.choice select:lang(ar){font:1.28rem var(--ar)}
+#jumpLabel{flex:none}
+#scope{padding-inline:0;text-align:start;color:var(--soft)}
+#editScope{display:inline-flex;align-items:center;gap:.4rem;color:var(--call);font-weight:600;flex:none}
+#sheet{scroll-margin-top:.8rem;color:var(--ink)}
+#sheet.study{cursor:pointer}
+#sheet:focus,#backTerm:focus,#done:focus{outline:none}
+#front,#done{min-height:clamp(12rem,31svh,20rem);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.05rem;padding:1.6rem .25rem}
+#term{display:block;font:700 clamp(2.6rem,8vw,3.55rem)/1.88 var(--ar);text-wrap:balance}
+#term.long{font-size:clamp(1.85rem,6vw,2.55rem)}
+#prompt .ar{font-size:clamp(1.62rem,5.4vw,2.05rem);line-height:2;text-align:center;text-wrap:balance}
+#prompt .en{max-width:29rem;margin:1.1rem auto 0;text-align:center;text-wrap:pretty;font-size:1.06rem}
+#question,#origin{color:var(--gold);font-size:.87rem;font-weight:600}
+#question:lang(ar),#origin:lang(ar){font-size:1.18rem}
+#back{padding-block:1rem}
+#backTerm,#doneTitle{font:700 clamp(2rem,6.2vw,2.7rem)/1.9 var(--ar);text-align:right;margin:.4rem 0 .85rem}
+#doneTitle{font:600 1.55rem/1.6 Georgia,serif;text-align:center}
+#doneTitle:lang(ar){font:700 2rem/1.9 var(--ar)}
+.pair,.pair>span{display:block}
 .pair .ar{font:400 clamp(1.38rem,4.4vw,1.62rem)/2.06 var(--ar);text-align:right}
-.pair .en{font:normal 1rem/1.64 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left;color:var(--soft);margin-top:.62rem}
-#exTitle{font-weight:650;font-size:.85rem;color:var(--soft);display:block;margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1.2rem}
+.pair .en{font:normal 1rem/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left;color:var(--soft);margin-top:.62rem}
+#exTitle{font-weight:650;font-size:.89rem;color:var(--soft);display:block;margin-top:1.7rem;border-top:1px solid var(--line);padding-top:1.1rem}
 #exTitle:lang(ar){font-size:1.2rem}
-.sample{position:relative;padding-inline-end:2.5rem;margin:1.1rem 0;direction:ltr}
+.sample{position:relative;padding-inline-end:2.1rem;margin:1.1rem 0;direction:ltr}
 .sample .ar{font-size:clamp(1.25rem,4.2vw,1.45rem)}
-.sample .en{font-size:.965rem}
-.num{position:absolute;right:0;top:.28rem;background:var(--pale);border-radius:50%;width:1.85rem;text-align:center;color:var(--ink);font:700 1.12rem/1.85rem var(--ar)}
-#back .turn{margin:1.6rem auto 0}
-.controls{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.6rem;padding:1.4rem 0 1rem}
-.controls button{display:flex;align-items:center;justify-content:center;gap:.42rem;min-height:3.17rem;border-radius:.78rem;font-size:.96rem;font-weight:600;border:1px solid var(--line);background:var(--panel)}
-.controls button:lang(ar){font-size:1.26rem}
-.controls button:disabled{opacity:.44;cursor:default}
-.controls #next{background:var(--call);color:var(--on);border-color:var(--call)}
-#place{min-width:4.8rem;text-align:center;color:var(--soft);font-size:.94rem;font-variant-numeric:tabular-nums}
+.sample .en{font-size:.98rem}
+.num{position:absolute;right:0;top:.05rem;color:var(--gold);font:700 1.26rem/2.1 var(--ar)}
+.actions,.turns{justify-content:center;gap:.8rem}
+.actions{margin:1rem auto 1.2rem}
+.action{background:var(--call);color:var(--on);border-radius:.62rem;min-height:3.2rem;min-width:min(100%,13rem);font-size:1rem}
+.action:disabled{opacity:.48;cursor:default}
+.turns{justify-content:space-between;border-top:1px solid var(--line);padding:.45rem 0}
+.quiet{display:flex;align-items:center;justify-content:center;gap:.55rem;padding-inline:0;color:var(--call)}
+.quiet:disabled{opacity:.44;cursor:default}
 [dir=rtl] .arrow{transform:scaleX(-1)}
-details{color:var(--soft);font-size:.88rem;margin:0 auto;text-align:center}
-summary{padding:.7rem;cursor:pointer}
+details{color:var(--soft);font-size:.9rem;margin:0 auto;text-align:center}
+summary{min-height:2.75rem;padding:.72rem;cursor:pointer}
 details p{margin:.5rem auto;max-width:32rem}
 details:lang(ar){font-size:1.15rem;line-height:1.9}
 #sources{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.3rem}
 #sources a{padding:.5rem}
 #live{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-@media(max-width:380px){.bar{min-height:3.72rem}main{padding-inline:.72rem}.choice{padding:.5rem .72rem;gap:.35rem}.choice>.listIcon{display:none}.controls{gap:.35rem}.controls button{gap:.2rem;font-size:.9rem}#place{min-width:4.2rem}#language{padding-inline:.58rem}}
-@media(hover:hover){#language:hover{background:#ffffff12}#flip:hover .turn{text-decoration:underline;text-underline-offset:4px}.controls button:enabled:hover{box-shadow:0 0 0 2px var(--gold)}}
-@media(prefers-reduced-motion:no-preference){#front,#back{animation:reveal .16s ease-out}@keyframes reveal{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:none}}}
-.views{display:grid;grid-template-columns:1fr 1fr;background:var(--pale);padding:.25rem;border:1px solid var(--line);border-radius:.9rem;gap:.25rem;margin-bottom:.9rem}
-.views button{font-size:.9rem;line-height:1.5;font-weight:600;min-height:2.8rem;padding:.4rem .3rem;border-radius:.7rem;color:var(--soft);overflow-wrap:anywhere}
-.views button[aria-pressed=true]{color:var(--on);background:var(--call)}
-.views button:lang(ar){font-size:1.15rem;line-height:1.8}
-#more{margin:.2rem 0 .8rem;text-align:start;background:var(--panel);border:1px solid var(--line);border-radius:.85rem}
-#more>summary{padding:.9rem 1rem;color:var(--call);font-weight:650}
-#extras{padding-inline:1rem}
+#more{text-align:start;border-block:1px solid var(--line)}
+#more>summary{padding:.9rem 0;color:var(--call);font-weight:650}
 #extras section,#extras details{padding-block:.65rem;border-top:1px solid var(--line);text-align:start}
 #extras :is(h2,summary){font:700 1.3rem/1.95 var(--ar);color:var(--ink);margin:0;text-align:right;padding:.2rem 0;overflow-wrap:anywhere}
 #extras .pair{padding:.45rem .1rem .85rem}
@@ -105,7 +106,42 @@ details:lang(ar){font-size:1.15rem;line-height:1.9}
 #extras details[open]{padding-bottom:.7rem}
 #extraSource{display:block;text-align:center;padding:.7rem}
 #more summary::marker{color:var(--gold)}
-@media(max-width:380px){.views button{font-size:.84rem}.mast{margin-bottom:.7rem}#front{min-height:13.3rem}#jumpLabel{max-width:39%}}
+dialog{background:var(--panel);color:var(--text);border:0;padding:0;border-radius:1rem;width:min(33rem,94vw);max-height:90vh;max-height:90dvh;box-shadow:0 18px 70px #07181540}
+dialog::backdrop{background:#091c18a3}
+body:has(dialog[open]){overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+.dialog-head,.dialog-actions{flex:none;padding:.9rem 1.25rem}
+.dialog-head{border-bottom:1px solid var(--line);padding-bottom:.4rem}
+#scopeTitle{margin:0;font:600 1.35rem/1.6 Georgia,serif}
+#scopeTitle:lang(ar){font:700 1.6rem/1.9 var(--ar)}
+.select-all,.dialog-actions{justify-content:space-between;gap:.45rem}
+.select-all{padding:0}
+.select-all button{min-height:2.75rem;padding:0 .2rem;color:var(--call);font-weight:600}
+.select-all button,.scope-row .count{flex:none}
+#scopeText,#total{text-wrap:balance}
+#topicList{overflow-y:auto;overscroll-behavior:contain;padding:0 1.25rem}
+.scope-row{min-height:3.24rem;gap:.8rem;padding:.55rem 0;cursor:pointer;font-size:.97rem}
+.scope-row:lang(ar){font-size:1.25rem;line-height:1.9}
+.scope-row+.scope-row{border-top:1px solid var(--line)}
+.scope-row input{width:1.23rem;height:1.23rem;flex:none;accent-color:var(--forest);margin:0}
+.scope-row .count{margin-inline-start:auto}
+.dialog-actions{border-top:1px solid var(--line);padding-bottom:max(.9rem,env(safe-area-inset-bottom))}
+.dialog-actions .action{min-width:0;flex:1}
+@media(max-width:420px){
+.bar{min-height:3.65rem;padding-block:.38rem}.mast{margin:.82rem 0}.subtitle{font-size:.95rem;max-width:9rem}#language{padding-inline:.58rem}
+#front{min-height:26svh;padding-block:1.15rem}.modes{gap:1.05rem}.actions{gap:.65rem}.action{min-width:0;flex:1}.actions .quiet{min-width:4.4rem}
+}
+@media(max-width:359px){
+.modes .icon{display:none}.views button{font-size:.86rem}.views button:lang(ar){font-size:1.05rem}
+.views button:lang(ar) .count{display:block;line-height:1.35}
+.views button:lang(ar){padding-block:.24rem}
+.dialog-head,.dialog-actions{padding-inline:.9rem}#scope{gap:.45rem}.mast{gap:.45rem}.subtitle{max-width:7.5rem}
+}
+@media(max-height:720px){
+.mast{margin:.7rem 0}.toolbar{padding-top:.18rem}#front{padding-block:.8rem;gap:.7rem}.actions{margin:.65rem auto}
+#prompt .en{margin-top:.75rem}
+}
+@media(hover:hover){#language:hover{background:#ffffff12}.action:enabled:hover{box-shadow:0 0 0 2px var(--gold)}.quiet:enabled:hover,#scope:hover #editScope{text-decoration:underline;text-underline-offset:4px}}
 </style>
 </head>
 <body>
@@ -117,15 +153,21 @@ details:lang(ar){font-size:1.15rem;line-height:1.9}
 </div></header>
 <main id="main">
 <div class="mast">
-<div><h1 dir="rtl" lang="ar">نُخْبَةُ الْفِكَرِ</h1><p class="subtitle en" lang="en">Hadith terminology · Ibn Ḥajar</p></div>
-<span id="position"></span></div>
+<h1 dir="rtl" lang="ar">نُخْبَةُ الْفِكَرِ</h1><p class="subtitle en" lang="en"><span id="subtitle">Hadith terminology<br></span>Ibn Ḥajar</p>
+</div>
 <div class="views" role="group" id="views">
 <button type="button" id="classes" aria-pressed="true"></button>
 <button type="button" id="reference" aria-pressed="false"></button>
 </div>
+<div class="toolbar">
+<div id="modes" class="modes" role="group">
+<button id="study" type="button"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span id="studyText"></span></button>
+<button id="random" type="button"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h2c7 0 7 12 14 12h2m-3-3 3 3-3 3M3 18h2q3 0 5-3m4-6q2-3 5-3h2m-3-3 3 3-3 3"/></svg><span id="randomText"></span></button>
+</div>
+<span id="place" dir="ltr"></span>
+</div>
 <div id="picker">
 <label class="choice">
-<svg class="icon listIcon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5.5h.5M3 12h.5M3 18.5h.5M8 5.5h13M8 12h13M8 18.5h13"/></svg>
 <span id="sectionName"></span>
 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>
 <select id="group"></select></label>
@@ -133,28 +175,33 @@ details:lang(ar){font-size:1.15rem;line-height:1.9}
 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>
 <select id="jump" lang="ar" dir="rtl"></select></label>
 </div>
-<div id="track" class="track" aria-hidden="true"></div>
-<div id="sheet">
-<button type="button" id="flip" aria-expanded="false" aria-controls="back">
-<span id="front">
-<span class="ornament" aria-hidden="true"><svg class="icon" viewBox="0 0 28 28"><path d="M14 1 18 5H23V10L27 14 23 18V23H18L14 27 10 23H5V18L1 14 5 10V5H10Z"/><path d="m14 6 8 8-8 8-8-8z"/><circle cx="14" cy="14" r="2.5" fill="currentColor"/></svg></span>
+<button id="scope" type="button" aria-haspopup="dialog" hidden>
+<span id="scopeText"></span><span id="editScope"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg><span id="editText"></span></span>
+</button>
+<div id="sheet" tabindex="-1" role="group">
+<div id="front">
 <span lang="ar" dir="rtl" id="term"></span>
-<span class="turn"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 9a8.2 8.2 0 1 0 .1 6M20 4v5h-5"/></svg><span id="showText">Tap to flip</span></span>
-</span>
-<span id="back" hidden>
+<span id="question" hidden></span>
+<div id="prompt" class="pair" hidden></div>
+</div>
+<div id="back" hidden>
 <span id="origin"></span>
-<span lang="ar" dir="rtl" id="backTerm"></span>
+<h2 lang="ar" dir="rtl" id="backTerm" tabindex="-1"></h2>
 <span class="pair"><span id="defAr" class="ar" dir="rtl" lang="ar"></span><span id="defEn" class="en" dir="ltr" lang="en"></span></span>
 <span id="exTitle">Illustrations</span>
 <span class="pair sample"><span class="num" aria-hidden="true">١</span><span id="oneAr" class="ar" dir="rtl" lang="ar"></span><span id="oneEn" class="en" dir="ltr" lang="en"></span></span>
 <span class="pair sample"><span class="num" aria-hidden="true">٢</span><span id="twoAr" class="ar" dir="rtl" lang="ar"></span><span id="twoEn" class="en" dir="ltr" lang="en"></span></span>
-<span class="turn" id="hideText">Show term</span>
-</span>
-</button></div>
-<div class="controls">
-<button id="prev" type="button"><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></svg><span id="prevText">Previous</span></button>
-<span id="place" dir="ltr"></span>
-<button id="next" type="button"><span id="nextText">Next</span><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 5 7 7-7 7M21 12H3"/></svg></button>
+</div>
+<div id="done" tabindex="-1" hidden><h2 id="doneTitle"></h2></div>
+</div>
+<div class="actions">
+<button class="action" id="flip" type="button" aria-controls="back"></button>
+<button class="quiet" id="skip" type="button" hidden></button>
+<button class="action" id="advance" type="button" hidden></button>
+</div>
+<div class="turns" id="turns">
+<button class="quiet" id="prev" type="button"><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></svg><span id="prevText">Previous</span></button>
+<button class="quiet" id="next" type="button"><span id="nextText">Next</span><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 5 7 7-7 7M21 12H3"/></svg></button>
 </div>
 <details id="more" hidden>
 <summary id="moreTitle"></summary>
@@ -166,6 +213,14 @@ details:lang(ar){font-size:1.15rem;line-height:1.9}
 <a id="sharh" target="_blank" rel="noreferrer"></a></div>
 <p id="sourceNote"></p></details>
 <div id="live" role="status" aria-live="polite" aria-atomic="true"></div>
+<dialog id="topics" aria-labelledby="scopeTitle">
+<div class="dialog-head">
+<h2 id="scopeTitle"></h2>
+<div class="select-all"><span id="total" class="progress" role="status"></span><button type="button" id="selectAll"></button></div>
+</div>
+<div id="topicList"></div>
+<div class="dialog-actions"><button type="button" id="cancel"></button><button class="action" type="button" id="apply"></button></div>
+</dialog>
 <noscript>Enable JavaScript to turn the cards. The study material is also available in cards.js and class.js.</noscript>
 </main>
 <script src="cards.js"></script>
@@ -180,23 +235,76 @@ details:lang(ar){font-size:1.15rem;line-height:1.9}
     ar,en,ids,rows:ids.map(id => classAdditions[id] || Object.assign([...book[id-1]],classEdits[id]))
   }));
   const courseIds = course.flatMap(group => group.ids);
-  const positions = {term:0,card:0};
-  let groups, all, starts, mode, cursor, arOnly = false, open = false;
+  // Study bookmarks and shuffle passes are independent, including across a tab reload.
+  const decks = {term:course,card:nukhbahSections};
+  const items = Object.fromEntries(Object.entries(decks).map(([deck,groups])=>[
+    deck,groups.flatMap((section,g)=>section.rows.map((row,i)=>({row,g,i})))
+  ]));
+  const storageKey='miftah.nukhbah.v1';
+  const positions={}, rounds={};
+  let mode, groups, all, cursor, random, open, pending, arOnly=false;
+  const pool = (deck,topics)=>items[deck].flatMap(({g},i)=>topics.includes(g)?[i]:[]);
+  function restore() {
+    let saved;
+    try { saved=JSON.parse(sessionStorage.getItem(storageKey)); } catch {}
+    arOnly=saved?.arOnly===true;
+    for(const deck of Object.keys(decks)) {
+      const place=saved?.positions?.[deck];
+      positions[deck]=Number.isInteger(place?.index) && items[deck][place.index]
+        ? {index:place.index,open:place.open===true} : {index:0,open:false};
+      const r=saved?.rounds?.[deck];
+      if (!Array.isArray(r?.topics) || !r.topics.length || !r.topics.every(g=>Number.isInteger(g)&&decks[deck][g]) ||
+          new Set(r.topics).size!==r.topics.length || !Array.isArray(r.order)) continue;
+      const valid=new Set(pool(deck,r.topics));
+      if (valid.size===r.order.length && r.order.every(i=>valid.delete(i)) &&
+          Number.isInteger(r.at) && r.at>=0 && r.at<=r.order.length) {
+        rounds[deck]={...r,open:r.at<r.order.length && r.open===true};
+      }
+    }
+  }
+  function save() {
+    try { sessionStorage.setItem(storageKey,JSON.stringify({arOnly,positions,rounds})); } catch {}
+  }
+  function shuffle(deck,topics) {
+    const order=pool(deck,topics);
+    for (let i=order.length-1;i>0;i--) {
+      const j=Math.floor(Math.random()*(i+1));
+      [order[i],order[j]]=[order[j],order[i]];
+    }
+    // At completion the cursor is one past the last question shown in this deck.
+    const prior=rounds[deck];
+    const last=prior && prior.order[Math.min(prior.at,prior.order.length-1)];
+    if (order.length>1 && order[0]===last) {
+      const j=1+Math.floor(Math.random()*(order.length-1));
+      [order[0],order[j]]=[order[j],order[0]];
+    }
+    return {topics,order,at:0,open:false};
+  }
   const anchor = (type,index) => '#' + type + '-' + String(index+1).padStart(3,'0');
   const locations = ["https://files.turath.io/pdf/moton_qasem/nkbfkr.pdf#page=","https://files.turath.io/pdf/nznkb/nznkb.pdf#page=","https://arabic-books.amuslim.org/%D8%B9%D9%84%D9%88%D9%85%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB/Web/12115/001.htm"];
   const oldEdition = {188:'الإخوة والأخوات',189:'الطالب',190:'كتابة الحديث',191:'أسباب الحديث'};
-  // Old #card-NNN links refer to the full book. #term-NNN follows the class order.
-  function route() {
-    const match = /^#(card|term)-(\d{1,3})$/.exec(location.hash);
-    mode = match ? match[1] : 'term';
-    groups = mode==='term' ? course : nukhbahSections;
-    all = groups.flatMap((s,g) => s.rows.map((row,i) => ({row,g,i})));
-    starts = groups.map((_,g) => all.findIndex(item => item.g===g));
-    const n = match ? Number(match[2]) : 1;
-    cursor = n>0 && n<=all.length ? n-1 : 0;
-    positions[mode] = cursor;
+  // Only Study exposes a card number. Random never puts a solution ID in the URL.
+  function enter(deck,shuffled) {
+    mode=deck; groups=decks[deck]; all=items[deck]; random=shuffled;
     language();
-    move(cursor);
+    render();
+  }
+  function route() {
+    if (el('topics').open) dismiss();
+    const pass=/^#random-(term|card)$/.exec(location.hash);
+    const link=/^#(card|term)-(\d{1,3})$/.exec(location.hash);
+    const deck=pass?.[1] || link?.[1] || 'term';
+    if (link) {
+      const n=Number(link[2])-1;
+      if (positions[deck].index!==n) positions[deck]={index:items[deck][n]?n:0,open:false};
+    }
+    enter(deck,!!pass && !!rounds[deck]);
+    if (pass && !random) choose(deck);
+  }
+  function navigate(deck,shuffled) {
+    const hash=shuffled?'#random-'+deck:anchor(deck,positions[deck].index);
+    if (location.hash!==hash) history.pushState(null,'',hash);
+    enter(deck,shuffled);
   }
   const say = (en,ar) => arOnly ? ar : en;
   const num = n => arOnly ? String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[Number(d)]) : String(n);
@@ -210,20 +318,31 @@ details:lang(ar){font-size:1.15rem;line-height:1.9}
     label('brandText', say('Miftāḥ al-ʿIlm','مِفْتَاحُ الْعِلْمِ'));
     el('home').setAttribute('aria-label',say('Miftāḥ al-ʿIlm home','الرَّئِيسِيَّةُ · مِفْتَاحُ الْعِلْمِ'));
     el('views').setAttribute('aria-label',say('Study set','مَجْمُوعَةُ الدِّرَاسَةِ'));
-    label('classes',say('Class terms','مُصْطَلَحَاتُ الدَّرْسِ')+' · '+num(courseIds.length));
-    label('reference',say('Full reference','الْمَرْجِعُ الْكَامِلُ')+' · '+num(book.length));
+    for (const [id,title,count] of [['classes',say('Class terms','مُصْطَلَحَاتُ الدَّرْسِ'),courseIds.length],['reference',say('Full reference','الْمَرْجِعُ الْكَامِلُ'),book.length]]) {
+      label(id,title);
+      const n=document.createElement('span');
+      n.className='count'; n.textContent=' '+num(count);
+      el(id).append(n);
+    }
+    el('modes').setAttribute('aria-label',say('Mode','الطَّرِيقَةُ'));
+    label('studyText',say('Study','دِرَاسَةٌ'));
+    label('randomText',say('Random','عَشْوَائِيٌّ'));
+    el('study').setAttribute('aria-pressed',String(!random));
+    el('random').setAttribute('aria-pressed',String(random));
+    el('subtitle').hidden=random;
+    label('editText',say('Topics','الْمَوْضُوعَاتُ'));
+    label('question',say('Which term fits?','مَا الْمُصْطَلَحُ؟'));
+    label('doneTitle',say('You’ve reached the end.','وَصَلْتَ إِلَى النِّهَايَةِ.'));
     el('classes').setAttribute('aria-pressed',String(mode==='term'));
     el('reference').setAttribute('aria-pressed',String(mode==='card'));
     label('moreTitle',say('Related terms and notes','مُصْطَلَحَاتٌ وَفَوَائِدُ مُرْتَبِطَةٌ'));
     label('jumpText',say('Terms','الْمُصْطَلَحَاتُ'));
     label('prevText',say('Previous','السَّابِقُ'));
-    label('showText',say('Tap to flip','اِضْغَطْ لِقَلْبِ الْبِطَاقَةِ'));
-    label('hideText',say('Show term','عَرْضُ الْمُصْطَلَحِ'));
     label('exTitle',say('Two illustrations','مِثَالَانِ لِلتَّوْضِيحِ'));
     label('sourceTitle',say('Source pages','صَفَحَاتُ الْمَصَادِرِ'));
     el('group').setAttribute('aria-label',say('Choose a section','اخْتَرْ قِسْمًا'));
     el('jump').setAttribute('aria-label',say('Choose a term in this section','اخْتَرْ مُصْطَلَحًا مِنْ هَذَا الْقِسْمِ'));
-    el('group').replaceChildren(...groups.map((s,g)=>opt(g,num(g+1)+' · '+say(s.en,s.ar))));
+    el('group').replaceChildren(...(random?[]:groups.map((s,g)=>opt(g,num(g+1)+' · '+say(s.en,s.ar)))));
   }
   const firstEdition = {42:'الفرق بين العلم الضروري والعلم النظري',56:'صدق الخبر',114:'المدرج',144:'المخضرمون',156:'صيغ الأداء',157:'القراءة على الشيخ',...oldEdition};
   function citation(link,ref) {
@@ -281,7 +400,7 @@ details:lang(ar){font-size:1.15rem;line-height:1.9}
       const block=document.createElement('details');
       const link=document.createElement('a');
       link.href=anchor('card',ref-1);
-      link.addEventListener('click',()=>{ el('flip').focus({preventScroll:true}); });
+      link.addEventListener('click',()=>{ el('sheet').focus({preventScroll:true}); });
       link.textContent=say('Open reference card','اِفْتَحْ بِطَاقَةَ الْمَرْجِعِ');
       block.append(arabic('summary',row[2]),definition(row[3],row[4]),link);
       target.append(block);
@@ -290,77 +409,296 @@ details:lang(ar){font-size:1.15rem;line-height:1.9}
     el('extraSource').hidden=!extra;
     if (extra) citation(el('extraSource'),extra);
   }
-  function face() {
-    el('more').hidden = !open || el('extras').childElementCount===0;
-    el('front').hidden = open;
-    el('back').hidden = !open;
-    el('flip').setAttribute('aria-expanded',String(open));
-    el('flip').setAttribute('aria-labelledby',open?'backTerm hideText':'term showText');
-    if (open) el('flip').setAttribute('aria-describedby','origin defAr defEn exTitle oneAr oneEn twoAr twoEn'.split(' ').filter(id=>!arOnly || !id.endsWith('En')).join(' '));
-    else el('flip').removeAttribute('aria-describedby');
+  // Prompt-only paraphrases, keyed by the source row, not the position in a pass.
+  // Class edits and the book may otherwise name the answer in different languages.
+  const prompts = {
+    1:['مَا يَقْصِدُهُ الْعُلَمَاءُ بِأَلْفَاظِهِمْ فِي وَصْفِ الْأَخْبَارِ وَنَقَلَتِهَا.','The special meanings scholars give words when discussing reports and narrators.'],
+    2:[null,'Often used for what is attributed to the Prophet ﷺ. Some scholars also use it for reports from others.'],
+    4:[null,'Someone who passes on a report from another person.'],
+    5:[null,'One line of people through whom a report reached us.'],
+    7:['يَقِينٌ لَا يَبْقَى مَعَهُ شَكٌّ، يَحْصُلُ بِالتَّوَاتُرِ الْمُسْتَوْفِي لِشُرُوطِهِ.','No doubt remains when a report meets all the conditions for mass transmission.'],
+    8:[null,'At least three people transmit the report at each stage, but it falls short of mass transmission.'],
+    9:[null,'Some use this for a well-known category with at least three transmitters per stage. Others also require equal counts at the two ends.'],
+    10:[null,'Count the narrators at each stage. The smallest group has exactly two.'],
+    12:[null,'Any report that falls short of mass transmission, even if it has several routes.'],
+    13:['مَا تَرَجَّحَ صِدْقُ نَاقِلِهِ لِتَحَقُّقِ الشُّرُوطِ الْمَطْلُوبَةِ.',null],
+    15:[null,'You check whether a report can support a conclusion. If it falls short of mass transmission, you examine its narrators.'],
+    16:['يَقِينٌ تَصِلُ إِلَيْهِ بِوَزْنِ الْأَدِلَّةِ.','You reach certainty by weighing the evidence.'],
+    18:[null,'The sequence of narrators through whom a report passed.'],
+    20:[null,'The feature that gives a report with a lone narrator at some point its name. It may be limited to one source.'],
+    21:['لَمْ يَنْقُلِ الْخَبَرَ فِي أَصْلِ سَنَدِهِ إِلَّا وَاحِدٌ.',null],
+    22:['لِلْخَبَرِ طُرُقٌ، لَكِنَّ شَخْصًا وَاحِدًا نَقَلَهُ عَنْ شَيْخٍ مُعَيَّنٍ مَثَلًا.',null],
+    23:['وَصْفُ الْخَبَرِ بِأَنَّ رَاوِيًا وَاحِدًا نَقَلَهُ، وَيَكْثُرُ اسْتِعْمَالُهُ إِذَا كَانَ ذَلِكَ فِي أَصْلِ السَّنَدِ.','A description of a report passed on by one narrator, used especially when that happens at its source.'],
+    30:['تَفَاوُتُ الْأَخْبَارِ الَّتِي اسْتَوْفَتْ شُرُوطَ الصِّحَّةِ فِي الْقُوَّةِ.',null],
+    31:['أَوَّلُ الْكِتَابَيْنِ فِي التَّرْتِيبِ الْعَامِّ عِنْدَ ابْنِ حَجَرٍ مِنْ حَيْثُ الصِّحَّةُ.','Of the two leading collections of sound reports, this is the one Ibn Ḥajar generally ranks first.'],
+    32:['ثَانِي الْكِتَابَيْنِ فِي التَّرْتِيبِ الْعَامِّ عِنْدَ ابْنِ حَجَرٍ مِنْ حَيْثُ الصِّحَّةُ.','Of the two leading collections of sound reports, this is the one Ibn Ḥajar generally ranks second.'],
+    33:['مَا اسْتَنْبَطَهُ الْعُلَمَاءُ مِنْ طَرِيقَةِ الْبُخَارِيِّ وَمُسْلِمٍ فِي اخْتِيَارِ الرِّوَايَاتِ.',null],
+    35:[null,'It stands on its own. It meets the other tests for a sound report, but a narrator is a little less precise.'],
+    36:[null,'Other routes make up for a small shortfall in accuracy, raising an already acceptable report to the grade of sound.'],
+    38:[null,'A critic combines two grades. With one route the narrator’s precision may be uncertain. With two routes the grades may differ.'],
+    39:['لَا يَجْزِمُ النَّاقِدُ بِتَمَامِ ضَبْطِ الرَّاوِي وَلَا بِخِفَّتِهِ، فَيَجْمَعُ بَيْنَ دَرَجَتَيْنِ لِطَرِيقٍ وَاحِدٍ.','With one route, the critic may combine two grades because the narrator’s precision is unclear.'],
+    41:[null,'Two generally reliable narrators disagree. Which term describes the better-supported version?'],
+    43:['قُصُورٌ يُؤَثِّرُ فِي قَبُولِ الرِّوَايَةِ، وَالْمُرَادُ هُنَا قُصُورُ مَنْ خَالَفَ الرَّاجِحَ.',null],
+    44:[null,'A weak narrator disagrees with a reliable one. This is the stronger version.'],
+    45:[null,'A weak narrator disagrees with a reliable one. This is the weak narrator’s version.'],
+    59:[null,'The person who gathers material and arranges it in a book. Here we count the chain from that end.'],
+    70:['مَنْ عَاشَ فِي زَمَنِ غَيْرِهِ وَلَوْ مُدَّةً قَصِيرَةً، وَإِنْ لَمْ يَلْقَهُ.','Someone who lived at the same time as another person, even if they never met.'],
+    74:['قَرَائِنُ قَوِيَّةٌ تُثِيرُ الرِّيبَةَ فِي صِدْقِ نَاقِلِ الْخَبَرِ دُونَ ثُبُوتِ تَعَمُّدِهِ الِاخْتِلَاقَ.',null],
+    82:[null,'Some critics use this label for reports from people with severe errors, inattention or misconduct, even without a conflicting version.'],
+    96:['بَيَانُ مَعْنَى اللَّفْظِ النَّادِرِ فِي مَتْنِ الْخَبَرِ.','Explaining unfamiliar words in the text, not counting routes.'],
+    100:[null,'Al-Khaṭīb’s book on two mistakes: confusing two narrators for one, or one narrator for two.'],
+    105:['بَابٌ يَبْحَثُ فِي تَعْيِينِ مَنْ لَمْ يُذْكَرِ اسْمُهُ.',null],
+    109:['اعْتِقَادٌ مُحْدَثٌ فِي الدِّينِ يَبْلُغُ حَدَّ الْكُفْرِ، وَلَا تَكْفِي تُهْمَةُ الْخَصْمِ.',null],
+    112:['خَبَرٌ يَنْصُرُ اعْتِقَادَ الرَّاوِي الْمُحْدَثَ. يَسْتَثْنِيهِ الْمُصَنِّفُ مِنْ قَبُولِ رِوَايَةِ غَيْرِ الدَّاعِيَةِ فِي الْقِسْمِ الثَّانِي.',null],
+    114:['تَكْثُرُ أَخْطَاءُ الرَّاوِي مِنَ الْبِدَايَةِ، لَا فِي آخِرِ عُمُرِهِ فَقَطْ.',null],
+    115:['وَصْفٌ يُطْلِقُهُ بَعْضُهُمْ عَلَى خَبَرِ مَنْ لَازَمَهُ سُوءُ الْحِفْظِ، وَسَبَقَ لَهُ مَعْنًى آخَرُ.',null],
+    119:['خَبَرٌ ضَعْفُهُ مُحْتَمَلٌ، تَقَوَّى بِطَرِيقٍ آخَرَ مُعْتَبَرٍ فَبَلَغَ دَرَجَةَ الْقَبُولِ.','A report with a mild weakness becomes acceptable through support from another suitable route.'],
+    120:[null,'Tracing a text back through the people who passed it on, naming who reported from whom. The word can also mean the chain itself.'],
+    124:[null,'Someone who met the Prophet ﷺ as a believer and died Muslim. The preferred view includes someone who left Islam and returned.'],
+    125:[null,'A Muslim who met a Companion and died Muslim, without being a Companion themselves.'],
+    134:[null,'A leading scholar whose position makes them the point where we stop counting links.'],
+    135:[null,'The route with fewer people in between, counting all the way back to the Prophet ﷺ.'],
+    136:[null,'Fewer people stand between you and a particular scholar, even if the rest of the chain is long.'],
+    140:[null,'Someone who learns from a teacher and may go on to teach others.'],
+    142:['طَرِيقٌ فِيهِ وَسَائِطُ أَكْثَرُ مِنْ طَرِيقٍ آخَرَ إِلَى الشَّخْصِ نَفْسِهِ.',null],
+    143:[null,'Narrators close in age who learned from the same generation of teachers. One reports from another.'],
+    153:['بَقِيَ الْخَبَرُ فِي ذَاكِرَةِ التِّلْمِيذِ، وَلَمْ يَعُدْ شَيْخُهُ يَذْكُرُ أَنَّهُ رَوَاهُ لَهُ.',null],
+    164:['لَفْظٌ اسْتَعْمَلَهُ الْمُتَقَدِّمُونَ بِمَعْنَى «أَخْبَرَنِي»، وَأَرَادَ بِهِ كَثِيرٌ مِنَ الْمُتَأَخِّرِينَ الْإِجَازَةَ.',null],
+    166:[null,'The name for reporting with a phrase meaning “he informed me.” Check the speaker’s convention to see who read.'],
+    167:[null,'A name for conveying news with a phrase later scholars often used for permission to transmit.'],
+    177:['يُسَلِّمُ الشَّيْخُ كِتَابَهُ لِلطَّالِبِ، وَأَرْفَعُ صُوَرِ ذَلِكَ مَا صَحِبَهُ إِذْنٌ وَتَمْكِينٌ مِنَ الْكِتَابِ.',null],
+    187:['يَتَقَارَبُ اسْمَانِ، وَلَا يَخْتَلِفَانِ إِلَّا بِتَغْيِيرٍ يَسِيرٍ أَوْ زِيَادَةٍ يَسِيرَةٍ.',null],
+    189:[null,'Groups of narrators close in age who learned from the same generation of teachers.'],
+    209:[null,'A word of praise for a narrator’s strong retention and mastery of reports.'],
+    210:['يَجْمَعُ النَّاقِدُ فِي الثَّنَاءِ بَيْنَ الْإِشَادَةِ بِالِاعْتِمَادِ عَلَى الرَّاوِي وَقُوَّةِ ذَاكِرَتِهِ.',null],
+    215:['عِنْدَ اخْتِلَافِ النُّقَّادِ يُؤْخَذُ بِقَوْلِ مَنْ بَيَّنَ عَيْبًا مُؤَثِّرًا عَنْ عِلْمٍ. وَلَا يَكْفِي مُجَرَّدُ الذَّمِّ.',null],
+    216:['تَبْدَأُ بِاسْمِ الرَّاوِي الْمَشْهُورِ وَتَبْحَثُ عَمَّا يُدْعَى بِهِ مِمَّا يَبْدَأُ بِأَبٍ أَوْ أُمٍّ.','Start with a familiar personal name and find the name beginning with “father of” or “mother of.”'],
+    217:[null,'Start with a name like “father of so-and-so” and find the person’s given name.'],
+    218:[null,'What looks like a name meaning “father of” or “mother of” may itself be the person’s given name.'],
+    219:['قَدْ يُدْعَى شَخْصٌ وَاحِدٌ بِأَكْثَرَ مِنْ كُنْيَةٍ أَوْ وَصْفٍ. وَلَا بُدَّ مِنْ دَلِيلٍ عَلَى أَنَّهُ شَخْصٌ وَاحِدٌ.','One person can have several descriptions or names beginning with “father of” or “mother of.” Check before merging entries.'],
+    221:[null,'The narrator’s name also appears in the name by which the father is known as “father of” someone.'],
+    230:[null,'Familiar names that usually begin with “father of” or “mother of.”'],
+    231:[null,'A label someone becomes known by. It can even look like a given name or a name beginning with “father of.”'],
+    232:[null,'Parts of people’s names that link them to a family, tribe, place or trade.'],
+    240:['أَشْخَاصٌ تُطْلَقُ عَلَيْهِمْ تَسْمِيَةٌ وَاحِدَةٌ قَدْ تَدُلُّ عَلَى صِلَاتٍ مُخْتَلِفَةٍ كَالْعِتْقِ وَالْحِلْفِ. يُرْجَعُ إِلَى التَّرْجَمَةِ لِتَعْيِينِهَا.','People described by a term that can indicate different historical ties, such as emancipation or alliance. Check the biography to see which fits.'],
+    243:[null,'A historical tie follows the act of freeing an enslaved person. The same title can be used for either person.'],
+    245:['مَعْرِفَةُ مَنْ يَشْتَرِكُونَ مِنَ الرُّوَاةِ فِي الْأَبِ أَوِ الْأُمِّ أَوْ فِيهِمَا.',null],
+    248:['مَتَى يَصِحُّ لِلصَّغِيرِ أَنْ يَتَلَقَّى الْخَبَرَ؟ الْعِبْرَةُ فِي السَّمَاعِ بِالتَّمْيِيزِ لَا بِعَدَدٍ ثَابِتٍ مِنَ السِّنِينَ.','When is a child ready to receive a report by listening? What matters is the ability to follow and distinguish what is heard.'],
+    249:['مَتَى يَبْدَأُ الرَّاوِي بِنَقْلِ مَا تَلَقَّاهُ؟ يُرَاعَى التَّأَهُّلُ وَالِاحْتِيَاجُ لَا عَدَدٌ ثَابِتٌ مِنَ السِّنِينَ.','When is someone ready to pass on what they learned? Readiness and need matter more than a fixed age.'],
+    251:[null,'Comparing a written copy of a report with a checked text.'],
+    266:['يَتْلُو الطَّالِبُ النَّصَّ بِنَفْسِهِ أَوْ يَسْتَمِعُ إِلَى زَمِيلِهِ يَتْلُوهُ، وَالشَّيْخُ يُقِرُّ مَا يُتْلَى عَلَيْهِ.',null],
+    267:['مَرْتَبَةٌ دُونَ الثِّقَةِ بِقَلِيلٍ فِي «تَقْرِيبِ» ابْنِ حَجَرٍ.','In Ibn Ḥajar’s ranking, this narrator is truthful but one step below someone rated fully reliable.']
+  };
+  function promptFor(index,row) {
+    const id=mode==='term'?courseIds[index]:index+1;
+    if (mode==='term' && id===1) return row.slice(3,5);
+    const [ar,en]=prompts[id] || [];
+    return [ar || row[3],en || row[4]];
   }
-  function render() {
-    const {row:r,g,i} = all[cursor], section=groups[g];
-    label('position',say('Section '+(g+1)+' of '+groups.length,'الْقِسْمُ '+num(g+1)+' مِنْ '+num(groups.length)));
-    label('sectionName',say(section.en,section.ar));
-    el('group').value=String(g);
-    el('jump').replaceChildren(...section.rows.map((item,k)=>opt(k,num(k+1)+' · '+item[2])));
-    el('jump').value=String(i);
-    el('track').replaceChildren(...section.rows.map((_,k)=>{
-      const node=document.createElement('i');
-      node.className=k<i?'past':k===i?'here':'';
-      return node;
+  function selected() {
+    return [...el('topicList').querySelectorAll('input:checked')].map(input=>Number(input.value));
+  }
+  function scopeLabel(deck,topics) {
+    const count=pool(deck,topics).length;
+    const title=topics.length===decks[deck].length?say('All topics','كُلُّ الْمَوْضُوعَاتِ'):
+      say(topics.length+(topics.length===1?' topic':' topics'),'الْمَوْضُوعَاتُ: '+num(topics.length));
+    return title+' · '+say(count+' cards','الْبِطَاقَاتُ: '+num(count));
+  }
+  function updateScope() {
+    const topics=selected();
+    label('total',scopeLabel(pending,topics));
+    el('apply').disabled=!topics.length;
+    label('selectAll',topics.length===decks[pending].length?say('Clear all','أَلْغِ الْكُلَّ'):say('Select all','اِخْتَرِ الْكُلَّ'));
+  }
+  function choose(deck) {
+    pending=deck;
+    const prior=rounds[deck];
+    label('scopeTitle',deck==='term'?say('Random · Class terms','عَشْوَائِيٌّ · مُصْطَلَحَاتُ الدَّرْسِ'):say('Random · Full reference','عَشْوَائِيٌّ · الْمَرْجِعُ الْكَامِلُ'));
+    label('cancel',say('Cancel','إِلْغَاءٌ'));
+    label('apply',prior?say('Apply & reshuffle','طَبِّقْ وَأَعِدِ الْخَلْطَ'):say('Apply & start','طَبِّقْ وَابْدَأْ'));
+    el('topicList').replaceChildren(...decks[deck].map((section,g)=>{
+      const row=document.createElement('label');
+      row.className='scope-row';
+      const input=document.createElement('input');
+      input.type='checkbox'; input.value=String(g);
+      input.checked=!prior || prior.topics.includes(g);
+      const n=document.createElement('span');
+      n.className='count'; n.textContent=num(section.rows.length);
+      row.append(input,say(section.en,section.ar),n);
+      return row;
     }));
-    label('place',num(i+1)+' / '+num(section.rows.length));
-    label('term',r[2]);
-    el('term').classList.toggle('long',r[2].replace(/[\u064B-\u065F]/g,'').length>21);
+    updateScope();
+    el('topics').showModal();
+    el('topicList').scrollTop=0;
+  }
+  function dismiss() {
+    el('topics').close();
+    el('topicList').replaceChildren();
+    pending=null;
+  }
+  el('selectAll').onclick=()=>{
+    const check=selected().length!==decks[pending].length;
+    for(const box of el('topicList').querySelectorAll('input')) box.checked=check;
+    updateScope();
+  };
+  el('topicList').onchange=updateScope;
+  el('cancel').onclick=dismiss;
+  el('topics').oncancel=e=>{e.preventDefault();dismiss();};
+  el('apply').onclick=()=>{
+    const deck=pending, topics=selected();
+    if (!topics.length) return;
+    rounds[deck]=shuffle(deck,topics);
+    dismiss();
+    navigate(deck,true);
+    present();
+  };
+  const fields=['defAr','defEn','oneAr','oneEn','twoAr','twoEn'];
+  function clearDetails() {
+    for (const id of ['backTerm','origin','extras','sourceNote',...fields]) label(id,'');
+    for (const id of ['matn','sharh','extraSource']) {
+      label(id,'');
+      el(id).removeAttribute('href');
+    }
+    el('more').hidden=el('refs').hidden=true;
+    el('more').open=el('refs').open=false;
+  }
+  function details(r) {
     label('backTerm',r[2]);
     const study = r[0].endsWith('+'), normal = r[0].endsWith('~');
     const classLabel = r[0]==='C' ? say('Additional class term','مُصْطَلَحٌ إِضَافِيٌّ مِنَ الدَّرْسِ') : say('Class term','مُصْطَلَحٌ مِنَ الدَّرْسِ');
     label('origin',mode==='term'?classLabel:study?say('Study label','عُنْوَانٌ تَوْضِيحِيٌّ'):normal?say('Adapted term','صِيغَةٌ مُيَسَّرَةٌ لِلْمُصْطَلَحِ'):say('Term from the text','لَفْظٌ مِنَ الْمَتْنِ'));
-    ['defAr','defEn','oneAr','oneEn','twoAr','twoEn'].forEach((id,k)=>label(id,r[k+3]));
-    el('prev').disabled = cursor===0;
-    const last = cursor===all.length-1;
-    label('nextText',last?say('Start over','مِنَ الْبِدَايَةِ'):i===section.rows.length-1?say('Next section','قِسْمٌ تَالٍ'):say('Next','التَّالِي'));
+    fields.forEach((id,k)=>label(id,r[k+3]));
     connections();
-    sources(r);
-    face();
-    el('live').lang='ar';
-    label('live',r[2]);
+    el('more').hidden=!el('extras').childElementCount;
+  }
+  function render() {
+    const pass=random && rounds[mode];
+    const finished=random && pass.at===pass.order.length;
+    cursor=random?pass.order[pass.at]:positions[mode].index;
+    open=random?pass.open:positions[mode].open;
+    save();
+    const asking=random && !open && !finished;
+    el('sheet').classList.toggle('study',!random);
+    el('sheet').removeAttribute('aria-labelledby');
+    el('sheet').removeAttribute('aria-describedby');
+    if (asking) {
+      el('sheet').setAttribute('aria-labelledby','question');
+      el('sheet').setAttribute('aria-describedby','prompt');
+    }
+    el('picker').hidden=el('turns').hidden=random;
+    el('scope').hidden=!random;
+    el('front').hidden=open || finished;
+    el('back').hidden=!open;
+    el('term').hidden=random;
+    el('prompt').hidden=el('question').hidden=!asking;
+    el('done').hidden=!finished;
+    el('skip').hidden=!asking;
+    el('advance').hidden=!random || asking;
+    el('flip').hidden=finished || (random && open);
+    el('flip').setAttribute('aria-expanded',String(open));
+    label('flip',random?say('Reveal term','اِكْشِفِ الْمُصْطَلَحَ'):open?say('Show term','عَرْضُ الْمُصْطَلَحِ'):say('Show definition','عَرْضُ التَّعْرِيفِ'));
+    // Do not keep the previous solution, source page, term list or live label in the DOM.
+    label('live','');
+    label('prompt','');
+    if (!open) clearDetails();
+    if (random) {
+      label('term',''); label('sectionName','');
+      el('jump').replaceChildren();
+      label('scopeText',scopeLabel(mode,pass.topics));
+      label('place',num(Math.min(pass.at+1,pass.order.length))+' / '+num(pass.order.length));
+      const last=pass.at===pass.order.length-1;
+      label('skip',last?say('Skip & finish','تَخَطَّ وَأَنْهِ'):say('Skip','تَخَطَّ'));
+      label('advance',finished?say('Reshuffle','أَعِدِ الْخَلْطَ'):last?say('Finish','إِنْهَاءٌ'):say('Next','التَّالِي'));
+      if (finished) return;
+    }
+    const {row:r,g,i}=all[cursor], section=groups[g];
+    if (asking) {
+      const [ar,en]=promptFor(cursor,r);
+      el('prompt').append(...definition(ar,en).childNodes);
+    }
+    if (!random) {
+      label('sectionName',say(section.en,section.ar));
+      el('group').value=String(g);
+      el('jump').replaceChildren(...section.rows.map((item,k)=>opt(k,num(k+1)+' · '+item[2])));
+      el('jump').value=String(i);
+      label('place',num(i+1)+' / '+num(section.rows.length));
+      label('term',r[2]);
+      el('term').classList.toggle('long',r[2].replace(/[\u064B-\u065F]/g,'').length>21);
+      el('prev').disabled=cursor===0;
+      label('nextText',cursor===all.length-1?say('Start over','مِنَ الْبِدَايَةِ'):i===section.rows.length-1?say('Next section','قِسْمٌ تَالٍ'):say('Next','التَّالِي'));
+      el('live').lang='ar';
+      label('live',r[2]);
+    }
+    if (open) details(r);
+    if (!random || open) {
+      sources(r);
+      el('refs').hidden=false;
+    }
+  }
+  function present() {
+    const target=!el('done').hidden?'done':open?'backTerm':'sheet';
+    el(target).focus({preventScroll:true});
+    const top=el('sheet').getBoundingClientRect().top;
+    if (top<0) el('sheet').scrollIntoView({block:'start'});
+    else if (target==='sheet') {
+      const overflow=el('flip').getBoundingClientRect().bottom+16-window.innerHeight;
+      if (overflow>0) window.scrollBy(0,Math.min(overflow,Math.max(0,top-12)));
+    }
   }
   function move(n) {
-    if (n<0 || n>=all.length) return;
-    cursor=n;open=false;
-    positions[mode]=n;
-    el('more').open=false;
-    el('refs').open=false;
+    if (random || n<0 || n>=all.length) return;
+    positions[mode]={index:n,open:false};
+    history.replaceState(null,'',anchor(mode,n));
     render();
-    if (el('sheet').getBoundingClientRect().top < 0) el('picker').scrollIntoView({block:'start'});
+    if (el('sheet').getBoundingClientRect().top<0) el('picker').scrollIntoView({block:'start'});
   }
-  el('flip').addEventListener('click',()=>{
-    open=!open;
-    face();
-    if (el('sheet').getBoundingClientRect().top < 0) el('sheet').scrollIntoView({block:'start'});
-  });
-  el('language').addEventListener('click',()=>{arOnly=!arOnly;language();render();});
-  el('group').addEventListener('change',e=>move(starts[Number(e.target.value)]));
-  el('jump').addEventListener('change',e=>move(starts[all[cursor].g]+Number(e.target.value)));
-  el('prev').addEventListener('click',()=>move(cursor-1));
-  el('next').addEventListener('click',()=>move((cursor+1)%all.length));
-  el('flip').addEventListener('keydown',e=>{
-    if(e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+  function advance() {
+    if (!random) return;
+    const pass=rounds[mode];
+    if (pass.at===pass.order.length) rounds[mode]=shuffle(mode,pass.topics);
+    else { pass.at++; pass.open=false; }
+    render();
+    present();
+  }
+  el('flip').onclick=()=>{
+    if (random) rounds[mode].open=true;
+    else positions[mode].open=!open;
+    render();
+    if (random) present();
+    else if (el('sheet').getBoundingClientRect().top<0) el('sheet').scrollIntoView({block:'start'});
+  };
+  el('sheet').onclick=()=>{
+    if (!random && !window.getSelection().toString()) el('flip').click();
+  };
+  el('language').onclick=()=>{arOnly=!arOnly;language();render();};
+  el('group').onchange=e=>move(all.findIndex(item=>item.g===Number(e.target.value)));
+  el('jump').onchange=e=>move(cursor-all[cursor].i+Number(e.target.value));
+  el('prev').onclick=()=>move(cursor-1);
+  el('next').onclick=()=>move((cursor+1)%all.length);
+  el('skip').onclick=el('advance').onclick=advance;
+  el('scope').onclick=()=>choose(mode);
+  el('study').onclick=()=>{if(random) navigate(mode,false);};
+  el('random').onclick=()=>{
+    if (random || !rounds[mode]) choose(mode);
+    else navigate(mode,true);
+  };
+  el('main').addEventListener('keydown',e=>{
+    if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || e.repeat ||
+        !e.target.closest('#sheet,.actions') || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
     e.preventDefault();
-    move(cursor+((e.key==='ArrowRight')!==arOnly?1:-1));
+    const forward=(e.key==='ArrowRight')!==arOnly;
+    if (!random) move(cursor+(forward?1:-1));
+    else if (forward && el('done').hidden) advance();
   });
-  function switchSet(type) {
-    if(mode===type) return;
-    const hash=anchor(type,positions[type]);
-    if(location.hash===hash) route();
-    else location.hash=hash;
+  function switchSet(deck) {
+    if (mode===deck) return;
+    if (random && !rounds[deck]) choose(deck);
+    else navigate(deck,random);
   }
-  el('classes').addEventListener('click',()=>switchSet('term'));
-  el('reference').addEventListener('click',()=>switchSet('card'));
+  el('classes').onclick=()=>switchSet('term');
+  el('reference').onclick=()=>switchSet('card');
   window.addEventListener('hashchange',route);
+  restore();
   route();
 })();
 </script>

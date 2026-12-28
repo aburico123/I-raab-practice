@@ -911,22 +911,46 @@
       });
       nav.append(button);
     }
-    article.append(nav);
+    // A single disclosure keeps the reading links available without pushing the matn down.
+    const menu=make('details','section-menu');
+    const toggle=make('summary','',english?'Jump to':'اِنْتَقِلْ إِلَى');
+    toggle.id='warqatSectionsToggle';
+    menu.append(toggle,nav);
+    nav.addEventListener('click',event=>{
+      if(event.target.closest('button')) menu.open=false;
+    },true);
+    menu.addEventListener('keydown',event=>{
+      if(event.key==='Escape' && menu.open) {
+        event.preventDefault();
+        menu.open=false;
+        toggle.focus();
+      }
+    });
+    document.getElementById('jumpShelf').replaceChildren(menu);
     if (section.id === 'rulings') {
       const lastSentence = text => text.slice(text.lastIndexOf('. ', text.length - 2) + 2);
       const cue = make('aside', 'warqat-reading-cue');
       cue.append(localized('p', {ar:'مِنَ الشَّرْحِ',en:'From the explanation'}, english, 'warqat-cue-label'),
         studyProse({ar:lastSentence(section.explanation.ar), en:lastSentence(section.explanation.en)}, english));
-      article.append(cue);
+      passage.append(cue);
     }
     article.append(passage, summary);
     if (comparison) article.append(comparison);
     if (worked) article.append(worked);
     if (originalNotes) article.append(originalNotes);
     if (section.variants?.length) article.append(notes(variants, section.variants, english, 'warqat-variants'));
-    article.append(jumpButton({ar:'الْعَوْدَةُ إِلَى أَقْسَامِ الْمَوْضُوعِ',en:'Back to topic sections'}, english, nav, 'warqat-back-to-sections'));
+    article.append(jumpButton({ar:'الْعَوْدَةُ إِلَى أَقْسَامِ الْمَوْضُوعِ',en:'Back to topic sections'}, english, toggle, 'warqat-back-to-sections'));
     return article;
   }
+
+  controls.addEventListener('focusout',event=>{
+    const menu=controls.querySelector('.section-menu[open]');
+    if (menu && event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open=false;
+  });
+  document.addEventListener('click',event=>{
+    const menu=controls.querySelector('.section-menu[open]');
+    if (menu && !menu.contains(event.target)) menu.open=false;
+  });
 
   function renderMemory(section, english) {
     const group = make('section', 'help-card warqat-memory-group');
@@ -937,6 +961,9 @@
 
   function renderSelected() {
     const english = currentLanguage === 'en';
+    document.getElementById('jumpShelf').replaceChildren();
+    const heading=localized('span',selected,english);
+    document.getElementById('currentTopic').replaceChildren(...heading.childNodes);
     let content;
     if (!memorizing) content = renderReader(selected, english);
     else if (selected.lines.some(line => line.memorize !== false)) content = renderMemory(selected, english);
@@ -946,6 +973,7 @@
       content.append(localized('h2', selected, english), make('p', 'warqat-read-only', notice));
     }
     content.firstElementChild.id = 'warqatTopicHeading';
+    content.firstElementChild.classList.add('visually-hidden');
     panel.replaceChildren(content);
     addQuizContextReturn();
   }

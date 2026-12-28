@@ -129,7 +129,11 @@
     }
     select.value=current;
     select.addEventListener('change',()=>onChange(select.value));
-    field.append(select);return field;
+    // Keep the complete native menu; display the selected Arabic without truncating its gloss.
+    const currentItem=optionGroups.flatMap(group=>group.items).find(option=>option.id===current);
+    const display=ar('span',currentItem.label.ar,'sarf-choice-value');
+    display.setAttribute('aria-hidden','true');
+    field.append(display,select);return field;
   }
   function pickers(){
     const row=make('div','sarf-pickers');
@@ -247,18 +251,22 @@
     page.append(pickers());
     const hero=make('article','sarf-hero sarf-panel');
     const heading=localHeading('h2',copy.compare,'sarfLearnHeading','sarf-heading');
-    hero.append(heading,compareTiles(v),note(copy.personHe,'sarf-person'));
+    hero.append(heading,compareTiles(v));
+    const anatomy=make('div','sarf-anatomy');
+    anatomy.append(rootLine(v));
+    hero.append(anatomy,note(copy.personHe,'sarf-person'));
     const meta=make('div','sarf-meta');
-    meta.append(rootLine(v),localized('span',data.types[v.type],'sarf-badge'),localized('span',v.transitive?copy.trans:copy.intrans,'sarf-badge'));
-    hero.append(meta);
+    meta.append(localized('span',data.types[v.type],'sarf-badge'),localized('span',v.transitive?copy.trans:copy.intrans,'sarf-badge'));
+
     const sense=make('div','sarf-sense');
     sense.append(localized('span',copy.sense,'sarf-role'),localized('p',v.sense,'sarf-sense-value'));
-    hero.append(sense);
+
     const patternRow=make('div','sarf-pattern');
     const patternPair=make('span','sarf-pattern-pair');
     patternPair.append(ar('span',b.stems.past),arrow(),ar('span',b.stems.present));
     patternRow.append(localized('span',copy.template,'sarf-role'),patternPair);
-    hero.append(patternRow,note(explain(v,'present'),'sarf-why-main'));
+    anatomy.append(patternRow);
+    hero.append(note(explain(v,'present'),'sarf-why-main'),sense,meta);
     if(v.notes.typeNote)hero.append(note(v.notes.typeNote));
     const buttons=make('div','sarf-actions');
     buttons.append(action(copy.verbRound,()=>begin('verb'),'primary','sarfPracticeVerb'),

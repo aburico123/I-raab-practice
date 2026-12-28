@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Nukhbat al-Fikar · Miftāḥ al-ʿIlm</title>
+<style>
+@font-face{font-family:Amiri;src:url("../../assets/fonts/Amiri-Regular.ttf") format("truetype");font-display:swap}
+@font-face{font-family:Amiri;src:url("../../assets/fonts/Amiri-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+:root{--ground:#f5f6f0;--panel:#fffefa;--ink:#183b33;--text:#223d34;--soft:#526960;--line:#d4dfd2;--forest:#183b33;--sage:#dce8be;--pale:#edf2e6;--call:#1b5140;--on:#fff;--gold:#93682c;--ring:#92702e;--ar:Amiri,"Geeza Pro","Traditional Arabic",serif}
+@media(prefers-color-scheme:dark){
+:root{--ground:#101a17;--panel:#182923;--ink:#eff6e7;--text:#eef2ec;--soft:#b7ccc1;--line:#3b574b;--forest:#132f29;--sage:#dfebc7;--pale:#223c32;--call:#dce8be;--on:#16392e;--gold:#e5c68b;--ring:#f2cf87}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--text);font:1rem/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:lang(ar){font-family:var(--ar);letter-spacing:normal;word-spacing:normal}
+html:lang(ar) body{font-family:var(--ar)}
+button,select,a,summary{touch-action:manipulation}
+button,select{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+button{padding:0}
+a{color:inherit;text-underline-offset:4px}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+[hidden],:root[dir=rtl] .en{display:none!important}
+.icon{display:block;flex:none;width:1.28rem;height:1.28rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{background:var(--forest);color:#fcfff6}
+.bar{max-width:69rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:auto;min-height:4.3rem;padding:.55rem clamp(.9rem,4vw,2rem)}
+.brand{display:flex;gap:.58rem;align-items:center;text-decoration:none;font:normal clamp(1.05rem,4vw,1.32rem) Georgia,serif}
+.brand svg{color:var(--sage);width:1.68rem;height:2rem}
+#language{min-height:2.75rem;min-width:5.7rem;padding:.16rem .82rem;border:1px solid #9eb6a184;border-radius:.65rem;color:var(--sage);font-weight:700}
+#language[lang=ar]{font:700 1.12rem/1.8 var(--ar)}
+#language[lang=en]{font:600 .92rem/1.6 system-ui}
+main{max-width:46rem;padding:0 .9rem calc(1.5rem + env(safe-area-inset-bottom));margin:clamp(1.15rem,4vh,2.7rem) auto 0}
+.mast{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.3rem 1rem;margin-bottom:1.22rem}
+h1{color:var(--ink);margin:0;font:700 clamp(1.95rem,5.6vw,2.5rem)/1.5 var(--ar)}
+.subtitle{margin:0;color:var(--soft);font-size:.92rem}
+#position{white-space:nowrap;color:var(--soft);font-weight:600;font-size:.86rem;font-variant-numeric:tabular-nums}
+#position:lang(ar){font-size:1.15rem}
+#picker{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:.9rem;display:flex;gap:0;overflow:hidden}
+.choice{position:relative;display:flex;align-items:center;gap:.7rem;min-width:0;min-height:3.8rem;flex:1 1 auto;padding:.65rem .9rem}
+.choice:focus-within{box-shadow:inset 0 0 0 3px var(--ring)}
+.choice span{font-weight:600;font-size:.95rem;line-height:1.4;overflow-wrap:anywhere}
+.choice:lang(ar) span{font-size:1.29rem;line-height:1.8}
+.choice .icon:last-of-type{margin-inline-start:auto;width:1rem}
+.choice select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:1rem;background:var(--panel)}
+#jumpLabel{flex:0 0 auto;border-inline-start:1px solid var(--line);color:var(--call)}
+#jumpLabel span{font-size:.9rem}
+#jumpLabel:lang(ar) span{font-size:1.15rem}
+#jump{font:1.28rem var(--ar)}
+.track{display:flex;gap:4px;margin:1.1rem 0 .84rem;height:.24rem}
+.track i{flex:1;border-radius:.5rem;background:var(--line)}
+.track .past{background:var(--soft)}
+.track .here{background:var(--gold)}
+#sheet{background:var(--panel);border:1px solid var(--line);border-radius:1.2rem;box-shadow:0 5px 16px #14382808,0 8px 0 -4px var(--pale),0 9px 0 -4px var(--line);position:relative}
+#flip{display:block;text-align:inherit;width:100%;border-radius:1.2rem;color:var(--ink);padding:clamp(1.05rem,4vw,2.05rem);overflow-wrap:anywhere}
+#front{min-height:clamp(15rem,39vh,22.5rem);min-height:clamp(15rem,39svh,22.5rem);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:1.4rem;text-align:center}
+.ornament{display:flex;align-items:center;justify-content:center;gap:.85rem;color:var(--gold);padding-top:.45rem}
+.ornament::before,.ornament::after{content:"";width:3rem;height:1px;background:currentColor;opacity:.46}
+.ornament svg{width:1.65rem;height:1.65rem;stroke-width:1.1}
+#term{display:block;font:700 clamp(2.12rem,7.6vw,3.34rem)/1.95 var(--ar);text-wrap:balance}
+#term.long{font-size:clamp(1.7rem,5.8vw,2.35rem)}
+.turn{display:flex;justify-content:center;align-items:center;gap:.52rem;color:var(--call);font-size:.9rem;font-weight:600}
+.turn:lang(ar){font-size:1.16rem}
+#back,.pair,.pair>span,#backTerm,#origin{display:block}
+#origin{color:var(--soft);font-size:.82rem;font-weight:600}
+#origin:lang(ar){font-size:1.15rem}
+#backTerm{font:700 clamp(1.7rem,5.8vw,2.25rem)/1.9 var(--ar);text-align:right;margin:.38rem 0 .5rem}
+.pair .ar{font:400 clamp(1.38rem,4.4vw,1.62rem)/2.06 var(--ar);text-align:right}
+.pair .en{font:normal 1rem/1.64 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left;color:var(--soft);margin-top:.62rem}
+#exTitle{font-weight:650;font-size:.85rem;color:var(--soft);display:block;margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1.2rem}
+#exTitle:lang(ar){font-size:1.2rem}
+.sample{position:relative;padding-inline-end:2.5rem;margin:1.1rem 0;direction:ltr}
+.sample .ar{font-size:clamp(1.25rem,4.2vw,1.45rem)}
+.sample .en{font-size:.965rem}
+.num{position:absolute;right:0;top:.28rem;background:var(--pale);border-radius:50%;width:1.85rem;text-align:center;color:var(--ink);font:700 1.12rem/1.85rem var(--ar)}
+#back .turn{margin:1.6rem auto 0}
+.controls{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.6rem;padding:1.4rem 0 1rem}
+.controls button{display:flex;align-items:center;justify-content:center;gap:.42rem;min-height:3.17rem;border-radius:.78rem;font-size:.96rem;font-weight:600;border:1px solid var(--line);background:var(--panel)}
+.controls button:lang(ar){font-size:1.26rem}
+.controls button:disabled{opacity:.44;cursor:default}
+.controls #next{background:var(--call);color:var(--on);border-color:var(--call)}
+#place{min-width:4.8rem;text-align:center;color:var(--soft);font-size:.94rem;font-variant-numeric:tabular-nums}
+[dir=rtl] .arrow{transform:scaleX(-1)}
+details{color:var(--soft);font-size:.88rem;margin:0 auto;text-align:center}
+summary{padding:.7rem;cursor:pointer}
+details p{margin:.5rem auto;max-width:32rem}
+details:lang(ar){font-size:1.15rem;line-height:1.9}
+#sources{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.3rem}
+#sources a{padding:.5rem}
+#live{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:380px){.bar{min-height:3.72rem}main{padding-inline:.72rem}.choice{padding:.5rem .72rem;gap:.35rem}.choice>.listIcon{display:none}.controls{gap:.35rem}.controls button{gap:.2rem;font-size:.9rem}#place{min-width:4.2rem}#language{padding-inline:.58rem}}
+@media(hover:hover){#language:hover{background:#ffffff12}#flip:hover .turn{text-decoration:underline;text-underline-offset:4px}.controls button:enabled:hover{box-shadow:0 0 0 2px var(--gold)}}
+@media(prefers-reduced-motion:no-preference){#front,#back{animation:reveal .16s ease-out}@keyframes reveal{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:none}}}
+.views{display:grid;grid-template-columns:1fr 1fr;background:var(--pale);padding:.25rem;border:1px solid var(--line);border-radius:.9rem;gap:.25rem;margin-bottom:.9rem}
+.views button{font-size:.9rem;line-height:1.5;font-weight:600;min-height:2.8rem;padding:.4rem .3rem;border-radius:.7rem;color:var(--soft);overflow-wrap:anywhere}
+.views button[aria-pressed=true]{color:var(--on);background:var(--call)}
+.views button:lang(ar){font-size:1.15rem;line-height:1.8}
+#more{margin:.2rem 0 .8rem;text-align:start;background:var(--panel);border:1px solid var(--line);border-radius:.85rem}
+#more>summary{padding:.9rem 1rem;color:var(--call);font-weight:650}
+#extras{padding-inline:1rem}
+#extras section,#extras details{padding-block:.65rem;border-top:1px solid var(--line);text-align:start}
+#extras :is(h2,summary){font:700 1.3rem/1.95 var(--ar);color:var(--ink);margin:0;text-align:right;padding:.2rem 0;overflow-wrap:anywhere}
+#extras .pair{padding:.45rem .1rem .85rem}
+#extras .ar{color:var(--text);font-size:1.26rem}
+#extras a{display:block;padding:.6rem 0;color:var(--call)}
+#extras details[open]{padding-bottom:.7rem}
+#extraSource{display:block;text-align:center;padding:.7rem}
+#more summary::marker{color:var(--gold)}
+@media(max-width:380px){.views button{font-size:.84rem}.mast{margin-bottom:.7rem}#front{min-height:13.3rem}#jumpLabel{max-width:39%}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="../../index.html" id="home">
+<svg aria-hidden="true" viewBox="0 0 48 56"><path fill="currentColor" fill-rule="evenodd" d="M24 1 36 7 42 18 37 28 30 33V38H42V44H36V49H30V56H18V33L11 28 6 18 12 7 24 1Zm0 8-6 4-3 5 3 6 6 4 6-4 3-6-3-5-6-4Z"/></svg>
+<span id="brandText">Miftāḥ al-ʿIlm</span></a>
+<button type="button" id="language" lang="ar" dir="rtl">عَرَبِيٌّ فَقَطْ</button>
+</div></header>
+<main id="main">
+<div class="mast">
+<div><h1 dir="rtl" lang="ar">نُخْبَةُ الْفِكَرِ</h1><p class="subtitle en" lang="en">Hadith terminology · Ibn Ḥajar</p></div>
+<span id="position"></span></div>
+<div class="views" role="group" id="views">
+<button type="button" id="classes" aria-pressed="true"></button>
+<button type="button" id="reference" aria-pressed="false"></button>
+</div>
+<div id="picker">
+<label class="choice">
+<svg class="icon listIcon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5.5h.5M3 12h.5M3 18.5h.5M8 5.5h13M8 12h13M8 18.5h13"/></svg>
+<span id="sectionName"></span>
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>
+<select id="group"></select></label>
+<label class="choice" id="jumpLabel"><span id="jumpText">Terms</span>
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>
+<select id="jump" lang="ar" dir="rtl"></select></label>
+</div>
+<div id="track" class="track" aria-hidden="true"></div>
+<div id="sheet">
+<button type="button" id="flip" aria-expanded="false" aria-controls="back">
+<span id="front">
+<span class="ornament" aria-hidden="true"><svg class="icon" viewBox="0 0 28 28"><path d="M14 1 18 5H23V10L27 14 23 18V23H18L14 27 10 23H5V18L1 14 5 10V5H10Z"/><path d="m14 6 8 8-8 8-8-8z"/><circle cx="14" cy="14" r="2.5" fill="currentColor"/></svg></span>
+<span lang="ar" dir="rtl" id="term"></span>
+<span class="turn"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 9a8.2 8.2 0 1 0 .1 6M20 4v5h-5"/></svg><span id="showText">Tap to flip</span></span>
+</span>
+<span id="back" hidden>
+<span id="origin"></span>
+<span lang="ar" dir="rtl" id="backTerm"></span>
+<span class="pair"><span id="defAr" class="ar" dir="rtl" lang="ar"></span><span id="defEn" class="en" dir="ltr" lang="en"></span></span>
+<span id="exTitle">Illustrations</span>
+<span class="pair sample"><span class="num" aria-hidden="true">١</span><span id="oneAr" class="ar" dir="rtl" lang="ar"></span><span id="oneEn" class="en" dir="ltr" lang="en"></span></span>
+<span class="pair sample"><span class="num" aria-hidden="true">٢</span><span id="twoAr" class="ar" dir="rtl" lang="ar"></span><span id="twoEn" class="en" dir="ltr" lang="en"></span></span>
+<span class="turn" id="hideText">Show term</span>
+</span>
+</button></div>
+<div class="controls">
+<button id="prev" type="button"><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></svg><span id="prevText">Previous</span></button>
+<span id="place" dir="ltr"></span>
+<button id="next" type="button"><span id="nextText">Next</span><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 5 7 7-7 7M21 12H3"/></svg></button>
+</div>
+<details id="more" hidden>
+<summary id="moreTitle"></summary>
+<div id="extras"></div>
+<a id="extraSource" target="_blank" rel="noreferrer" hidden></a>
+</details>
+<details id="refs"><summary id="sourceTitle">Source pages</summary><div id="sources">
+<a id="matn" target="_blank" rel="noreferrer"></a>
+<a id="sharh" target="_blank" rel="noreferrer"></a></div>
+<p id="sourceNote"></p></details>
+<div id="live" role="status" aria-live="polite" aria-atomic="true"></div>
+<noscript>Enable JavaScript to turn the cards. The study material is also available in cards.js and class.js.</noscript>
+</main>
+<script src="cards.js"></script>
+<script src="class.js"></script>
+<script>
+(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const label = (id, value) => { el(id).textContent = value; };
+  const book = nukhbahSections.flatMap(section => section.rows);
+  const course = classGroups.map(([ar,en,ids]) => ({
+    ar,en,ids,rows:ids.map(id => classAdditions[id] || Object.assign([...book[id-1]],classEdits[id]))
+  }));
+  const courseIds = course.flatMap(group => group.ids);
+  const positions = {term:0,card:0};
+  let groups, all, starts, mode, cursor, arOnly = false, open = false;
+  const anchor = (type,index) => '#' + type + '-' + String(index+1).padStart(3,'0');
+  const locations = ["https://files.turath.io/pdf/moton_qasem/nkbfkr.pdf#page=","https://files.turath.io/pdf/nznkb/nznkb.pdf#page=","https://arabic-books.amuslim.org/%D8%B9%D9%84%D9%88%D9%85%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB/Web/12115/001.htm"];
+  const oldEdition = {188:'الإخوة والأخوات',189:'الطالب',190:'كتابة الحديث',191:'أسباب الحديث'};
+  // Old #card-NNN links refer to the full book. #term-NNN follows the class order.
+  function route() {
+    const match = /^#(card|term)-(\d{1,3})$/.exec(location.hash);
+    mode = match ? match[1] : 'term';
+    groups = mode==='term' ? course : nukhbahSections;
+    all = groups.flatMap((s,g) => s.rows.map((row,i) => ({row,g,i})));
+    starts = groups.map((_,g) => all.findIndex(item => item.g===g));
+    const n = match ? Number(match[2]) : 1;
+    cursor = n>0 && n<=all.length ? n-1 : 0;
+    positions[mode] = cursor;
+    language();
+    move(cursor);
+  }
+  const say = (en,ar) => arOnly ? ar : en;
+  const num = n => arOnly ? String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[Number(d)]) : String(n);
+  const opt = (v,t) => new Option(t,String(v));
+  function language() {
+    document.documentElement.dir = say('ltr','rtl');
+    document.documentElement.lang = say('en','ar');
+    el('language').lang = say('ar','en');
+    el('language').dir = say('rtl','ltr');
+    label('language', say('عَرَبِيٌّ فَقَطْ','English'));
+    label('brandText', say('Miftāḥ al-ʿIlm','مِفْتَاحُ الْعِلْمِ'));
+    el('home').setAttribute('aria-label',say('Miftāḥ al-ʿIlm home','الرَّئِيسِيَّةُ · مِفْتَاحُ الْعِلْمِ'));
+    el('views').setAttribute('aria-label',say('Study set','مَجْمُوعَةُ الدِّرَاسَةِ'));
+    label('classes',say('Class terms','مُصْطَلَحَاتُ الدَّرْسِ')+' · '+num(courseIds.length));
+    label('reference',say('Full reference','الْمَرْجِعُ الْكَامِلُ')+' · '+num(book.length));
+    el('classes').setAttribute('aria-pressed',String(mode==='term'));
+    el('reference').setAttribute('aria-pressed',String(mode==='card'));
+    label('moreTitle',say('Related terms and notes','مُصْطَلَحَاتٌ وَفَوَائِدُ مُرْتَبِطَةٌ'));
+    label('jumpText',say('Terms','الْمُصْطَلَحَاتُ'));
+    label('prevText',say('Previous','السَّابِقُ'));
+    label('showText',say('Tap to flip','اِضْغَطْ لِقَلْبِ الْبِطَاقَةِ'));
+    label('hideText',say('Show term','عَرْضُ الْمُصْطَلَحِ'));
+    label('exTitle',say('Two illustrations','مِثَالَانِ لِلتَّوْضِيحِ'));
+    label('sourceTitle',say('Source pages','صَفَحَاتُ الْمَصَادِرِ'));
+    el('group').setAttribute('aria-label',say('Choose a section','اخْتَرْ قِسْمًا'));
+    el('jump').setAttribute('aria-label',say('Choose a term in this section','اخْتَرْ مُصْطَلَحًا مِنْ هَذَا الْقِسْمِ'));
+    el('group').replaceChildren(...groups.map((s,g)=>opt(g,num(g+1)+' · '+say(s.en,s.ar))));
+  }
+  const firstEdition = {42:'الفرق بين العلم الضروري والعلم النظري',56:'صدق الخبر',114:'المدرج',144:'المخضرمون',156:'صيغ الأداء',157:'القراءة على الشيخ',...oldEdition};
+  function citation(link,ref) {
+    link.href = ref[0];
+    link.textContent = say(ref[1],ref[2]);
+  }
+  function sources(row) {
+    const additional = row[0]==='C';
+    el('matn').hidden = additional;
+    el('matn').removeAttribute('href');
+    el('matn').textContent='';
+    if (classSources[row[1]]) {
+      citation(el('sharh'),classSources[row[1]]);
+    } else {
+      const p = additional ? null : parseInt(row[0],10);
+      const first = additional || p>=75;
+      const range = row[1].replace('-', '–'), start = parseInt(row[1],10);
+      if (!additional) {
+        el('matn').href = locations[0]+p;
+        label('matn',say('Nukhbah · p. ','النُّخْبَةُ · ص ')+num(p));
+      }
+      el('sharh').href = first ? locations[2]+'#:~:text='+encodeURIComponent(firstEdition[start]) : locations[1]+start;
+      label('sharh',say('Nuzhah · '+(first?'1st':'3rd')+' ed. · ','النُّزْهَةُ · ط '+num(first?1:3)+' · ص ')+num(range));
+    }
+    label('sourceNote',say('The definitions are study notes. The examples illustrate the idea. Page numbers follow the named editions.','التَّعَارِيفُ بِعِبَارَةٍ مُيَسَّرَةٍ، وَالْأَمْثِلَةُ لِلتَّوْضِيحِ وَلَيْسَتْ نُصُوصَ أَحَادِيثَ. التَّرْقِيمُ لِلطَّبْعَةِ الْمَذْكُورَةِ.'));
+  }
+  function arabic(tag,text) {
+    const node=document.createElement(tag);
+    node.dir='rtl'; node.lang='ar'; node.textContent=text;
+    return node;
+  }
+  function definition(ar,en) {
+    const pair=document.createElement('div');
+    pair.className='pair';
+    const a=arabic('span',ar);
+    a.className='ar'; pair.append(a);
+    if (!arOnly) {
+      const b=document.createElement('span');
+      b.className='en'; b.dir='ltr'; b.lang='en'; b.textContent=en;
+      pair.append(b);
+    }
+    return pair;
+  }
+  function connections() {
+    const id=mode==='term' ? courseIds[cursor] : null;
+    const target=el('extras');
+    target.replaceChildren();
+    for (const [name,ar,en] of classNotes[id] || []) {
+      const block=document.createElement('section');
+      block.append(arabic('h2',name),definition(ar,en));
+      target.append(block);
+    }
+    for (const ref of relatedTerms[id] || []) {
+      const row=book[ref-1];
+      const block=document.createElement('details');
+      const link=document.createElement('a');
+      link.href=anchor('card',ref-1);
+      link.addEventListener('click',()=>{ el('flip').focus({preventScroll:true}); });
+      link.textContent=say('Open reference card','اِفْتَحْ بِطَاقَةَ الْمَرْجِعِ');
+      block.append(arabic('summary',row[2]),definition(row[3],row[4]),link);
+      target.append(block);
+    }
+    const extra=classSources[noteSources[id]];
+    el('extraSource').hidden=!extra;
+    if (extra) citation(el('extraSource'),extra);
+  }
+  function face() {
+    el('more').hidden = !open || el('extras').childElementCount===0;
+    el('front').hidden = open;
+    el('back').hidden = !open;
+    el('flip').setAttribute('aria-expanded',String(open));
+    el('flip').setAttribute('aria-labelledby',open?'backTerm hideText':'term showText');
+    if (open) el('flip').setAttribute('aria-describedby','origin defAr defEn exTitle oneAr oneEn twoAr twoEn'.split(' ').filter(id=>!arOnly || !id.endsWith('En')).join(' '));
+    else el('flip').removeAttribute('aria-describedby');
+  }
+  function render() {
+    const {row:r,g,i} = all[cursor], section=groups[g];
+    label('position',say('Section '+(g+1)+' of '+groups.length,'الْقِسْمُ '+num(g+1)+' مِنْ '+num(groups.length)));
+    label('sectionName',say(section.en,section.ar));
+    el('group').value=String(g);
+    el('jump').replaceChildren(...section.rows.map((item,k)=>opt(k,num(k+1)+' · '+item[2])));
+    el('jump').value=String(i);
+    el('track').replaceChildren(...section.rows.map((_,k)=>{
+      const node=document.createElement('i');
+      node.className=k<i?'past':k===i?'here':'';
+      return node;
+    }));
+    label('place',num(i+1)+' / '+num(section.rows.length));
+    label('term',r[2]);
+    el('term').classList.toggle('long',r[2].replace(/[\u064B-\u065F]/g,'').length>21);
+    label('backTerm',r[2]);
+    const study = r[0].endsWith('+'), normal = r[0].endsWith('~');
+    const classLabel = r[0]==='C' ? say('Additional class term','مُصْطَلَحٌ إِضَافِيٌّ مِنَ الدَّرْسِ') : say('Class term','مُصْطَلَحٌ مِنَ الدَّرْسِ');
+    label('origin',mode==='term'?classLabel:study?say('Study label','عُنْوَانٌ تَوْضِيحِيٌّ'):normal?say('Adapted term','صِيغَةٌ مُيَسَّرَةٌ لِلْمُصْطَلَحِ'):say('Term from the text','لَفْظٌ مِنَ الْمَتْنِ'));
+    ['defAr','defEn','oneAr','oneEn','twoAr','twoEn'].forEach((id,k)=>label(id,r[k+3]));
+    el('prev').disabled = cursor===0;
+    const last = cursor===all.length-1;
+    label('nextText',last?say('Start over','مِنَ الْبِدَايَةِ'):i===section.rows.length-1?say('Next section','قِسْمٌ تَالٍ'):say('Next','التَّالِي'));
+    connections();
+    sources(r);
+    face();
+    el('live').lang='ar';
+    label('live',r[2]);
+  }
+  function move(n) {
+    if (n<0 || n>=all.length) return;
+    cursor=n;open=false;
+    positions[mode]=n;
+    el('more').open=false;
+    el('refs').open=false;
+    render();
+    if (el('sheet').getBoundingClientRect().top < 0) el('picker').scrollIntoView({block:'start'});
+  }
+  el('flip').addEventListener('click',()=>{
+    open=!open;
+    face();
+    if (el('sheet').getBoundingClientRect().top < 0) el('sheet').scrollIntoView({block:'start'});
+  });
+  el('language').addEventListener('click',()=>{arOnly=!arOnly;language();render();});
+  el('group').addEventListener('change',e=>move(starts[Number(e.target.value)]));
+  el('jump').addEventListener('change',e=>move(starts[all[cursor].g]+Number(e.target.value)));
+  el('prev').addEventListener('click',()=>move(cursor-1));
+  el('next').addEventListener('click',()=>move((cursor+1)%all.length));
+  el('flip').addEventListener('keydown',e=>{
+    if(e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    move(cursor+((e.key==='ArrowRight')!==arOnly?1:-1));
+  });
+  function switchSet(type) {
+    if(mode===type) return;
+    const hash=anchor(type,positions[type]);
+    if(location.hash===hash) route();
+    else location.hash=hash;
+  }
+  el('classes').addEventListener('click',()=>switchSet('term'));
+  el('reference').addEventListener('click',()=>switchSet('card'));
+  window.addEventListener('hashchange',route);
+  route();
+})();
+</script>
+</body>
+</html>
